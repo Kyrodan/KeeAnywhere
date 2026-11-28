@@ -25,7 +25,7 @@ namespace KeeAnywhere.StorageProviders.Box
 
             var item = await api.GetFileByPath(path);
             if (item == null)
-                return null;
+                throw new FileNotFoundException("Box: File not found.", path);
 
             var stream = await api.FilesManager.DownloadAsync(item.Id);
 
