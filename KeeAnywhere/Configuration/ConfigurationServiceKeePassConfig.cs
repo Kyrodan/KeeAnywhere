@@ -22,7 +22,7 @@ namespace KeeAnywhere.Configuration
 
                 this.Accounts = JsonConvert.DeserializeObject<IList<AccountConfiguration>>(configString);
             }
-            catch (JsonSerializationException)
+            catch (Exception) // e.g. invalid or truncated JSON, unknown account type
             {
                 _isAccountsLoadFailed = true;
 

@@ -152,11 +152,15 @@ namespace KeeAnywhere.Configuration
 
                     this.PluginConfiguration = JsonConvert.DeserializeObject<PluginConfiguration>(configString);
                 }
-                catch (JsonSerializationException)
+                catch (Exception) // e.g. invalid or truncated JSON
                 {
+                    // The account storage location is unknown then - don't overwrite any account configuration
+                    _isAccountsLoadFailed = true;
+
                     MessageService.ShowWarning(
                         "KeeAnywhere Plugin:",
-                        "Unable to parse the plugin configuration for the KeeAnywhere plugin.");
+                        "Unable to parse the plugin configuration for the KeeAnywhere plugin.",
+                        AccountsNotSavedHint);
                 }
             }
 
