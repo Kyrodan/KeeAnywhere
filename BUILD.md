@@ -39,6 +39,9 @@ On the first build it is created automatically from *KeeAnywhere\ApiKeys.Templat
 KeePass does not evaluate binding redirects of plugins. At runtime, version mismatches between the bundled dependencies are resolved by the AssemblyResolve handler in *KeeAnywhereExt.cs* (the DLL shipped with the plugin wins).
 *KeeAnywhere\app.config* is excluded from the PLGX and only keeps the build free of MSB3247/MSB3277 warnings. After updating NuGet packages, check the build for these warnings and add the redirects MSBuild suggests (only for strong-named assemblies, always pointing to the shipped version).
 
+# Analyzers
+Some NuGet packages (e.g. AWSSDK.S3) add Roslyn analyzers (`<Analyzer Include="..\packages\...">`) to *KeeAnywhere.csproj* on install or update. They are build-time checks only and not needed. Remove them: the PLGX contains the csproj, and KeePass on Mono fails to load the plugin because of the referenced, missing analyzer files (#18). The target *EnsureNoAnalyzers* in *KeeAnywhere.csproj* fails the build (Visual Studio, *build.cmd* and CI) as long as analyzer items are present.
+
 # Test
 Run *test-plgx.ps1 [-Cleanup] [-Reset] [-KeePassDir <path to portable KeePass>]*.
 It builds the PLGX, deploys it to KeePass, starts KeePass with *--debug* and reports whether KeePass could compile the plugin.
