@@ -574,14 +574,6 @@
     <Content Include="Resources\KeeAnywhere_16x16.png" />
     <Content Include="Resources\KeeAnywhere_48x48.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Analyzer Include="..\packages\AWSSDK.S3.3.7.511.8\analyzers\dotnet\cs\AWSSDK.S3.CodeAnalysis.dll">
-      <ExcludeFromPlgx />
-    </Analyzer>
-    <Analyzer Include="..\packages\AWSSDK.S3.3.7.511.8\analyzers\dotnet\cs\SharedAnalysisCode.dll">
-      <ExcludeFromPlgx />
-    </Analyzer>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>
@@ -605,6 +597,9 @@
   <Target Name="CreateApiKeysFromTemplate" BeforeTargets="BeforeBuild" Condition="!Exists('$(MSBuildProjectDirectory)\ApiKeys.cs')">
     <Copy SourceFiles="$(MSBuildProjectDirectory)\ApiKeys.Template.cs" DestinationFiles="$(MSBuildProjectDirectory)\ApiKeys.cs" />
     <Message Importance="high" Text="ApiKeys.cs created from ApiKeys.Template.cs (dummy keys)." />
+  </Target>
+  <Target Name="EnsureNoAnalyzers" BeforeTargets="PrepareForBuild">
+    <Error Condition="'@(Analyzer)' != ''" Text="Analyzer items found in KeeAnywhere.csproj (added by NuGet, e.g. when updating AWSSDK.S3): @(Analyzer). Remove them - the PLGX contains the csproj and KeePass on Mono fails to load the plugin because of the missing analyzer files (#18). See BUILD.md." />
   </Target>
   <Target Name="AfterBuild" Condition="'$(Configuration)' == 'Release'">
     <CallTarget Targets="BuildPlgx" />
