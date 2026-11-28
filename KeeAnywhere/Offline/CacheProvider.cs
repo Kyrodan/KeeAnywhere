@@ -57,14 +57,6 @@ namespace KeeAnywhere.Offline
                    && File.Exists(this.LocalHashFilename);
         }
 
-        public bool IsCachedFileChanged()
-        {
-            var localHash = GetLocalHash();
-            var baseHash = GetBaseHash();
-
-            return localHash != baseHash;
-        }
-
         private string GetBaseHash()
         {
             return File.ReadAllText(this.BaseHashFilename);
