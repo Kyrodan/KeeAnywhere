@@ -27,6 +27,9 @@ KeePass waits while a database is opened or saved. If the connection to the clou
 
 If you want KeePass to give up earlier, you can set a shorter timeout per database URL: open the database with `File - Open - Open URL...`, enter the KeeAnywhere URL (e.g. `dropbox:///Account/Database.kdbx`) and set the property `Timeout` (in milliseconds, e.g. `30000` for 30 seconds) in the advanced settings. KeePass remembers it for this URL in the list of recently used files. Values above 5 minutes have no effect.
 
+## The shortcut Ctrl+Alt+O opens KeeAnywhere instead of typing a character {#shortcut}
+On some keyboard layouts `AltGr` is the same as `Ctrl+Alt` - e.g. `AltGr+O` for `ó` on Polish keyboards then opens `Open from Cloud Drive...`. Starting with version 2.4.0 you can change or remove the shortcut in `Tools - KeeAnywhere Settings - General - Keyboard Shortcut`.
+
 ## Can you implement private cloud providers (Nextcloud, ownCloud, homelab, etc.)?
 No, I won't: KeeAnywhere supports public cloud storage providers only (see [Contribute](/contribute#public-cloud-providers-only)). But you can use your self-hosted storage anyway:
 * Most of these solutions support WebDAV, which is natively supported by KeePass. Okay, I know, the file picker is missing then ;-)
@@ -76,6 +79,8 @@ Here is a working sample - see details in [#187](https://github.com/Kyrodan/KeeA
 }
 ```
 
+Starting with version 2.4.0 you can omit `s3:ListAllMyBuckets`: enter the bucket (e.g. `my-bucket-name`) or a folder in it (e.g. `my-bucket-name/keepass`) in the field `Bucket (optional)` when adding the account. KeeAnywhere then only shows this bucket or folder and doesn't list the other buckets. `s3:ListBucket` (on the bucket) and `s3:GetObject`, `s3:PutObject` and `s3:DeleteObject` (on its objects, `s3:DeleteObject` for the backup rotation) are enough then.
+
 # Azure
 
 ## How can I use a SAS token instead of the account key for Azure Blob storage? {#azure-sas}
@@ -117,7 +122,20 @@ From KeeAnywhere's perspective Dropbox can be accessed in two modes: `Full Acces
 
 *Remarks:* If you use another client (e.g. KeePass2Android on your smartphone) that also uses the restricted `App` mode, KeeAnywhere cannot read its data in restricted mode - you have to use an (unrestricted) Dropbox account in at least one of these Apps.
 
+# HiDrive
+
+## How do I open a database in a "Common" folder? {#hidrive-common}
+Starting with version 2.4.0 the file dialog starts at the root of your HiDrive: your personal folder is `users/<your user name>`, the common folders are in `public`. Folders you can only read are listed as well, so you can navigate to them.
+
+Databases opened with an older version (paths relative to your personal folder) keep working.
+
 # OneDrive
+
+## What is the difference between `OneDrive` and `OneDrive (restricted)`? {#onedrive-restricted}
+`OneDrive` has access to all files of your OneDrive (including shared folders added to *My files*).
+`OneDrive (restricted)` (available starting with version 2.4.0) has access to its own app folder `Apps/KeeAnywhere` only - the rest of your OneDrive is not accessible for KeeAnywhere. The folder is created when you add the account; move your database into it to use it.
+
+OneDrive doesn't allow to grant access to a folder of your choice - the app folder is the only option. Shared folders can't be used with `OneDrive (restricted)`.
 
 ## How do I open a database someone shared with me? {#onedrive-shared}
 KeeAnywhere shows the content of *My files* in your OneDrive. Items that only appear in the *Shared* view of OneDrive aren't visible - Microsoft has deprecated the interface behind this view, so KeeAnywhere doesn't offer it.
