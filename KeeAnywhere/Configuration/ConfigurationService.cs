@@ -110,6 +110,8 @@ namespace KeeAnywhere.Configuration
 
                 case AccountStorageLocation.LocalUserSecureStore:
                     SaveAccountsToLocalSecureStore();
+                    // After switching from "KeePass Configuration": remove the unencrypted accounts from KeePass.config.xml
+                    _pluginHost.CustomConfig.SetString(ConfigurationKey_Accounts, null);
                     break;
 
                 default:
