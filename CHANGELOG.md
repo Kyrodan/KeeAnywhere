@@ -1,8 +1,10 @@
 ## 2.4.0 (unreleased)
 
+**New recommended installation:** starting with this version, the ZIP file (DLL version) is the recommended way to install KeeAnywhere, as recommended by KeePass for security reasons. Switching is optional - the PLGX file is still available and keeps working (e.g. needed for KeePass packages of Linux distributions). How to switch from the PLGX file to the ZIP file is described in [Updating](https://keeanywhere.de/install#updating). Chocolatey: close KeePass before updating - the package switches to the DLL version automatically.
+
 ### New
 
-- \#512 Distribution: the ZIP file (DLL version) is the recommended way to install KeeAnywhere now, as recommended by KeePass - unpack it into `Plugins\KeeAnywhere` (see [Installation](https://keeanywhere.de/install)); the PLGX file is still available (e.g. for KeePass packages of Linux distributions). The Chocolatey package installs the DLL version and removes the PLGX file of older versions; KeePass must be closed when installing or updating the package
+- \#512 Distribution: the ZIP file (DLL version) is the recommended way to install KeeAnywhere now, as recommended by KeePass (see note above); the Chocolatey package installs the DLL version and removes the PLGX file of older versions
 - \#391 OneDrive (restricted): new account type with access to the app folder `Apps/KeeAnywhere` only
 - \#525 Settings: S3, Azure and Google Cloud Storage accounts can be edited (e.g. to change keys or settings); an account can be saved although the connection test failed (after a confirmation)
 - \#248 S3: optional fixed bucket (or bucket and folder) - the permission `s3:ListAllMyBuckets` isn't needed then
