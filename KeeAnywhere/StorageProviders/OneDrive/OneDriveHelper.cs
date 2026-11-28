@@ -77,6 +77,8 @@ namespace KeeAnywhere.StorageProviders.OneDrive
 
             var handlers = GraphClientFactory.CreateDefaultHandlers();
             var httpClient = GraphClientFactory.Create(handlers, "v1.0", "Global", ProxyTools.GetProxy());
+            // Default of HttpClient is 100 seconds - too short for big databases on slow connections (#139)
+            httpClient.Timeout = ProxyTools.RequestTimeout;
             var api = new GraphServiceClient(httpClient, authProvider);
             if (isAccessRestricted) api.UseAppFolderAsRoot();
 
