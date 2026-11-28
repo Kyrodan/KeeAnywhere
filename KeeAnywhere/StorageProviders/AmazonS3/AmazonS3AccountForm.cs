@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Amazon;
 using Amazon.Runtime;
+using KeeAnywhere.Configuration;
 using KeePass.UI;
+using KeePassLib.Utility;
 
 namespace KeeAnywhere.StorageProviders.AmazonS3
 {
@@ -30,6 +33,46 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
                 "Please enter your Amazon S3 or S3 compatible credentials here.");
 
             m_rbTypeAmazon.Checked = true;
+
+            if (m_account != null)
+                FillFromAccount(m_account);
+        }
+
+        private AccountConfiguration m_account;
+
+        // Edit an existing account (#525): the form is filled on load
+        public void SetAccount(AccountConfiguration account)
+        {
+            m_account = account;
+        }
+
+        private void FillFromAccount(AccountConfiguration account)
+        {
+            var settings = account.AdditionalSettings ?? new Dictionary<string, string>();
+            string value;
+
+            m_txtAccessKey.Text = account.Id;
+            m_txtSecretKey.Text = account.Secret;
+
+            if (settings.TryGetValue("EndpointURL", out value))
+            {
+                m_rbTypeOther.Checked = true;
+                m_cmbEndpointUrl.Text = value;
+                if (settings.TryGetValue("OverridedAuthRegion", out value))
+                    m_authRegion.Text = value;
+            }
+            else if (settings.TryGetValue("AWSRegion", out value))
+            {
+                var region = ((List<RegionEndpoint>)m_cmbRegion.DataSource).FirstOrDefault(_ => _.SystemName == value);
+                if (region != null) m_cmbRegion.SelectedItem = region;
+            }
+
+            if (settings.TryGetValue("UseSessionToken", out value))
+                m_chkUseSessionToken.Checked = Convert.ToBoolean(value);
+            if (settings.TryGetValue("SessionToken", out value))
+                m_txtSessionToken.Text = value;
+            if (settings.TryGetValue("Bucket", out value))
+                m_txtBucket.Text = value;
         }
 
         private void OnFormClosed(object sender, FormClosedEventArgs e)
@@ -137,12 +180,14 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
         }
 
 
+        private bool m_isSaveConfirmed; // saved although the connection test failed
+
         private async void OnFormClosing(object sender, FormClosingEventArgs e)
         {
             if (this.DialogResult != DialogResult.OK)
                 return;
 
-            if (this.TestResult == null || !this.TestResult.Value)
+            if ((this.TestResult == null || !this.TestResult.Value) && !m_isSaveConfirmed)
                 e.Cancel = true;
         }
 
@@ -150,8 +195,18 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
         {
             await TestConnection();
 
-            if (this.TestResult != null && this.TestResult.Value)
-                this.DialogResult = DialogResult.OK;
+            if (this.TestResult == null) return; // input missing
+
+            // #525: e.g. to save an account whose service is temporarily unreachable
+            if (!this.TestResult.Value)
+            {
+                if (!MessageService.AskYesNo("The connection test failed.\r\n\r\nSave the account anyway?", this.Text, false))
+                    return;
+
+                m_isSaveConfirmed = true;
+            }
+
+            this.DialogResult = DialogResult.OK;
         }
         
         private void OnUseSessionTokenChanged(object sender, EventArgs e)

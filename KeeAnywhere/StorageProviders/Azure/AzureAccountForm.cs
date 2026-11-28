@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using KeeAnywhere.Configuration;
 using KeePass.UI;
+using KeePassLib.Utility;
 using Microsoft.Azure.Storage.Auth;
 
 namespace KeeAnywhere.StorageProviders.Azure
@@ -41,6 +43,19 @@ namespace KeeAnywhere.StorageProviders.Azure
             BannerFactory.CreateBannerEx(this, m_bannerImage,
                 PluginResources.KeeAnywhere_48x48, AzureResources.Keepass_Banner_Title,
                 AzureResources.Keepass_Banner_Line);
+        }
+
+        // Edit an existing account (#525). The storage account name can't be changed: KeeAnywhere uses
+        // it as the account name in database URLs - another storage account is a new account.
+        public void SetAccount(AccountConfiguration account)
+        {
+            string itemName;
+
+            m_txtAccountName.Text = account.Name;
+            m_txtAccountName.ReadOnly = true;
+            m_txtAccessToken.Text = account.Secret;
+            if (account.AdditionalSettings != null && account.AdditionalSettings.TryGetValue("AzureItemName", out itemName))
+                m_txtItemName.Text = itemName;
         }
 
         private void OnFormClosed(object sender, FormClosedEventArgs e)
@@ -127,12 +142,14 @@ namespace KeeAnywhere.StorageProviders.Azure
             ClearTestResult();
         }
 
+        private bool m_isSaveConfirmed; // saved although the connection test failed
+
         private async void OnFormClosing(object sender, FormClosingEventArgs e)
         {
             if (this.DialogResult != DialogResult.OK)
                 return;
 
-            if (this.TestResult == null || !this.TestResult.Value)
+            if ((this.TestResult == null || !this.TestResult.Value) && !m_isSaveConfirmed)
                 e.Cancel = true;
         }
 
@@ -140,8 +157,18 @@ namespace KeeAnywhere.StorageProviders.Azure
         {
             await TestConnection();
 
-            if (this.TestResult != null && this.TestResult.Value)
-                this.DialogResult = DialogResult.OK;
+            if (this.TestResult == null) return; // input missing
+
+            // #525: e.g. to save an account whose service is temporarily unreachable
+            if (!this.TestResult.Value)
+            {
+                if (!MessageService.AskYesNo("The connection test failed.\r\n\r\nSave the account anyway?", this.Text, false))
+                    return;
+
+                m_isSaveConfirmed = true;
+            }
+
+            this.DialogResult = DialogResult.OK;
         }
     }
 }

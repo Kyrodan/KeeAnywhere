@@ -57,6 +57,35 @@ namespace KeeAnywhere
             return existingAccount;
         }
 
+        // #525: edit an account configured with a form; the account name (used in database URLs) stays the same
+        public async Task<bool> EditAccount(AccountConfiguration account)
+        {
+            var descriptor = StorageRegistry.Descriptors.FirstOrDefault(_ => _.Type == account.Type);
+            var configurator = descriptor != null ? descriptor.ConfiguratorFactory() as IEditableStorageConfigurator : null;
+            if (configurator == null)
+            {
+                MessageService.ShowInfo("This account can't be edited: it is authorized by signing in to the provider.",
+                    "To renew the authorization use 'Check'. To rename the account click its name.");
+                return false;
+            }
+
+            var edited = await configurator.EditAccount(account);
+            if (edited == null) return false;
+
+            if (_configService.Accounts.Any(_ => _ != account && _.Type == edited.Type && _.Id == edited.Id))
+            {
+                MessageService.ShowWarning("Another account with these settings already exists.", "Discarding changes.");
+                return false;
+            }
+
+            InvalidateProviderCache(account);
+            account.Id = edited.Id;
+            account.Secret = edited.Secret;
+            account.AdditionalSettings = edited.AdditionalSettings;
+
+            return true;
+        }
+
         public async Task CheckOrUpdateAccount(AccountConfiguration account)
         {
             var provider = _storageService.GetProviderByAccount(account);

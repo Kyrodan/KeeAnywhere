@@ -148,12 +148,12 @@
     <value>Authorize to Azure</value>
   </data>
   <data name="Label_Access_Token_Blob" xml:space="preserve">
-    <value>Access Key or SAS</value>
+    <value>Access key or SAS:</value>
   </data>
   <data name="Label_Item_Name_Blob" xml:space="preserve">
-    <value>Blob Path</value>
+    <value>Blob path:</value>
   </data>
   <data name="Label_Item_Name_File" xml:space="preserve">
-    <value>File Path</value>
+    <value>File path:</value>
   </data>
 </root>

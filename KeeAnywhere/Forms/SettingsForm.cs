@@ -173,6 +173,21 @@ namespace KeeAnywhere.Forms
             UIUtil.Scroll(m_lvAccounts, s, true);
 
             m_lvAccounts.EndUpdate();
+
+            UpdateAccountButtons();
+        }
+
+        private void UpdateAccountButtons()
+        {
+            var isSelected = m_lvAccounts.SelectedItems.Count > 0;
+            m_btnAccountEdit.Enabled = isSelected;
+            m_btnAccountRemove.Enabled = isSelected;
+            m_btnAccountCheck.Enabled = isSelected;
+        }
+
+        private void OnAccountSelectionChanged(object sender, EventArgs e)
+        {
+            UpdateAccountButtons();
         }
 
         private void InitGeneralTab()
@@ -203,6 +218,17 @@ namespace KeeAnywhere.Forms
 
             await m_uiService.CreateOrUpdateAccount(((StorageDescriptor)item.Tag).Type);
             UpdateAccountList();
+        }
+
+        private async void OnAccountEdit(object sender, EventArgs e)
+        {
+            if (m_lvAccounts.SelectedItems.Count != 1) return;
+
+            var account = m_lvAccounts.SelectedItems[0].Tag as AccountConfiguration;
+            if (account == null) return;
+
+            if (await m_uiService.EditAccount(account))
+                UpdateAccountList();
         }
 
         private void OnAccountRemove(object sender, EventArgs e)

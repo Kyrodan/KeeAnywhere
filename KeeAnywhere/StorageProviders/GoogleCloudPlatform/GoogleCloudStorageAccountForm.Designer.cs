@@ -120,22 +120,20 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
             // m_lblAccessKey
             // 
             this.m_lblAccessKey.AutoSize = true;
-            this.m_lblAccessKey.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblAccessKey.Location = new System.Drawing.Point(6, 22);
             this.m_lblAccessKey.Name = "m_lblAccessKey";
             this.m_lblAccessKey.Size = new System.Drawing.Size(150, 13);
             this.m_lblAccessKey.TabIndex = 0;
-            this.m_lblAccessKey.Text = "Service Account Key File";
+            this.m_lblAccessKey.Text = "Service account key file:";
             // 
             // m_lblProjectId
             // 
             this.m_lblProjectId.AutoSize = true;
-            this.m_lblProjectId.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblProjectId.Location = new System.Drawing.Point(6, 48);
             this.m_lblProjectId.Name = "m_lblProjectId";
             this.m_lblProjectId.Size = new System.Drawing.Size(64, 13);
             this.m_lblProjectId.TabIndex = 0;
-            this.m_lblProjectId.Text = "Project ID";
+            this.m_lblProjectId.Text = "Project ID:";
             // 
             // m_btnBrowse
             // 
@@ -157,7 +155,6 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
             this.m_grpCredentials.Controls.Add(this.m_lblAccessKey);
             this.m_grpCredentials.Controls.Add(this.m_txtProjectId);
             this.m_grpCredentials.Controls.Add(this.m_txtKeyFileLocation);
-            this.m_grpCredentials.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_grpCredentials.Location = new System.Drawing.Point(12, 66);
             this.m_grpCredentials.Name = "m_grpCredentials";
             this.m_grpCredentials.Size = new System.Drawing.Size(429, 77);

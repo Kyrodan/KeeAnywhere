@@ -9,11 +9,22 @@ using KeePass.UI;
 
 namespace KeeAnywhere.StorageProviders.AmazonS3
 {
-    public class AmazonS3StorageConfigurator : IStorageConfigurator
+    public class AmazonS3StorageConfigurator : IEditableStorageConfigurator
     {
-        public async Task<AccountConfiguration> CreateAccount()
+        public Task<AccountConfiguration> CreateAccount()
+        {
+            return ShowAccountForm(null);
+        }
+
+        public Task<AccountConfiguration> EditAccount(AccountConfiguration account)
+        {
+            return ShowAccountForm(account);
+        }
+
+        private async Task<AccountConfiguration> ShowAccountForm(AccountConfiguration existing)
         {
             var dlg = new AmazonS3AccountForm();
+            if (existing != null) dlg.SetAccount(existing);
             var result = UIUtil.ShowDialogAndDestroy(dlg);
 
             if (result != DialogResult.OK)

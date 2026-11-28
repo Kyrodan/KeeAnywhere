@@ -46,9 +46,9 @@ The source code is licensed under the [MIT license](https://github.com/Kyrodan/K
 ## How do I connect S3 compatible storage (MinIO, Garage, ...)? {#s3-compatible}
 Use the provider `S3 Object Storage` (up to version 2.3: `Amazon S3`) - it works with public S3 compatible services as well as with self-hosted S3 servers (e.g. MinIO, Garage, SeaweedFS, Ceph):
 1. Go to `Tools - KeeAnywhere Settings...`, click `Add...` and choose `S3 Object Storage` (up to version 2.3: `Amazon S3`).
-2. Enter `Access Key` and `Secret Key` of your S3 user.
+2. Enter `Access key` and `Secret key` of your S3 user.
 3. Under `Endpoint` select `Other URL` and enter the URL of your server, e.g. `https://minio.example.lan:9000`.
-4. If your server expects a specific region for signing requests, enter it under `Override Auth Region` (e.g. `us-east-1`, which is the default of MinIO).
+4. If your server expects a specific region for signing requests, enter it under `Override auth region` (e.g. `us-east-1`, which is the default of MinIO).
 5. Click `Test`.
 
 _Remarks:_
@@ -87,11 +87,11 @@ Starting with version 2.4.0 you can omit `s3:ListAllMyBuckets`: enter the bucket
 The account key grants full access to the complete storage account. With a SAS token (Shared Access Signature) access can be restricted to a single container, with limited permissions and an expiry date:
 1. Create a SAS token for your container (e.g. in the Azure Portal: `Storage account - Containers - <your container> - Shared access tokens`, preferably based on a stored access policy so it can be revoked). Required permissions: Read, Add, Create, Write, Delete and List.
 2. In KeeAnywhere go to `Tools - KeeAnywhere Settings...`, click `Add...` and choose `Azure Blob Storage`.
-3. Enter the name of your storage account, paste the SAS token (or the complete SAS URL) into `Access Key or SAS` and enter the container name as `Blob Path`.
+3. Enter the name of your storage account, paste the SAS token (or the complete SAS URL) into `Access key or SAS` and enter the container name as `Blob path`.
 
 _Remarks:_
 * The container must already exist - KeeAnywhere cannot create it with a SAS token.
-* When the SAS token has expired, create a new one and add the account again with the same storage account and container - only the token is updated then.
+* When the SAS token has expired, create a new one and edit the account (`Edit...` in `Tools - KeeAnywhere Settings`, starting with version 2.4.0) or add it again with the same storage account and container - only the token is updated then.
 * SAS tokens are supported for Azure Blob storage only (not for Azure File storage).
 
 # Google Drive

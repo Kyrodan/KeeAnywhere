@@ -36,6 +36,7 @@
             this.m_btnAccountCheck = new System.Windows.Forms.Button();
             this.m_btnAccountAdd = new KeeAnywhere.Forms.DropDownButton();
             this.m_mnuAdd = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.m_btnAccountEdit = new System.Windows.Forms.Button();
             this.m_btnAccountRemove = new System.Windows.Forms.Button();
             this.m_lvAccounts = new System.Windows.Forms.ListView();
             this.m_imlProviderIcons = new System.Windows.Forms.ImageList(this.components);
@@ -120,6 +121,7 @@
             // 
             this.m_tabAccounts.Controls.Add(this.m_btnAccountCheck);
             this.m_tabAccounts.Controls.Add(this.m_btnAccountAdd);
+            this.m_tabAccounts.Controls.Add(this.m_btnAccountEdit);
             this.m_tabAccounts.Controls.Add(this.m_btnAccountRemove);
             this.m_tabAccounts.Controls.Add(this.m_lvAccounts);
             this.m_tabAccounts.Controls.Add(this.lnklblHelpMeChooseAccountStorage);
@@ -137,10 +139,10 @@
             // m_btnAccountCheck
             // 
             this.m_btnAccountCheck.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.m_btnAccountCheck.Location = new System.Drawing.Point(490, 96);
+            this.m_btnAccountCheck.Location = new System.Drawing.Point(490, 125);
             this.m_btnAccountCheck.Name = "m_btnAccountCheck";
             this.m_btnAccountCheck.Size = new System.Drawing.Size(75, 23);
-            this.m_btnAccountCheck.TabIndex = 12;
+            this.m_btnAccountCheck.TabIndex = 13;
             this.m_btnAccountCheck.Text = "Check";
             this.m_btnAccountCheck.UseVisualStyleBackColor = true;
             this.m_btnAccountCheck.Click += new System.EventHandler(this.OnAccountCheck);
@@ -161,13 +163,24 @@
             this.m_mnuAdd.Name = "m_mnuAdd";
             this.m_mnuAdd.Size = new System.Drawing.Size(61, 4);
             // 
+            // m_btnAccountEdit
+            // 
+            this.m_btnAccountEdit.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.m_btnAccountEdit.Location = new System.Drawing.Point(490, 67);
+            this.m_btnAccountEdit.Name = "m_btnAccountEdit";
+            this.m_btnAccountEdit.Size = new System.Drawing.Size(75, 23);
+            this.m_btnAccountEdit.TabIndex = 11;
+            this.m_btnAccountEdit.Text = "Edit...";
+            this.m_btnAccountEdit.UseVisualStyleBackColor = true;
+            this.m_btnAccountEdit.Click += new System.EventHandler(this.OnAccountEdit);
+            // 
             // m_btnAccountRemove
             // 
             this.m_btnAccountRemove.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.m_btnAccountRemove.Location = new System.Drawing.Point(490, 67);
+            this.m_btnAccountRemove.Location = new System.Drawing.Point(490, 96);
             this.m_btnAccountRemove.Name = "m_btnAccountRemove";
             this.m_btnAccountRemove.Size = new System.Drawing.Size(75, 23);
-            this.m_btnAccountRemove.TabIndex = 11;
+            this.m_btnAccountRemove.TabIndex = 12;
             this.m_btnAccountRemove.Text = "Remove";
             this.m_btnAccountRemove.UseVisualStyleBackColor = true;
             this.m_btnAccountRemove.Click += new System.EventHandler(this.OnAccountRemove);
@@ -190,6 +203,8 @@
             this.m_lvAccounts.UseCompatibleStateImageBehavior = false;
             this.m_lvAccounts.View = System.Windows.Forms.View.Details;
             this.m_lvAccounts.AfterLabelEdit += new System.Windows.Forms.LabelEditEventHandler(this.OnAfterLabelEdit);
+            this.m_lvAccounts.ItemActivate += new System.EventHandler(this.OnAccountEdit);
+            this.m_lvAccounts.SelectedIndexChanged += new System.EventHandler(this.OnAccountSelectionChanged);
             // 
             // m_imlProviderIcons
             // 
@@ -675,6 +690,7 @@
         private System.Windows.Forms.LinkLabel lnklblHelpMeChooseAccountStorage;
         private System.Windows.Forms.ListView m_lvAccounts;
         private System.Windows.Forms.Button m_btnAccountRemove;
+        private System.Windows.Forms.Button m_btnAccountEdit;
         private System.Windows.Forms.Label m_lblAboutVersion;
         private System.Windows.Forms.ContextMenuStrip m_mnuAdd;
         private DropDownButton m_btnAccountAdd;
