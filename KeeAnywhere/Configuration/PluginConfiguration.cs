@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.Serialization;
@@ -60,6 +61,10 @@ namespace KeeAnywhere.Configuration
 
         [DataMember]
         public AccountIdentifier FilePickerLastUsedAccount { get; set; }
+
+        // Last folder in the file dialog per account (#174): key "Type:Name", value path of the folder
+        [DataMember]
+        public Dictionary<string, string> FilePickerLastUsedFolders { get; set; }
 
         // Shortcut of "Open from Cloud Drive..." (#426): null = default, Keys.None = no shortcut
         // (Ctrl+Alt+O is AltGr+O, which some keyboard layouts need for characters like 'ó')
