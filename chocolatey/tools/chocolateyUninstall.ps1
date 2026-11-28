@@ -1,10 +1,13 @@
 ﻿# powershell v2 compatibility
 $psVer = $PSVersionTable.PSVersion.Major
 if ($psver -ge 3) {
-  function Get-ChildItemDir {Get-ChildItem -Directory $args}
+  function Get-ChildItemDir {Get-ChildItem -Directory @args}
 } else {
-  function Get-ChildItemDir {Get-ChildItem $args}
+  function Get-ChildItemDir {Get-ChildItem @args}
 }
+
+# Errors like "access denied" must fail the uninstallation instead of being reported as success
+$ErrorActionPreference = 'Stop'
 
 $packageName = 'keepass-plugin-keeanywhere'
 $packageSearch = 'KeePass Password Safe'
@@ -49,6 +52,14 @@ if ($pluginPath.Count -eq 0) {
   throw "Plugins directory not found."
 }
 
-Remove-Item -Path (Join-Path $pluginPath "KeeAnywhere") -Recurse -Force -ErrorAction SilentlyContinue
-# PLGX file of versions up to 2.3.0
-Remove-Item -Path (Join-Path $pluginPath "$($packageName).plgx") -Force -ErrorAction SilentlyContinue
+try {
+  $installDir = Join-Path $pluginPath "KeeAnywhere"
+  if (Test-Path $installDir) { Remove-Item -Path $installDir -Recurse -Force }
+  # PLGX file of versions up to 2.3.0
+  $plgxFile = Join-Path $pluginPath "$($packageName).plgx"
+  if (Test-Path $plgxFile) { Remove-Item -Path $plgxFile -Force }
+}
+catch {
+  # e.g. Chocolatey started without administrator rights (UniGetUI) and KeePass installed in Program Files
+  throw "Uninstalling KeeAnywhere from '$installPath' failed: $($_.Exception.Message) If KeePass is installed in Program Files, uninstall this package with administrator rights."
+}

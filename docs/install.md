@@ -37,6 +37,8 @@ _Remarks:_ This proves the origin of the file, not that the code is free of bugs
 ## Automatic Installation using Chocolatey/Scoop
 [Chocolatey](https://chocolatey.org/) is a package manager for Windows. To install KeeAnywhere (and KeePass, if not present) just type `choco install keepass-plugin-keeanywhere` in a command shell.
 
+_Remarks:_ If KeePass is installed in *Program Files*, the Chocolatey package needs administrator rights (run the command shell as administrator). Graphical package managers like [UniGetUI](https://github.com/Devolutions/UniGetUI) run Chocolatey without administrator rights by default - choose to install (or update) the package as administrator there. Starting with version 2.4.0 the installation fails with an error message if the plugin can't be copied; older versions reported success although nothing was installed.
+
 [Scoop](https://scoop.sh/) is an [alternative to Chocolatey](https://github.com/ScoopInstaller/Scoop/wiki/Chocolatey-Comparison) on Windows. KeeAnywhere is available in Scoop's *extras* bucket, so add this bucket first. Type in PowerShell:
 
 ```

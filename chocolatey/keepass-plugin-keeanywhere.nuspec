@@ -20,6 +20,8 @@ Supported providers:
 * Google Cloud Storage
 * HiDrive
 * OneDrive
+
+If KeePass is installed in Program Files, this package needs administrator rights. In graphical package managers (e.g. UniGetUI) install or update it as administrator.
     </description>
     <packageSourceUrl>https://github.com/kyrodan/keeanywhere/tree/master/chocolatey</packageSourceUrl>
     <projectUrl>https://keeanywhere.de</projectUrl>
