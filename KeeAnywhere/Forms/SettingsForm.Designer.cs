@@ -379,9 +379,9 @@
             // 
             this.m_btnResetShortcut.Location = new System.Drawing.Point(331, 15);
             this.m_btnResetShortcut.Name = "m_btnResetShortcut";
-            this.m_btnResetShortcut.Size = new System.Drawing.Size(75, 23);
+            this.m_btnResetShortcut.Size = new System.Drawing.Size(105, 23);
             this.m_btnResetShortcut.TabIndex = 2;
-            this.m_btnResetShortcut.Text = "Default";
+            this.m_btnResetShortcut.Text = "Reset to default";
             this.m_btnResetShortcut.UseVisualStyleBackColor = true;
             this.m_btnResetShortcut.Click += new System.EventHandler(this.OnResetShortcut);
             // 
