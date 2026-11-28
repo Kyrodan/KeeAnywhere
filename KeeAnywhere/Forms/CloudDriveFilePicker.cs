@@ -453,8 +453,9 @@ namespace KeeAnywhere.Forms
                     SetWaitState(false);
                     break;
                 case StorageProviderItemType.File:
-                    this.DialogResult = DialogResult.OK;
-                    this.Close();
+                    // Same checks as the OK button (e.g. confirmation before overwriting a file when saving)
+                    m_txtFilename.Text = item.Name;
+                    OnOkClick(sender, e);
                     break;
             }
         }
