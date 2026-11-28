@@ -191,6 +191,11 @@ namespace KeeAnywhere.Forms
             UpdateBackupState();
         }
 
+        private void OnResetShortcut(object sender, EventArgs e)
+        {
+            m_hkOpenFromCloudDrive.HotKey = PluginConfiguration.DefaultOpenFromCloudDriveShortcut;
+        }
+
         private async void OnAccountAdd(object sender, EventArgs e)
         {
             var item = sender as ToolStripMenuItem;
