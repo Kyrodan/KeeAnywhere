@@ -65,8 +65,8 @@
 
       {% if site.github.is_project_page and page.url == '/' %}
       <div class="banner-buttons">
-        <!-- the ZIP file has to be unpacked into a subfolder - the installation page explains it and links the files -->
-        <a href="{{ '/use/installation' | relative_url }}" class="btn btn-primary">Download {{ site.github.latest_release.tag_name }}</a>
+        <!-- the ZIP file has to be unpacked into a subfolder - the install page explains it and links the files -->
+        <a href="{{ '/install' | relative_url }}" class="btn btn-primary">Install {{ site.github.latest_release.tag_name }}</a>
         <a href="{{ site.github.issues_url }}" class="btn" target="_blank" rel="noopener noreferrer">Found a bug?</a>
         <a href="{{ site.github.repository_url }}" class="btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
       </div>

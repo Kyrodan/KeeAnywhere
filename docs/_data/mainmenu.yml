@@ -8,3 +8,6 @@
   url: /privacy
 - title: Terms
   url: /terms
+- title: Install
+  url: /install
+  highlight: true

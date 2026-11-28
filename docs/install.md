@@ -1,12 +1,14 @@
 ---
 title: Installation
+description: Download and install KeeAnywhere
+redirect_from: /use/installation.html
 ---
 # Prerequisites
 Please install the following prerequisites first:
 * KeePass 2.62 or newer
 * Windows with .NET Framework 4.8 or newer
 
-_Remarks:_ Linux/Mono and Wine are currently not supported - see [Known Issues](known_issues).
+_Remarks:_ Linux/Mono and Wine are currently not supported - see [Known Issues](/use/known_issues).
 
 # Installation
 Please choose between manual installation and an automatic installation.
@@ -42,14 +44,14 @@ _Remarks:_ The Scoop package is maintained by the Scoop community and may be upd
 * **Switching from the PLGX file to the ZIP file:** delete the old PLGX file (e.g. `KeeAnywhere.plgx` or `keepass-plugin-keeanywhere.plgx`) from the `Plugins` folder - otherwise KeeAnywhere is loaded twice.
 * **Chocolatey/Scoop:** close KeePass and update the package as usual. Starting with version 2.4.0 the Chocolatey package installs the ZIP file (DLL version) into `Plugins\KeeAnywhere` and removes the PLGX file of older versions automatically.
 
-If you used the **ZIP file** of an older version before somewhere else than in `Plugins\KeeAnywhere` (e.g. as workaround for KeeAnywhere 2.1.0 with KeePass 2.62), remove **all** of its files before installing the new version - otherwise old libraries may be loaded and KeeAnywhere cannot be loaded anymore (see [Troubleshooting](troubleshooting#plugin-cannot-be-loaded-after-an-update)):
+If you used the **ZIP file** of an older version before somewhere else than in `Plugins\KeeAnywhere` (e.g. as workaround for KeeAnywhere 2.1.0 with KeePass 2.62), remove **all** of its files before installing the new version - otherwise old libraries may be loaded and KeeAnywhere cannot be loaded anymore (see [Troubleshooting](/use/troubleshooting#plugin-cannot-be-loaded-after-an-update)):
 1. Close KeePass.
 2. Remove all files of the old version (`KeeAnywhere.dll` and about 60 other DLL files like `Microsoft.Graph.dll`, `Box.V2.dll`, `Dropbox.Api.dll`, `Google.Apis*.dll`, ...). Check the `Plugins` folder **including all subfolders** and the KeePass program folder itself (the folder containing `KeePass.exe`) - only KeePass' own files should be there.
 3. Delete the KeePass plugin cache: the folder `%LOCALAPPDATA%\KeePass\PluginCache`.
 4. Install the new version as described above.
 
 # Verify correct installation
-After installation please start KeePass (with the PLGX file, KeePass compiles KeeAnywhere now). If KeeAnywhere cannot be loaded, an error occurs. In this case please follow [Troubleshooting](troubleshooting). 
+After installation please start KeePass (with the PLGX file, KeePass compiles KeeAnywhere now). If KeeAnywhere cannot be loaded, an error occurs. In this case please follow [Troubleshooting](/use/troubleshooting). 
 
 Verify that all conditions are met:
 * Under `Tools - Plugins...` an entry for KeeAnywhere exists

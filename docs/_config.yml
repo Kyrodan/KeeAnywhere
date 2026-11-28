@@ -28,7 +28,6 @@ collections:
     output: true
     order:
       - start
-      - installation.md
       - first_use.md
       - advanced_topics.md
       - troubleshooting.md
@@ -52,6 +51,7 @@ markdown: kramdown
 plugins:
 #  - jekyll-feed
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
