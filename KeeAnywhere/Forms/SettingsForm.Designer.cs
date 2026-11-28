@@ -47,6 +47,7 @@
             this.m_gbShortcuts = new System.Windows.Forms.GroupBox();
             this.m_lblOpenFromCloudDrive = new System.Windows.Forms.Label();
             this.m_hkOpenFromCloudDrive = new KeePass.UI.HotKeyControlEx();
+            this.m_btnResetShortcut = new System.Windows.Forms.Button();
             this.m_gbBackup = new System.Windows.Forms.GroupBox();
             this.m_btnBackupToLocalFolder = new System.Windows.Forms.Button();
             this.m_numUpDownBackupCopies = new System.Windows.Forms.NumericUpDown();
@@ -182,7 +183,7 @@
             this.m_lvAccounts.Location = new System.Drawing.Point(7, 38);
             this.m_lvAccounts.MultiSelect = false;
             this.m_lvAccounts.Name = "m_lvAccounts";
-            this.m_lvAccounts.Size = new System.Drawing.Size(476, 217);
+            this.m_lvAccounts.Size = new System.Drawing.Size(476, 269);
             this.m_lvAccounts.SmallImageList = this.m_imlProviderIcons;
             this.m_lvAccounts.Sorting = System.Windows.Forms.SortOrder.Ascending;
             this.m_lvAccounts.TabIndex = 9;
@@ -348,6 +349,7 @@
             // 
             this.m_gbShortcuts.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.m_gbShortcuts.Controls.Add(this.m_btnResetShortcut);
             this.m_gbShortcuts.Controls.Add(this.m_hkOpenFromCloudDrive);
             this.m_gbShortcuts.Controls.Add(this.m_lblOpenFromCloudDrive);
             this.m_gbShortcuts.Location = new System.Drawing.Point(6, 261);
@@ -372,6 +374,16 @@
             this.m_hkOpenFromCloudDrive.Name = "m_hkOpenFromCloudDrive";
             this.m_hkOpenFromCloudDrive.Size = new System.Drawing.Size(180, 20);
             this.m_hkOpenFromCloudDrive.TabIndex = 1;
+            // 
+            // m_btnResetShortcut
+            // 
+            this.m_btnResetShortcut.Location = new System.Drawing.Point(331, 15);
+            this.m_btnResetShortcut.Name = "m_btnResetShortcut";
+            this.m_btnResetShortcut.Size = new System.Drawing.Size(75, 23);
+            this.m_btnResetShortcut.TabIndex = 2;
+            this.m_btnResetShortcut.Text = "Default";
+            this.m_btnResetShortcut.UseVisualStyleBackColor = true;
+            this.m_btnResetShortcut.Click += new System.EventHandler(this.OnResetShortcut);
             // 
             // m_gbOfflineCache
             // 
@@ -449,7 +461,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.m_lblAboutExplanation.Location = new System.Drawing.Point(12, 66);
             this.m_lblAboutExplanation.Name = "m_lblAboutExplanation";
-            this.m_lblAboutExplanation.Size = new System.Drawing.Size(560, 122);
+            this.m_lblAboutExplanation.Size = new System.Drawing.Size(560, 174);
             this.m_lblAboutExplanation.TabIndex = 8;
             this.m_lblAboutExplanation.Text = resources.GetString("m_lblAboutExplanation.Text");
             this.m_lblAboutExplanation.UseMnemonic = false;
@@ -684,6 +696,7 @@
         private System.Windows.Forms.GroupBox m_gbShortcuts;
         private System.Windows.Forms.Label m_lblOpenFromCloudDrive;
         private KeePass.UI.HotKeyControlEx m_hkOpenFromCloudDrive;
+        private System.Windows.Forms.Button m_btnResetShortcut;
         private System.Windows.Forms.Button m_btnOpenCacheFolder;
         private System.Windows.Forms.Button m_btnClearCache;
         private System.Windows.Forms.GroupBox m_gbBackup;
