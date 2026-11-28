@@ -21,15 +21,19 @@ if %errorlevel% NEQ 0 goto error
 
 :package_plgx
 copy KeeAnywhere\bin\Release\KeeAnywhere.plgx build\dist\KeeAnywhere-%version%.plgx
+if %errorlevel% NEQ 0 goto error
 
 :package_zip
 cd KeeAnywhere\bin\Release
 ..\..\..\%zip% a -tzip ..\..\..\build\dist\KeeAnywhere-%version%.zip -x!*.plgx -x!*.pdb -x!*.xml -x!*.config -x!KeePass.*
+rem check the result of 7-Zip, not of the following cd
+set ziperror=%errorlevel%
 cd ..\..\..
-if %errorlevel% NEQ 0 goto error
+if %ziperror% NEQ 0 goto error
 
 :package_chocolatey
 xcopy /s /i chocolatey build\chocolatey
+if %errorlevel% NEQ 0 goto error
 rem the Chocolatey package contains the DLL version (content of the ZIP file)
 %zip% x build\dist\KeeAnywhere-%version%.zip -obuild\chocolatey\tools\KeeAnywhere
 if %errorlevel% NEQ 0 goto error
