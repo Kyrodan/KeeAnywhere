@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Amazon;
 using Amazon.Runtime;
+using KeeAnywhere.Configuration;
 using KeePass.UI;
 
 namespace KeeAnywhere.StorageProviders.AmazonS3
@@ -30,6 +32,46 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
                 "Please enter your Amazon S3 or S3 compatible credentials here.");
 
             m_rbTypeAmazon.Checked = true;
+
+            if (m_account != null)
+                FillFromAccount(m_account);
+        }
+
+        private AccountConfiguration m_account;
+
+        // Edit an existing account (#525): the form is filled on load
+        public void SetAccount(AccountConfiguration account)
+        {
+            m_account = account;
+        }
+
+        private void FillFromAccount(AccountConfiguration account)
+        {
+            var settings = account.AdditionalSettings ?? new Dictionary<string, string>();
+            string value;
+
+            m_txtAccessKey.Text = account.Id;
+            m_txtSecretKey.Text = account.Secret;
+
+            if (settings.TryGetValue("EndpointURL", out value))
+            {
+                m_rbTypeOther.Checked = true;
+                m_cmbEndpointUrl.Text = value;
+                if (settings.TryGetValue("OverridedAuthRegion", out value))
+                    m_authRegion.Text = value;
+            }
+            else if (settings.TryGetValue("AWSRegion", out value))
+            {
+                var region = ((List<RegionEndpoint>)m_cmbRegion.DataSource).FirstOrDefault(_ => _.SystemName == value);
+                if (region != null) m_cmbRegion.SelectedItem = region;
+            }
+
+            if (settings.TryGetValue("UseSessionToken", out value))
+                m_chkUseSessionToken.Checked = Convert.ToBoolean(value);
+            if (settings.TryGetValue("SessionToken", out value))
+                m_txtSessionToken.Text = value;
+            if (settings.TryGetValue("Bucket", out value))
+                m_txtBucket.Text = value;
         }
 
         private void OnFormClosed(object sender, FormClosedEventArgs e)

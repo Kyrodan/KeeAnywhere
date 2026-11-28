@@ -7,7 +7,7 @@ using KeePass.UI;
 
 namespace KeeAnywhere.StorageProviders.Azure
 {
-    public class AzureStorageConfigurator : IStorageConfigurator
+    public class AzureStorageConfigurator : IEditableStorageConfigurator
     {
         private readonly StorageType _storageType;
 
@@ -20,9 +20,20 @@ namespace KeeAnywhere.StorageProviders.Azure
             _storageType = storageType;
         }
 
-        public async Task<AccountConfiguration> CreateAccount()
+        public Task<AccountConfiguration> CreateAccount()
+        {
+            return ShowAccountForm(null);
+        }
+
+        public Task<AccountConfiguration> EditAccount(AccountConfiguration account)
+        {
+            return ShowAccountForm(account);
+        }
+
+        private async Task<AccountConfiguration> ShowAccountForm(AccountConfiguration existing)
         {
             var dlg = new AzureAccountForm(_storageType);
+            if (existing != null) dlg.SetAccount(existing);
             var result = await Task.Run(() => UIUtil.ShowDialogAndDestroy(dlg));
 
             if (result != DialogResult.OK)

@@ -9,17 +9,28 @@ using KeePass.UI;
 
 namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
 {
-    public class GoogleCloudStorageConfigurator : IStorageConfigurator
+    public class GoogleCloudStorageConfigurator : IEditableStorageConfigurator
     {
-        public async Task<AccountConfiguration> CreateAccount()
+        public Task<AccountConfiguration> CreateAccount()
+        {
+            return ShowAccountForm(null);
+        }
+
+        public Task<AccountConfiguration> EditAccount(AccountConfiguration account)
+        {
+            return ShowAccountForm(account);
+        }
+
+        private async Task<AccountConfiguration> ShowAccountForm(AccountConfiguration existing)
         {
             var dlg = new GoogleCloudStorageAccountForm();
+            if (existing != null) dlg.SetAccount(existing);
             var result = UIUtil.ShowDialogAndDestroy(dlg);
 
             if (result != DialogResult.OK)
                 return null;
 
-            var credentialsJson = File.ReadAllText(dlg.KeyFile);
+            var credentialsJson = string.IsNullOrEmpty(dlg.KeyFile) ? dlg.CurrentKeyJson : File.ReadAllText(dlg.KeyFile);
             var credentials = GoogleCredential.FromJson(credentialsJson);
             var serviceCredentials = credentials.UnderlyingCredential as ServiceAccountCredential;
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using KeeAnywhere.Configuration;
 using KeePass.UI;
 using Microsoft.Azure.Storage.Auth;
 
@@ -41,6 +42,19 @@ namespace KeeAnywhere.StorageProviders.Azure
             BannerFactory.CreateBannerEx(this, m_bannerImage,
                 PluginResources.KeeAnywhere_48x48, AzureResources.Keepass_Banner_Title,
                 AzureResources.Keepass_Banner_Line);
+        }
+
+        // Edit an existing account (#525). The storage account name can't be changed: KeeAnywhere uses
+        // it as the account name in database URLs - another storage account is a new account.
+        public void SetAccount(AccountConfiguration account)
+        {
+            string itemName;
+
+            m_txtAccountName.Text = account.Name;
+            m_txtAccountName.ReadOnly = true;
+            m_txtAccessToken.Text = account.Secret;
+            if (account.AdditionalSettings != null && account.AdditionalSettings.TryGetValue("AzureItemName", out itemName))
+                m_txtItemName.Text = itemName;
         }
 
         private void OnFormClosed(object sender, FormClosedEventArgs e)

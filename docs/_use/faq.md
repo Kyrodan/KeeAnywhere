@@ -91,7 +91,7 @@ The account key grants full access to the complete storage account. With a SAS t
 
 _Remarks:_
 * The container must already exist - KeeAnywhere cannot create it with a SAS token.
-* When the SAS token has expired, create a new one and add the account again with the same storage account and container - only the token is updated then.
+* When the SAS token has expired, create a new one and edit the account (`Edit...` in `Tools - KeeAnywhere Settings`, starting with version 2.4.0) or add it again with the same storage account and container - only the token is updated then.
 * SAS tokens are supported for Azure Blob storage only (not for Azure File storage).
 
 # Google Drive

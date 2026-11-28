@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Google.Apis.Auth.OAuth2;
 using Google.Cloud.Storage.V1;
+using KeeAnywhere.Configuration;
 using KeePass.UI;
 
 
@@ -26,6 +27,22 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
                 "Please enter your Google Cloud Storage credentials here.");
         }
 
+        // Edit an existing account (#525): the key file is stored as JSON only (not its path),
+        // so an empty key file keeps the current key
+        public void SetAccount(AccountConfiguration account)
+        {
+            string projectId;
+
+            CurrentKeyJson = account.Secret;
+            if (account.AdditionalSettings != null && account.AdditionalSettings.TryGetValue("ProjectId", out projectId))
+                m_txtProjectId.Text = projectId;
+
+            m_lblTestResult.Text = "Leave the key file empty to keep the current key.";
+            m_lblTestResult.Visible = true;
+        }
+
+        public string CurrentKeyJson { get; private set; }
+
         private void OnFormClosed(object sender, FormClosedEventArgs e)
         {
             GlobalWindowManager.RemoveWindow(this);
@@ -42,7 +59,7 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
 
             m_lblTestResult.Visible = true;
 
-            if (string.IsNullOrEmpty(this.KeyFile))
+            if (string.IsNullOrEmpty(this.KeyFile) && CurrentKeyJson == null)
             {
                 m_lblTestResult.Text = "Please select a key file.";
                 return;
@@ -61,7 +78,9 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
 
             try
             {
-                GoogleCredential credentials = GoogleCredential.FromFile(this.KeyFile);
+                GoogleCredential credentials = string.IsNullOrEmpty(this.KeyFile)
+                    ? GoogleCredential.FromJson(CurrentKeyJson)
+                    : GoogleCredential.FromFile(this.KeyFile);
                 if (credentials == null)
                 {
                     m_lblTestResult.Text = "The provided key file is invalid.";
