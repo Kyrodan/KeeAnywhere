@@ -162,7 +162,7 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
 
         private void m_btnBrowse_Click(object sender, EventArgs e)
         {
-            DialogResult result = this.m_dlgOpenKeyFile.ShowDialog();
+            DialogResult result = UIUtil.ShowDialog(this.m_dlgOpenKeyFile);
             if (result == DialogResult.OK)
             {
                 this.m_txtKeyFileLocation.Text = this.m_dlgOpenKeyFile.FileName;

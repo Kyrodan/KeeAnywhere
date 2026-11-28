@@ -471,7 +471,7 @@ namespace KeeAnywhere.Forms
             var dlg = m_dlgSelectBackupToLocalFolder;
             dlg.SelectedPath = m_txtBackupToLocalFolder.Text;
 
-            var result = dlg.ShowDialog(this);
+            var result = UIUtil.ShowDialog(dlg);
             if (result == DialogResult.OK)
             {
                 m_txtBackupToLocalFolder.Text = dlg.SelectedPath;
