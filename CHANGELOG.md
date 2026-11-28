@@ -21,6 +21,18 @@
 - Chocolatey: KeePass not registered as installed program was not found via `PATH`
 - \#510 The build tool PlgxTool.exe is no longer contained in the ZIP and PLGX files
 - S3: saving into a folder that exists only as key prefix (without folder object, e.g. files uploaded with the AWS CLI) failed with "404 Not Found"
+- \#532 Offline cache: after "Clear Offline Cache", saving and opening databases failed until KeePass was restarted
+- \#532 File dialog: double-clicking an existing file in "Save to Cloud Drive" overwrote it without confirmation
+- \#532 File dialog: changing the file filter while loading, clicking OK after a failed folder listing, two files with the same name (Google Drive) or selecting a provider heading in the account list caused an unhandled exception
+- \#532 Settings: errors while adding, editing or checking an account (e.g. no network connection) caused an unhandled exception ("Quit" closed KeePass); after a failed "Check" the settings stayed disabled. Google Drive, OneDrive: such errors left the authorization wait dialog open
+- \#532 Settings: the groups of the account list multiplied with every change
+- \#532 Box: no remote backups and no saving of new files for databases in the root folder; opening a missing file showed "Object reference not set to an instance of an object" instead of "file not found"
+- \#532 Google Drive: files or folders with an apostrophe in the name (e.g. `Bob's.kdbx`) couldn't be opened or saved; shortcuts could break the folder listing
+- \#532 S3: accounts of S3 compatible services added with 2.0 or 2.1 failed with "The given key was not present in the dictionary"
+- \#532 S3, Azure, Google Cloud Storage: adding an existing account again or re-authorizing it lost the new settings (e.g. S3 session token, region or endpoint)
+- \#532 File dialog: a `%` in a file name opened another file (e.g. `Pass%20words.kdbx` opened `Pass words.kdbx`)
+- \#532 Azure: the account dialog was shown in a background thread (e.g. pasting the access key could fail, the dialog wasn't modal to the settings)
+- \#532 OneDrive: requests timed out after 100 seconds instead of 5 minutes - big databases on slow connections failed (see \#139)
 
 ### Improved
 
