@@ -148,6 +148,7 @@ namespace KeeAnywhere.Forms
 
             m_lvAccounts.BeginUpdate();
             m_lvAccounts.Items.Clear();
+            m_lvAccounts.Groups.Clear();
 
             var groups =
                 StorageRegistry.Descriptors.Select(_ => new ListViewGroup(_.Type.ToString(), _.FriendlyName)).ToArray();
