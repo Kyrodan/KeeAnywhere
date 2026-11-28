@@ -155,6 +155,9 @@ namespace KeeAnywhere.Offline
 
         private async Task UpdateCache(Stream stream, string hash)
         {
+            // The folder is created at plugin start only - "Clear Offline Cache" in the settings deletes it
+            Directory.CreateDirectory(Path.GetDirectoryName(this.CachedFilename));
+
             using (var cachedStream = File.Create(this.CachedFilename))
             {
                 await stream.CopyToAsync(cachedStream);
