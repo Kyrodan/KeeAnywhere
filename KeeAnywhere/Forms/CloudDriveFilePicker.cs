@@ -26,6 +26,7 @@ namespace KeeAnywhere.Forms
         }
 
         private IStorageProvider m_provider;
+        private AccountConfiguration m_account; // account of m_provider and m_stack
         private readonly Dictionary<StorageProviderItem, ItemInfo> m_cache = new Dictionary<StorageProviderItem, ItemInfo>();
         private readonly Stack<StorageProviderItem> m_stack = new Stack<StorageProviderItem>();
         private ConfigurationService m_configService;
@@ -239,6 +240,8 @@ namespace KeeAnywhere.Forms
             if (account == null) return;
 
             SetWaitState(true);
+            SaveLastUsedFolder(); // folder of the previous account, restored when switching back
+            m_account = account;
             m_configService.PluginConfiguration.FilePickerLastUsedAccount = account.GetAccountIdentifier();
             IStorageProvider provider = null;
             try
@@ -269,12 +272,11 @@ namespace KeeAnywhere.Forms
             return folders != null && folders.TryGetValue(GetFolderKey(account), out folder) ? folder : null;
         }
 
-        // #174: remember the folder of the chosen file per account
+        // #174: remember the current folder per account (on OK and when switching the account)
         private void SaveLastUsedFolder()
         {
-            var item = m_cbAccounts.SelectedItem as ImageComboBoxItem;
-            var account = item != null ? item.Item as AccountConfiguration : null;
-            if (account == null) return;
+            var account = m_account;
+            if (account == null || m_provider == null) return;
 
             var config = m_configService.PluginConfiguration;
             if (config.FilePickerLastUsedFolders == null)
