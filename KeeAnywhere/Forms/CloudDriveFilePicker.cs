@@ -96,7 +96,6 @@ namespace KeeAnywhere.Forms
             m_isInit = true;
 
 
-            //m_ilFiletypeIcons.Images.Add("folder", PluginResources.Folder_16x16);
             m_ilFiletypeIcons.Images.Add(IconFolder, m_kpResources.B16x16_Folder);
             m_ilFiletypeIcons.Images.Add(IconDatabase, m_kpResources.B16x16_KeePass);
             m_ilFiletypeIcons.Images.Add(IconDocument, m_kpResources.B16x16_Binary);

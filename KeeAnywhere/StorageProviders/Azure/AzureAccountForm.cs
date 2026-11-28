@@ -110,7 +110,7 @@ namespace KeeAnywhere.StorageProviders.Azure
                 m_lblTestResult.Text = AzureResources.Form_Test_Succeeded;
                 this.TestResult = true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 m_lblTestResult.Text = AzureResources.Form_Test_Failed;
                 this.TestResult = false;

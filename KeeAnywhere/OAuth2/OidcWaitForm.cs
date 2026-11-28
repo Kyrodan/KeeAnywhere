@@ -21,10 +21,8 @@ namespace KeeAnywhere.OAuth2
             this.m_tokenSource = new CancellationTokenSource();
         }
 
-        public async void InitEx(StorageType type)
+        public void InitEx(StorageType type)
         {
-            if (type == null) throw new ArgumentNullException("type");
-
             var descriptor = StorageRegistry.Descriptors.FirstOrDefault(d => d.Type == type);
             if (descriptor == null) throw new ArgumentException("type not valid");
 

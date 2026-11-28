@@ -103,16 +103,6 @@ namespace KeeAnywhere {
         /// <summary>
         ///   Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Folder_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("Folder_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap GoogleCloudStorage_16x16 {
             get {
                 object obj = ResourceManager.GetObject("GoogleCloudStorage_16x16", resourceCulture);

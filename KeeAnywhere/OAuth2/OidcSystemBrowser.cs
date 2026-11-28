@@ -167,16 +167,7 @@ namespace KeeAnywhere.OAuth2
                 {
                     var context = await listener.GetContextAsync();
 
-                    string result;
-
-                    //if (options.ResponseMode == IdentityModel.OidcClient.OidcClientOptions.AuthorizeResponseMode.Redirect)
-                    //{
-                        result = context.Request.Url.Query;
-                    //}
-                    //else
-                    //{
-                    //    result = ProcessFormPost(context.Request);
-                    //}
+                    var result = context.Request.Url.Query;
 
                     await SendResponse(context.Response, context.Request.QueryString);
 
@@ -254,22 +245,6 @@ namespace KeeAnywhere.OAuth2
             // Close the response explicitly, so it is completely sent to the browser
             // before the listener gets disposed.
             response.Close();
-        }
-
-        private static string ProcessFormPost(HttpListenerRequest request)
-        {
-            if (!request.HasEntityBody)
-            {
-                return null;
-            }
-
-            using (var body = request.InputStream)
-            {
-                using (var reader = new StreamReader(body, request.ContentEncoding))
-                {
-                    return reader.ReadToEnd();
-                }
-            }
         }
 
         public static void OpenBrowser(string url)
