@@ -204,6 +204,7 @@
             this.m_lvAccounts.View = System.Windows.Forms.View.Details;
             this.m_lvAccounts.AfterLabelEdit += new System.Windows.Forms.LabelEditEventHandler(this.OnAfterLabelEdit);
             this.m_lvAccounts.ItemActivate += new System.EventHandler(this.OnAccountEdit);
+            this.m_lvAccounts.SelectedIndexChanged += new System.EventHandler(this.OnAccountSelectionChanged);
             // 
             // m_imlProviderIcons
             // 

@@ -173,6 +173,21 @@ namespace KeeAnywhere.Forms
             UIUtil.Scroll(m_lvAccounts, s, true);
 
             m_lvAccounts.EndUpdate();
+
+            UpdateAccountButtons();
+        }
+
+        private void UpdateAccountButtons()
+        {
+            var isSelected = m_lvAccounts.SelectedItems.Count > 0;
+            m_btnAccountEdit.Enabled = isSelected;
+            m_btnAccountRemove.Enabled = isSelected;
+            m_btnAccountCheck.Enabled = isSelected;
+        }
+
+        private void OnAccountSelectionChanged(object sender, EventArgs e)
+        {
+            UpdateAccountButtons();
         }
 
         private void InitGeneralTab()
