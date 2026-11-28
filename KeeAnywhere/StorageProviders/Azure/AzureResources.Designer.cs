@@ -151,7 +151,7 @@ namespace KeeAnywhere.StorageProviders.Azure {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Access Key or SAS ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Access key or SAS: ähnelt.
         /// </summary>
         internal static string Label_Access_Token_Blob {
             get {
@@ -160,7 +160,7 @@ namespace KeeAnywhere.StorageProviders.Azure {
         }
 
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Blob Path ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Blob path: ähnelt.
         /// </summary>
         internal static string Label_Item_Name_Blob {
             get {
@@ -169,7 +169,7 @@ namespace KeeAnywhere.StorageProviders.Azure {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die File Path ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die File path: ähnelt.
         /// </summary>
         internal static string Label_Item_Name_File {
             get {

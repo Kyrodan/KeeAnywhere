@@ -39,7 +39,7 @@ Steps to rename an account:
 6. Press <Enter> to save changes; Press <Esc> to cancel changes.
 
 # Edit an Account {#edit-account}
-Starting with version 2.4.0 accounts of `S3 Object Storage`, `Azure Blob Storage`, `Azure File Storage` and `Google Cloud Storage` can be edited, e.g. to change keys, endpoint, region or bucket: go to `Tools - KeeAnywhere Settings...`, select the account and click `Edit...` (or double-click the account). Change the settings and click `OK` - the connection is tested before saving.
+Starting with version 2.4.0 accounts of `S3 Object Storage`, `Azure Blob Storage`, `Azure File Storage` and `Google Cloud Storage` can be edited, e.g. to change keys, endpoint, region or bucket: go to `Tools - KeeAnywhere Settings...`, select the account and click `Edit...` (or double-click the account). Change the settings and click `OK` - the connection is tested before saving. If the test fails (e.g. because the service is temporarily unreachable), KeeAnywhere asks whether to save the account anyway.
 
 * The account name stays the same, so the URLs of your databases keep working.
 * Azure: the storage account name can't be changed - add a new account for another storage account.

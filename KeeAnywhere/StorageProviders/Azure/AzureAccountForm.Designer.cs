@@ -76,12 +76,11 @@
             // m_lblAccountName
             // 
             this.m_lblAccountName.AutoSize = true;
-            this.m_lblAccountName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblAccountName.Location = new System.Drawing.Point(15, 69);
             this.m_lblAccountName.Name = "m_lblAccountName";
             this.m_lblAccountName.Size = new System.Drawing.Size(90, 13);
             this.m_lblAccountName.TabIndex = 0;
-            this.m_lblAccountName.Text = "Account Name";
+            this.m_lblAccountName.Text = "Account name:";
             // 
             // m_txtAccountName
             // 
@@ -94,12 +93,11 @@
             // m_lblAccessToken
             // 
             this.m_lblAccessToken.AutoSize = true;
-            this.m_lblAccessToken.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblAccessToken.Location = new System.Drawing.Point(15, 94);
             this.m_lblAccessToken.Name = "m_lblAccessToken";
             this.m_lblAccessToken.Size = new System.Drawing.Size(88, 13);
             this.m_lblAccessToken.TabIndex = 2;
-            this.m_lblAccessToken.Text = "Access Token";
+            this.m_lblAccessToken.Text = "Access key:";
             // 
             // m_txtAccessToken
             // 
@@ -140,12 +138,11 @@
             // m_lblItemName
             // 
             this.m_lblItemName.AutoSize = true;
-            this.m_lblItemName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblItemName.Location = new System.Drawing.Point(15, 121);
             this.m_lblItemName.Name = "m_lblItemName";
             this.m_lblItemName.Size = new System.Drawing.Size(39, 13);
             this.m_lblItemName.TabIndex = 10;
-            this.m_lblItemName.Text = "Name";
+            this.m_lblItemName.Text = "Name:";
             // 
             // AzureAccountForm
             // 

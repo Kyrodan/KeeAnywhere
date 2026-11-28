@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using KeeAnywhere.Configuration;
 using KeePass.UI;
+using KeePassLib.Utility;
 using Microsoft.Azure.Storage.Auth;
 
 namespace KeeAnywhere.StorageProviders.Azure
@@ -141,12 +142,14 @@ namespace KeeAnywhere.StorageProviders.Azure
             ClearTestResult();
         }
 
+        private bool m_isSaveConfirmed; // saved although the connection test failed
+
         private async void OnFormClosing(object sender, FormClosingEventArgs e)
         {
             if (this.DialogResult != DialogResult.OK)
                 return;
 
-            if (this.TestResult == null || !this.TestResult.Value)
+            if ((this.TestResult == null || !this.TestResult.Value) && !m_isSaveConfirmed)
                 e.Cancel = true;
         }
 
@@ -154,8 +157,18 @@ namespace KeeAnywhere.StorageProviders.Azure
         {
             await TestConnection();
 
-            if (this.TestResult != null && this.TestResult.Value)
-                this.DialogResult = DialogResult.OK;
+            if (this.TestResult == null) return; // input missing
+
+            // #525: e.g. to save an account whose service is temporarily unreachable
+            if (!this.TestResult.Value)
+            {
+                if (!MessageService.AskYesNo("The connection test failed.\r\n\r\nSave the account anyway?", this.Text, false))
+                    return;
+
+                m_isSaveConfirmed = true;
+            }
+
+            this.DialogResult = DialogResult.OK;
         }
     }
 }

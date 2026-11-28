@@ -48,6 +48,7 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             this.m_rbTypeAmazon = new System.Windows.Forms.RadioButton();
             this.m_grpCredentials = new System.Windows.Forms.GroupBox();
             this.m_lblBucket = new System.Windows.Forms.Label();
+            this.m_lblBucketHint = new System.Windows.Forms.Label();
             this.m_txtBucket = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.m_bannerImage)).BeginInit();
             this.m_grpEndpoint.SuspendLayout();
@@ -66,7 +67,7 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // m_btnOK
             // 
             this.m_btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.m_btnOK.Location = new System.Drawing.Point(285, 363);
+            this.m_btnOK.Location = new System.Drawing.Point(285, 379);
             this.m_btnOK.Name = "m_btnOK";
             this.m_btnOK.Size = new System.Drawing.Size(75, 23);
             this.m_btnOK.TabIndex = 7;
@@ -78,7 +79,7 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // 
             this.m_btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.m_btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.m_btnCancel.Location = new System.Drawing.Point(366, 363);
+            this.m_btnCancel.Location = new System.Drawing.Point(366, 379);
             this.m_btnCancel.Name = "m_btnCancel";
             this.m_btnCancel.Size = new System.Drawing.Size(75, 23);
             this.m_btnCancel.TabIndex = 8;
@@ -88,12 +89,11 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // m_lblAccessKey
             // 
             this.m_lblAccessKey.AutoSize = true;
-            this.m_lblAccessKey.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblAccessKey.Location = new System.Drawing.Point(6, 22);
             this.m_lblAccessKey.Name = "m_lblAccessKey";
             this.m_lblAccessKey.Size = new System.Drawing.Size(73, 13);
             this.m_lblAccessKey.TabIndex = 0;
-            this.m_lblAccessKey.Text = "Access Key";
+            this.m_lblAccessKey.Text = "Access key:";
             // 
             // m_txtAccessKey
             // 
@@ -108,12 +108,11 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // m_lblSecretKey
             // 
             this.m_lblSecretKey.AutoSize = true;
-            this.m_lblSecretKey.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblSecretKey.Location = new System.Drawing.Point(6, 48);
             this.m_lblSecretKey.Name = "m_lblSecretKey";
             this.m_lblSecretKey.Size = new System.Drawing.Size(69, 13);
             this.m_lblSecretKey.TabIndex = 2;
-            this.m_lblSecretKey.Text = "Secret Key";
+            this.m_lblSecretKey.Text = "Secret key:";
             // 
             // m_txtSecretKey
             // 
@@ -140,7 +139,7 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // m_btnTest
             // 
             this.m_btnTest.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.m_btnTest.Location = new System.Drawing.Point(12, 363);
+            this.m_btnTest.Location = new System.Drawing.Point(12, 379);
             this.m_btnTest.Name = "m_btnTest";
             this.m_btnTest.Size = new System.Drawing.Size(75, 23);
             this.m_btnTest.TabIndex = 6;
@@ -152,7 +151,7 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // 
             this.m_lblTestResult.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.m_lblTestResult.Location = new System.Drawing.Point(12, 313);
+            this.m_lblTestResult.Location = new System.Drawing.Point(12, 329);
             this.m_lblTestResult.Name = "m_lblTestResult";
             this.m_lblTestResult.Size = new System.Drawing.Size(429, 45);
             this.m_lblTestResult.TabIndex = 9;
@@ -173,13 +172,12 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // m_chkUseSessionToken
             // 
             this.m_chkUseSessionToken.AutoSize = true;
-            this.m_chkUseSessionToken.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_chkUseSessionToken.Location = new System.Drawing.Point(5, 74);
             this.m_chkUseSessionToken.Margin = new System.Windows.Forms.Padding(2);
             this.m_chkUseSessionToken.Name = "m_chkUseSessionToken";
             this.m_chkUseSessionToken.Size = new System.Drawing.Size(136, 17);
             this.m_chkUseSessionToken.TabIndex = 14;
-            this.m_chkUseSessionToken.Text = "Use Session Token";
+            this.m_chkUseSessionToken.Text = "Use session token";
             this.m_chkUseSessionToken.UseVisualStyleBackColor = false;
             this.m_chkUseSessionToken.CheckedChanged += new System.EventHandler(this.OnUseSessionTokenChanged);
             // 
@@ -188,6 +186,7 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             this.m_grpEndpoint.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.m_grpEndpoint.Controls.Add(this.m_txtBucket);
+            this.m_grpEndpoint.Controls.Add(this.m_lblBucketHint);
             this.m_grpEndpoint.Controls.Add(this.m_lblBucket);
             this.m_grpEndpoint.Controls.Add(this.m_authRegion);
             this.m_grpEndpoint.Controls.Add(this.m_lblAuthRegion);
@@ -195,10 +194,9 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             this.m_grpEndpoint.Controls.Add(this.m_rbTypeOther);
             this.m_grpEndpoint.Controls.Add(this.m_rbTypeAmazon);
             this.m_grpEndpoint.Controls.Add(this.m_cmbRegion);
-            this.m_grpEndpoint.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_grpEndpoint.Location = new System.Drawing.Point(12, 172);
             this.m_grpEndpoint.Name = "m_grpEndpoint";
-            this.m_grpEndpoint.Size = new System.Drawing.Size(429, 138);
+            this.m_grpEndpoint.Size = new System.Drawing.Size(429, 154);
             this.m_grpEndpoint.TabIndex = 18;
             this.m_grpEndpoint.TabStop = false;
             this.m_grpEndpoint.Text = "Endpoint";
@@ -217,22 +215,20 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // m_lblAuthRegion
             // 
             this.m_lblAuthRegion.AutoSize = true;
-            this.m_lblAuthRegion.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblAuthRegion.Location = new System.Drawing.Point(23, 75);
             this.m_lblAuthRegion.Name = "m_lblAuthRegion";
             this.m_lblAuthRegion.Size = new System.Drawing.Size(129, 26);
             this.m_lblAuthRegion.TabIndex = 15;
-            this.m_lblAuthRegion.Text = "Override Auth Region\r\n(optional)";
+            this.m_lblAuthRegion.Text = "Override auth region\r\n(optional):";
             //
             // m_lblBucket
             //
             this.m_lblBucket.AutoSize = true;
-            this.m_lblBucket.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblBucket.Location = new System.Drawing.Point(6, 107);
             this.m_lblBucket.Name = "m_lblBucket";
-            this.m_lblBucket.Size = new System.Drawing.Size(105, 26);
+            this.m_lblBucket.Size = new System.Drawing.Size(97, 13);
             this.m_lblBucket.TabIndex = 16;
-            this.m_lblBucket.Text = "Bucket (optional)\r\ne.g. bucket/folder";
+            this.m_lblBucket.Text = "Bucket (optional):";
             //
             // m_txtBucket
             //
@@ -243,6 +239,16 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             this.m_txtBucket.Size = new System.Drawing.Size(265, 20);
             this.m_txtBucket.TabIndex = 17;
             this.m_txtBucket.TextChanged += new System.EventHandler(this.OnTextChanged);
+            //
+            // m_lblBucketHint
+            //
+            this.m_lblBucketHint.AutoSize = true;
+            this.m_lblBucketHint.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.m_lblBucketHint.Location = new System.Drawing.Point(155, 127);
+            this.m_lblBucketHint.Name = "m_lblBucketHint";
+            this.m_lblBucketHint.Size = new System.Drawing.Size(141, 13);
+            this.m_lblBucketHint.TabIndex = 18;
+            this.m_lblBucketHint.Text = "e.g. bucket or bucket/folder";
             // 
             // m_cmbEndpointUrl
             // 
@@ -268,7 +274,6 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // m_rbTypeOther
             // 
             this.m_rbTypeOther.AutoSize = true;
-            this.m_rbTypeOther.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_rbTypeOther.Location = new System.Drawing.Point(9, 46);
             this.m_rbTypeOther.Name = "m_rbTypeOther";
             this.m_rbTypeOther.Size = new System.Drawing.Size(85, 17);
@@ -281,13 +286,12 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             // m_rbTypeAmazon
             // 
             this.m_rbTypeAmazon.AutoSize = true;
-            this.m_rbTypeAmazon.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_rbTypeAmazon.Location = new System.Drawing.Point(9, 18);
             this.m_rbTypeAmazon.Name = "m_rbTypeAmazon";
             this.m_rbTypeAmazon.Size = new System.Drawing.Size(113, 17);
             this.m_rbTypeAmazon.TabIndex = 0;
             this.m_rbTypeAmazon.TabStop = true;
-            this.m_rbTypeAmazon.Text = "Amazon Region";
+            this.m_rbTypeAmazon.Text = "Amazon region";
             this.m_rbTypeAmazon.UseVisualStyleBackColor = true;
             this.m_rbTypeAmazon.CheckedChanged += new System.EventHandler(this.OnTypeChanged);
             // 
@@ -301,7 +305,6 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             this.m_grpCredentials.Controls.Add(this.m_lblSecretKey);
             this.m_grpCredentials.Controls.Add(this.m_txtSessionToken);
             this.m_grpCredentials.Controls.Add(this.m_txtSecretKey);
-            this.m_grpCredentials.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_grpCredentials.Location = new System.Drawing.Point(12, 66);
             this.m_grpCredentials.Name = "m_grpCredentials";
             this.m_grpCredentials.Size = new System.Drawing.Size(429, 100);
@@ -315,7 +318,7 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.m_btnCancel;
-            this.ClientSize = new System.Drawing.Size(453, 398);
+            this.ClientSize = new System.Drawing.Size(453, 414);
             this.Controls.Add(this.m_grpCredentials);
             this.Controls.Add(this.m_grpEndpoint);
             this.Controls.Add(this.m_lblTestResult);
@@ -363,6 +366,7 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
         private System.Windows.Forms.TextBox m_authRegion;
         private System.Windows.Forms.Label m_lblAuthRegion;
         private System.Windows.Forms.Label m_lblBucket;
+        private System.Windows.Forms.Label m_lblBucketHint;
         private System.Windows.Forms.TextBox m_txtBucket;
     }
 }
