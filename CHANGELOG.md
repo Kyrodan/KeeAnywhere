@@ -2,15 +2,31 @@
 
 ### New
 
+- \#512 Distribution: the ZIP file (DLL version) is the recommended way to install KeeAnywhere now, as recommended by KeePass - unpack it into `Plugins\KeeAnywhere` (see [Installation](https://keeanywhere.de/install)); the PLGX file is still available (e.g. for KeePass packages of Linux distributions). The Chocolatey package installs the DLL version and removes the PLGX file of older versions; KeePass must be closed when installing or updating the package
+- \#391 OneDrive (restricted): new account type with access to the app folder `Apps/KeeAnywhere` only
+- \#525 Settings: S3, Azure and Google Cloud Storage accounts can be edited (e.g. to change keys or settings); an account can be saved although the connection test failed (after a confirmation)
+- \#248 S3: optional fixed bucket (or bucket and folder) - the permission `s3:ListAllMyBuckets` isn't needed then
+- \#174 File dialog: opens the last used folder of the account
+- \#426 Settings: the shortcut of "Open from Cloud Drive" (default `Ctrl+Alt+O`) can be changed, removed or reset to default - e.g. if it blocks typing characters with `AltGr+O` (Polish keyboard layout)
+- \#324 HiDrive: the file dialog starts at the HiDrive root, so Common folders (`public`) can be opened; existing database paths keep working
+- \#511 Release: the release files have a build provenance attestation to verify a download (see [Installation](https://keeanywhere.de/install))
+
 ### Fixed
 
 - \#507 KeeAnywhere could not be loaded after an update if no application is registered for https links ("Application not found") - the changelog is only shown if possible now; when adding an account, the URL to open manually is shown if the browser cannot be opened
+- \#18 Linux: the PLGX referenced build-time analyzer files of the AWS SDK that are not shipped - KeePass on Mono could fail to load the plugin ("Attempted to perform an unauthorized operation")
+- \#529 Chocolatey: installing without administrator rights (e.g. with UniGetUI) reported success although nothing was copied to KeePass in *Program Files* - the installation fails with an error message now
+- Chocolatey: KeePass not registered as installed program was not found via `PATH`
+- \#510 The build tool PlgxTool.exe is no longer contained in the ZIP and PLGX files
+- S3: saving into a folder that exists only as key prefix (without folder object, e.g. files uploaded with the AWS CLI) failed with "404 Not Found"
 
 ### Improved
 
+- \#508 OneDrive: opening and saving is faster - the path resolution is cached per account
 - \#106 Error messages explain how to re-authorize an account if its authorization is no longer valid (e.g. expired or revoked token), and if an Azure access key or SAS token is wrong or expired
 - Storage providers: current logos of Google Drive, OneDrive and Box; the icons are displayed sharp and with smooth edges in the account lists; the providers are sorted alphabetically and the account list shows the readable provider name
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
+- \#513 Chocolatey: the package icon is loaded from jsDelivr (the RawGit CDN was discontinued)
 
 
 ## 2.3.0 (2026-11-26)
