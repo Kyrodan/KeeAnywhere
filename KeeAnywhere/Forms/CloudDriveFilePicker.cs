@@ -293,6 +293,7 @@ namespace KeeAnywhere.Forms
             m_lvDetails.Enabled = !isWait;
             m_btnOk.Enabled = !isWait;
             m_txtFilename.Enabled = !isWait;
+            m_cbFilter.Enabled = !isWait; // changing the filter would load the folder a second time in parallel
 
             if (isWait)
             {
@@ -493,7 +494,7 @@ namespace KeeAnywhere.Forms
 
             info.Children = result.OrderByDescending(_ => _.Type).ThenBy(_ => _.Name).ToArray();
 
-            m_cache.Add(item, info);
+            m_cache[item] = info; // the folder may have been loaded in parallel meanwhile
 
             return info;
         }
