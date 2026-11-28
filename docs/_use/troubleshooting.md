@@ -18,6 +18,8 @@ This is because the secrets could not be decrypted from the `%APPDATA%\KeePass\K
 This mostly happens if you move this file from another Windows User or another machine: in both cases
 the decryption is not possible anymore because it is tightly coupled to your Windows user.
 
+KeeAnywhere then doesn't save any changes to the accounts, so the file isn't overwritten (e.g. it can still be used on the other machine). To add your accounts again on this machine, close KeePass, rename or delete `KeeAnywhere.Accounts.json` and add the accounts again after restarting KeePass.
+
 More Details:
 Internally [System.Security.Cryptography.ProtectedData](https://docs.microsoft.com/de-de/dotnet/api/system.security.cryptography.protecteddata?view=netframework-4.7.2) is used which itself uses the Windows Data Protection API (DPAPI).
 

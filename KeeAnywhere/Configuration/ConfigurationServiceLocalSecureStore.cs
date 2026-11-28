@@ -49,9 +49,11 @@ namespace KeeAnywhere.Configuration
 
                 if (isEncryptionError)
                 {
+                    _isAccountsLoadFailed = true;
+
                     var openTroubleshooting = MessageService.AskYesNo(
                         "Unable to parse the plugin's account configuration for the KeeAnywhere plugin from local secure store:\n" +
-                        "Decryption of screts failed.\n\nWould you like to check Troubleshooting Documentation for that?",
+                        "Decryption of screts failed.\n\n" + GetAccountsNotSavedHint(filename) + "\n\nWould you like to check Troubleshooting Documentation for that?",
                         "KeeAnywhere Plugin:"
                     );
                     if (openTroubleshooting)
@@ -62,10 +64,18 @@ namespace KeeAnywhere.Configuration
             }
             catch (JsonSerializationException)
             {
+                _isAccountsLoadFailed = true;
+
                 MessageService.ShowWarning(
                     "KeeAnywhere Plugin:",
-                    "Unable to parse the plugin's account configuration for the KeeAnywhere plugin from local secure store.");
+                    "Unable to parse the plugin's account configuration for the KeeAnywhere plugin from local secure store.",
+                    GetAccountsNotSavedHint(filename));
             }
+        }
+
+        private static string GetAccountsNotSavedHint(string filename)
+        {
+            return AccountsNotSavedHint + "\n\nTo add the accounts again, rename or delete the file \"" + filename + "\" and restart KeePass.";
         }
 
         private void SaveAccountsToLocalSecureStore()
