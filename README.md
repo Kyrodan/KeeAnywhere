@@ -13,7 +13,7 @@ Supported providers (in alphabetical order):
 # Links
 * [Homepage](https://keeanywhere.de)
 * [Documentation](https://keeanywhere.de/use/start)
-  * [Installation](http://keeanywhere.de/use/installation)
+  * [Installation](http://keeanywhere.de/install)
   * [Known Issues](http://keeanywhere.de/use/known_issues)
 * [Contribution](https://keeanywhere.de/contribute)
 * [Donation](http://keeanywhere.de/donate)

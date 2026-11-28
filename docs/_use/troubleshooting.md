@@ -7,7 +7,7 @@ After updating, KeePass reports that KeeAnywhere cannot be loaded, e.g. with a m
 
 or another `TypeLoadException`, `MissingMethodException` or `FileLoadException` mentioning a library (e.g. `Microsoft.Graph`).
 
-This happens if files of an older version (especially of the ZIP file) are still present in the `Plugins` folder or in the KeePass program folder: KeePass then loads old libraries. Remove all old files and clear the plugin cache as described in [Updating from an older version](installation#updating).
+This happens if files of an older version (especially of the ZIP file) are still present in the `Plugins` folder or in the KeePass program folder: KeePass then loads old libraries. Remove all old files and clear the plugin cache as described in [Updating from an older version](/install#updating).
 
 # Could not read account configuration
 You use `Local User Secure Store` for your Account Storage Location and the following error appears:

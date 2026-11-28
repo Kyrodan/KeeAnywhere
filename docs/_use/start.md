@@ -2,7 +2,7 @@
 title: Start using KeeAnywhere
 ---
 The following steps are required to use KeeAnywhere:
-* [Installation](installation)
+* [Installation](/install)
 * [First Use](first_use)
 * [Advanced Topics](advanced_topics)
 
