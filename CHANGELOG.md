@@ -45,6 +45,7 @@
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
 - \#513 Chocolatey: the package icon is loaded from jsDelivr (the RawGit CDN was discontinued)
 - \#18 Linux: if the web browser can't be opened when adding an account, the authorization URL is copied to the clipboard (Windows: "Copy URL" button as before)
+- \#18 Linux: Box is available on Linux again (it was hidden since its authorization used the integrated browser)
 
 
 ## 2.3.0 (2026-11-26)
