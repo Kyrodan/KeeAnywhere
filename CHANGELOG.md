@@ -43,11 +43,18 @@
 - \#532 Offline cache: changes saved while the cloud was unreachable were never uploaded when the database was opened online again
 - \#532 Box, HiDrive: the authorization response wasn't checked to belong to the request (missing `state`) - another local program could have made KeeAnywhere add a foreign account
 - \#532 Opening a database: the download of some providers (e.g. Dropbox, S3, Box) wasn't covered by the timeout and could block KeePass
+- \#532 Saving: after a timeout set with the connection property `Timeout`, KeePass reported an error but the upload continued in the background - when saving again, the older version could overwrite the newer one. Saving waits for the upload now (still at most 5 minutes per request); `Timeout` applies to opening only
+- \#532 Backup: local backups of databases with the same name in different cloud folders (e.g. `Work/Passwords.kdbx` and `Home/Passwords.kdbx`) overwrote each other - the local backup folder contains the cloud folders now. Older backups stay in the account's folder
+- \#532 Proxy: Google Drive and Google Cloud Storage ignored the proxy settings of KeePass; changed proxy settings applied to OneDrive only after restarting KeePass
 - Google Cloud Storage: the dialog to select the key file could appear behind the account dialog
 
 ### Improved
 
 - \#508 OneDrive: opening and saving is faster - the path resolution is cached per account
+- \#532 Box: opening and saving is faster - connections are reused instead of opening a new connection for every request
+- \#532 S3: the session token is stored encrypted like the secret key (account storage location "Local User Secure Store"). _Note:_ after downgrading to an older version, the session token has to be entered again
+- \#532 Smaller download: 24 unused libraries were removed from the ZIP and PLGX files
+- \#532 Development: unit tests (e.g. URLs of the file dialog, local backup folders) run with every build (CI and `build.cmd`)
 - \#106 Error messages explain how to re-authorize an account if its authorization is no longer valid (e.g. expired or revoked token), and if an Azure access key or SAS token is wrong or expired
 - Storage providers: current logos of Google Drive, OneDrive and Box; the icons are displayed sharp and with smooth edges in the account lists; the providers are sorted alphabetically and the account list shows the readable provider name
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
