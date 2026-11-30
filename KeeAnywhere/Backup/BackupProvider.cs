@@ -104,7 +104,7 @@ namespace KeeAnywhere.Backup
         {
             try
             {
-                var folder = GetBackupFolder();
+                var folder = GetBackupFolder(path);
                 var filenameFilter = GetBackupFilenamePattern(GetLocalFilename(path));
 
                 var files = Directory.GetFiles(folder, filenameFilter, SearchOption.TopDirectoryOnly);
@@ -127,7 +127,7 @@ namespace KeeAnywhere.Backup
             {
                 stream.Position = 0;
 
-                var folder = GetBackupFolder();
+                var folder = GetBackupFolder(path);
 
                 var localFilename = GetLocalFilename(path);
                 var localPath = Path.Combine(folder, localFilename);
@@ -149,15 +149,30 @@ namespace KeeAnywhere.Backup
             }
         }
 
-        public string GetBackupFolder()
+        // One folder per account and - below it - one subfolder per cloud folder: databases with the same name in
+        // different cloud folders must not share (and rotate) their backups. Databases in the root folder of the
+        // account keep using the account folder.
+        public string GetBackupFolder(string path)
         {
             var accountFolder = string.Format("{0} - {1}", _requestedUri.Scheme, _requestedUri.GetAccountName());
-            var path = Path.Combine(_configService.PluginConfiguration.BackupToLocalFolder, accountFolder);
+            var folder = Path.Combine(_configService.PluginConfiguration.BackupToLocalFolder, accountFolder);
 
-            if (!Directory.Exists(path))
-                Directory.CreateDirectory(path);
+            var cloudFolder = CloudPath.GetDirectoryName(path);
+            if (!string.IsNullOrEmpty(cloudFolder))
+            {
+                foreach (var part in cloudFolder.Split('/').Where(_ => _.Length > 0))
+                {
+                    var localPart = CloudPath.MaskInvalidFileNameChars(part);
+                    // never leave the backup folder (e.g. a cloud folder named "..")
+                    if (localPart.Trim('.').Length == 0) localPart = localPart.Replace('.', '_');
+                    folder = Path.Combine(folder, localPart);
+                }
+            }
 
-            return path;
+            if (!Directory.Exists(folder))
+                Directory.CreateDirectory(folder);
+
+            return folder;
         }
 
         public string GetLocalFilename(string path)
