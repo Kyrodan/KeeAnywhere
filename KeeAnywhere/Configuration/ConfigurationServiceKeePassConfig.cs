@@ -24,9 +24,12 @@ namespace KeeAnywhere.Configuration
             }
             catch (JsonSerializationException)
             {
+                _isAccountsLoadFailed = true;
+
                 MessageService.ShowWarning(
                     "KeeAnywhere Plugin:",
-                    "Unable to parse the plugin's account configuration for the KeeAnywhere plugin from KeePass config.");
+                    "Unable to parse the plugin's account configuration for the KeeAnywhere plugin from KeePass config.",
+                    AccountsNotSavedHint);
             }
         }
 

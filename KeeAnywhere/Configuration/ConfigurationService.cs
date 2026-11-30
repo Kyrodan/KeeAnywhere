@@ -29,6 +29,13 @@ namespace KeeAnywhere.Configuration
 
         public bool IsUpgraded { get; private set; }
 
+        // The accounts could not be read completely: saving would overwrite the account configuration
+        // with an empty list or with accounts without secrets
+        private bool _isAccountsLoadFailed;
+
+        private const string AccountsNotSavedHint =
+            "Changes to the accounts are not saved in this session, so the account configuration isn't overwritten.";
+
         public ConfigurationService(IPluginHost pluginHost)
         {
             if (pluginHost == null) throw new ArgumentNullException("pluginHost");
@@ -83,6 +90,14 @@ namespace KeeAnywhere.Configuration
 
             SavePluginConfiguration();
 
+            if (!_isAccountsLoadFailed)
+                SaveAccounts();
+
+            SaveLastUsedPluginVersion();
+        }
+
+        private void SaveAccounts()
+        {
             switch (PluginConfiguration.AccountStorageLocation)
             {
                 case AccountStorageLocation.KeePassConfig:
@@ -100,8 +115,6 @@ namespace KeeAnywhere.Configuration
                 default:
                     throw new NotImplementedException(string.Format("AccountStorageLocation {0} not implemented.", PluginConfiguration.AccountStorageLocation));
             }
-
-            SaveLastUsedPluginVersion();
         }
 
 
