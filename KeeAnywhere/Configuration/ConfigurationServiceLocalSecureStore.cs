@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using KeeAnywhere.Json;
@@ -22,12 +23,12 @@ namespace KeeAnywhere.Configuration
             if (!File.Exists(filename))
                 return;
 
-            var configString = File.ReadAllText(filename);
-
-            if (string.IsNullOrEmpty(configString)) return;
-
             try
             {
+                var configString = File.ReadAllText(filename);
+
+                if (string.IsNullOrEmpty(configString)) return;
+
                 var isEncryptionError = false;
 
                 var settings = new JsonSerializerSettings
@@ -58,11 +59,18 @@ namespace KeeAnywhere.Configuration
                     );
                     if (openTroubleshooting)
                     {
-                        Process.Start("https://keeanywhere.de/use/troubleshooting#could-not-read-account-configuration");
+                        try
+                        {
+                            Process.Start("https://keeanywhere.de/use/troubleshooting#could-not-read-account-configuration");
+                        }
+                        catch (Exception)
+                        {
+                            // e.g. no application is registered for https links (#507)
+                        }
                     }
                 }
             }
-            catch (JsonSerializationException)
+            catch (Exception) // e.g. invalid or truncated JSON, unknown account type, file not readable
             {
                 _isAccountsLoadFailed = true;
 
@@ -92,7 +100,26 @@ namespace KeeAnywhere.Configuration
 
             var configString = JsonConvert.SerializeObject(this.Accounts, settings);
 
-            File.WriteAllText(filename, configString);
+            // Write to a temporary file first: an interrupted write (e.g. crash, disk full) must not leave a truncated account file
+            var tempFilename = filename + ".tmp";
+            File.WriteAllText(tempFilename, configString);
+
+            if (!File.Exists(filename))
+            {
+                File.Move(tempFilename, filename);
+                return;
+            }
+
+            try
+            {
+                File.Replace(tempFilename, filename, null);
+            }
+            catch (Exception)
+            {
+                // File.Replace is not supported everywhere (e.g. some network drives)
+                File.Copy(tempFilename, filename, true);
+                File.Delete(tempFilename);
+            }
         }
 
         // v1.5.0: #113 Adjust account storage location
