@@ -28,5 +28,11 @@ namespace KeeAnywhere.StorageProviders
         /// Optional: removes a cached API client of the given account id (e.g. after re-authorization).
         /// </summary>
         public Action<string> InvalidateCacheAction { get; private set; }
+
+        /// <summary>
+        /// Optional: keys of AccountConfiguration.AdditionalSettings that contain secrets - their values are
+        /// encrypted like AccountConfiguration.Secret (e.g. the session token of S3).
+        /// </summary>
+        public string[] SecretSettings { get; set; }
     }
 }

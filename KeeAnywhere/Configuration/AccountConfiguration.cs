@@ -25,7 +25,7 @@ namespace KeeAnywhere.Configuration
         public string Secret { get; set; }
 
         [DataMember]
-        [JsonEncrypt(Keys = new[] { "SessionToken" })] // S3: temporary session token (#532, finding 30)
+        [JsonEncrypt] // only the keys listed in StorageDescriptor.SecretSettings of the account's provider
         public Dictionary<string, string> AdditionalSettings { get; set; }
 
         public string DisplayName
