@@ -29,7 +29,8 @@ namespace KeeAnywhere.StorageProviders.HiDrive
 
         internal static IHiDriveClient GetClient(IHiDriveAuthenticator authenticator)
         {
-            return new HiDriveClient(authenticator, ProxyTools.CreateHttpClientHandler);
+            // Default of the SDK is 100 seconds - too short for big databases on slow connections (#139)
+            return new HiDriveClient(authenticator, ProxyTools.CreateHttpClientHandler) { Timeout = ProxyTools.RequestTimeout };
         }
 
         public static async Task<IHiDriveClient> GetClient(AccountConfiguration account)
