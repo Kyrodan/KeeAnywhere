@@ -113,7 +113,7 @@ namespace KeeAnywhere.StorageProviders.Box
         {
             lock (ClientsLock)
             {
-                var proxyKey = GetProxyKey();
+                var proxyKey = ProxyTools.GetProxyKey();
                 if (_clientsProxyKey != proxyKey)
                 {
                     // the old clients are not disposed: requests may still be running on them
@@ -138,13 +138,6 @@ namespace KeeAnywhere.StorageProviders.Box
             handler.ApplyProxy();
 
             return new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
-        }
-
-        private static string GetProxyKey()
-        {
-            var integration = KeePass.Program.Config.Integration;
-            return string.Join("\n", integration.ProxyType, integration.ProxyAddress, integration.ProxyPort,
-                integration.ProxyAuthType, integration.ProxyUserName, integration.ProxyPassword);
         }
 
         private HttpRequestMessage BuildRequest(IBoxRequest request)

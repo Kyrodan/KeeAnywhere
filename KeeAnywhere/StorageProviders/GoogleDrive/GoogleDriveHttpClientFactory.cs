@@ -5,14 +5,12 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
 {
     public class GoogleDriveHttpClientFactory : HttpClientFactory
     {
-        protected override HttpMessageHandler CreateHandler(CreateHttpClientArgs args)
+        // CreateHandler returns the HttpClientHandler wrapped in a StreamInterceptionHandler, so the proxy has to be
+        // applied here - otherwise the proxy settings of KeePass are ignored
+        protected override HttpClientHandler CreateClientHandler()
         {
-            var handler = base.CreateHandler(args);
-
-            var clientHandler = handler as HttpClientHandler;
-
-            if (clientHandler != null)
-                clientHandler.ApplyProxy();
+            var handler = base.CreateClientHandler();
+            handler.ApplyProxy();
 
             return handler;
         }

@@ -42,9 +42,23 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
             OidcConstants.StandardScopes.Profile,
             DriveService.Scope.DriveFile };
 
+        // The flows keep the HTTP client (and proxy) they were created with - used for refreshing the access token:
+        // recreate them after the proxy settings changed
+        private static string _authFlowsProxyKey;
+        private static void ResetAuthFlowsIfProxyChanged()
+        {
+            var proxyKey = ProxyTools.GetProxyKey();
+            if (_authFlowsProxyKey == proxyKey) return;
+
+            _authFlow = null;
+            _authFlowRestricted = null;
+            _authFlowsProxyKey = proxyKey;
+        }
+
         private static IAuthorizationCodeFlow _authFlow;
         internal static IAuthorizationCodeFlow AuthFlow {  get
             {
+                ResetAuthFlowsIfProxyChanged();
                 if (_authFlow == null)
                 {
                     var flowInitializer = new GoogleAuthorizationCodeFlow.Initializer
@@ -69,6 +83,7 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
         {
             get
             {
+                ResetAuthFlowsIfProxyChanged();
                 if (_authFlowRestricted == null)
                 {
                     var flowInitializer = new GoogleAuthorizationCodeFlow.Initializer

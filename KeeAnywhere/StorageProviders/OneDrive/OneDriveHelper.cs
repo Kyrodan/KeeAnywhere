@@ -46,6 +46,7 @@ namespace KeeAnywhere.StorageProviders.OneDrive
         };
 
         private static readonly IDictionary<string, GraphServiceClient> Cache = new Dictionary<string, GraphServiceClient>();
+        private static string _cacheProxyKey;
 
         public static OidcFlow CreateOidcFlow(bool isAccessRestricted)
         {
@@ -60,6 +61,14 @@ namespace KeeAnywhere.StorageProviders.OneDrive
 
         public static GraphServiceClient GetApi(AccountConfiguration account)
         {
+            // the cached clients keep the proxy they were created with: recreate them after the proxy settings changed
+            var proxyKey = ProxyTools.GetProxyKey();
+            if (_cacheProxyKey != proxyKey)
+            {
+                Cache.Clear();
+                _cacheProxyKey = proxyKey;
+            }
+
             // the same Microsoft account can be added as OneDrive and as OneDrive (restricted)
             var key = GetCacheKey(account.Type, account.Id);
             if (Cache.ContainsKey(key)) return Cache[key];
