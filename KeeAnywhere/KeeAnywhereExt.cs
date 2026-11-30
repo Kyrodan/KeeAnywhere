@@ -268,14 +268,12 @@ namespace KeeAnywhere
 
         private static void FixDependencyLoading()
         {
-            // Google.Api relies on System.Net.Http.Primitives version 1.5.0.0
-            // In general a binding redirect is added to the App.config file.
-            // Due to this is a KeePass plugin which has no App.config, a workaround is implemented.
-            //
-            // See https://github.com/google/google-api-dotnet-client/issues/554 for details.
+            // Preloaded dependencies with version mismatches between the bundled libraries: in general a binding
+            // redirect is added to the App.config file - KeePass plugins have no App.config, so this is a workaround
+            // (originally for google-api-dotnet-client issue 554). Every name here must be shipped with the plugin,
+            // otherwise KeeAnywhere can't be loaded.
 
             var names = new[] {
-                "System.Net.Http.Primitives",
                 "Newtonsoft.Json",
                 "Microsoft.Graph.Core",
                 "Google.Apis",

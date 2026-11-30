@@ -25,7 +25,9 @@ KeePass waits while a database is opened or saved. If the connection to the clou
 * With the Offline Cache enabled (`Tools - KeeAnywhere Settings - General`), the database is saved locally anyway and uploaded with the next successful save.
 * Without Offline Cache the database stays open in KeePass - just save it again when the connection is back.
 
-If you want KeePass to give up earlier, you can set a shorter timeout per database URL: open the database with `File - Open - Open URL...`, enter the KeeAnywhere URL (e.g. `dropbox:///Account/Database.kdbx`) and set the property `Timeout` (in milliseconds, e.g. `30000` for 30 seconds) in the advanced settings. KeePass remembers it for this URL in the list of recently used files. Values above 5 minutes have no effect.
+If you want KeePass to give up **opening** earlier, you can set a shorter timeout per database URL: open the database with `File - Open - Open URL...`, enter the KeeAnywhere URL (e.g. `dropbox:///Account/Database.kdbx`) and set the property `Timeout` (in milliseconds, e.g. `30000` for 30 seconds) in the advanced settings. KeePass remembers it for this URL in the list of recently used files. Values above 5 minutes have no effect.
+
+Saving always waits until the upload is finished or cancelled after 5 minutes - the `Timeout` property doesn't apply there. Otherwise an upload could continue in the background after the error message, and if you save again, the older version could overwrite the newer one.
 
 ## The shortcut Ctrl+Alt+O opens KeeAnywhere instead of typing a character {#shortcut}
 On some keyboard layouts `AltGr` is the same as `Ctrl+Alt` - e.g. `AltGr+O` for `ó` on Polish keyboards then opens `Open from Cloud Drive...`. Starting with version 2.4.0 you can change or remove the shortcut in `Tools - KeeAnywhere Settings - General - Keyboard Shortcut` (`Reset to default` restores `Ctrl+Alt+O`).
