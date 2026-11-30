@@ -8,8 +8,6 @@ Please install the following prerequisites first:
 * KeePass 2.62 or newer
 * Windows with .NET Framework 4.8 or newer, or Linux with Mono (see [Linux](#linux))
 
-_Remarks:_ Wine is not supported - see [Known Issues](/use/known_issues).
-
 # Installation
 Please choose between manual installation and an automatic installation.
 
