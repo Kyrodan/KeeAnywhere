@@ -38,6 +38,12 @@
 - \#532 File dialog: a `%` in a file name opened another file (e.g. `Pass%20words.kdbx` opened `Pass words.kdbx`)
 - \#532 Azure: the account dialog was shown in a background thread (e.g. pasting the access key could fail, the dialog wasn't modal to the settings)
 - \#532 OneDrive: requests timed out after 100 seconds instead of 5 minutes - big databases on slow connections failed (see \#139)
+- \#532 Accounts: if the account configuration couldn't be read (e.g. an unknown account type, or secrets that can't be decrypted on another computer), it was overwritten on exit with an empty list or with accounts without secrets - all accounts were lost. It isn't saved in this case anymore; a broken or truncated account file no longer prevents KeeAnywhere from starting, and the file is written safely
+- \#532 Accounts: after switching the account storage location, the accounts stayed in the previous location (unencrypted in `KeePass.config.xml` or encrypted in `KeeAnywhere.Accounts.json`) - they are removed now
+- \#532 Offline cache: changes saved while the cloud was unreachable were never uploaded when the database was opened online again
+- \#532 Box, HiDrive: the authorization response wasn't checked to belong to the request (missing `state`) - another local program could have made KeeAnywhere add a foreign account
+- \#532 Opening a database: the download of some providers (e.g. Dropbox, S3, Box) wasn't covered by the timeout and could block KeePass
+- Google Cloud Storage: the dialog to select the key file could appear behind the account dialog
 
 ### Improved
 
