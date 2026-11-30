@@ -30,6 +30,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Chocolatey", "Chocolatey", 
 		chocolatey\keepass-plugin-keeanywhere.nuspec = chocolatey\keepass-plugin-keeanywhere.nuspec
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KeeAnywhere.Tests", "KeeAnywhere.Tests\KeeAnywhere.Tests.csproj", "{EA70D74A-C726-490F-AF42-8A00AB0CA6D2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -40,6 +42,10 @@ Global
 		{8E40EDF5-06B8-4059-8B19-CB90D937FEBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8E40EDF5-06B8-4059-8B19-CB90D937FEBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8E40EDF5-06B8-4059-8B19-CB90D937FEBB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA70D74A-C726-490F-AF42-8A00AB0CA6D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA70D74A-C726-490F-AF42-8A00AB0CA6D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA70D74A-C726-490F-AF42-8A00AB0CA6D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA70D74A-C726-490F-AF42-8A00AB0CA6D2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

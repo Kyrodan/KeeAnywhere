@@ -67,7 +67,8 @@ You decide, whether you want a backup in your cloud drive (online) and/or locall
 Backups are created **each time you save** the database:
 
 * **Online (remote) backup:** before the new version is uploaded, the previous file is copied *in your cloud storage* (via the provider's API, so the database is not downloaded and uploaded again).
-* **Local backup:** the saved database is copied to the local backup folder (one subfolder per account) - the previous copy is renamed to a backup file.
+* **Local backup:** the saved database is copied to the local backup folder - the previous copy is renamed to a backup file. The backup folder contains one subfolder per account, and below it the folders of your cloud storage (e.g. backups of `Work/Passwords.kdbx` are stored in `<account>/Work`). Databases in the root folder of the account are backed up directly in the account's subfolder.
+  _Note:_ up to version 2.3.0, backups of all databases of an account were stored directly in the account's subfolder - databases with the same name in different cloud folders shared (and rotated) their backups. These older backups are not removed automatically; delete them manually if you don't need them anymore.
 
 Backups automatically get rotated: only the given number of copies is kept.
 
