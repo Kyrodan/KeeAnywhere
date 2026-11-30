@@ -17,6 +17,9 @@
 
 - \#507 KeeAnywhere could not be loaded after an update if no application is registered for https links ("Application not found") - the changelog is only shown if possible now; when adding an account, the URL to open manually is shown if the browser cannot be opened
 - \#18 Linux: the PLGX referenced build-time analyzer files of the AWS SDK that are not shipped - KeePass on Mono could fail to load the plugin ("Attempted to perform an unauthorized operation")
+- \#18 Linux: the PLGX couldn't be compiled with Mono ("Operation is not valid due to the current state of the object"), e.g. with the KeePass packages of Linux distributions - one PLGX works on Windows and Linux now. Thanks to @vossim (analysis in \#434), @tburba and @Idah00 (testing)
+- \#18 Linux: OneDrive didn't work with Mono (Windows-only HTTP stack) - OneDrive uses the same HTTP stack as the other providers now
+- \#18 Linux: the buttons of the account list in the settings were cut off
 - \#529 Chocolatey: installing without administrator rights (e.g. with UniGetUI) reported success although nothing was copied to KeePass in *Program Files* - the installation fails with an error message now
 - Chocolatey: KeePass not registered as installed program was not found via `PATH`
 - \#510 The build tool PlgxTool.exe is no longer contained in the ZIP and PLGX files
@@ -41,6 +44,7 @@
 - Storage providers: current logos of Google Drive, OneDrive and Box; the icons are displayed sharp and with smooth edges in the account lists; the providers are sorted alphabetically and the account list shows the readable provider name
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
 - \#513 Chocolatey: the package icon is loaded from jsDelivr (the RawGit CDN was discontinued)
+- \#18 Linux: if the web browser can't be opened when adding an account, the authorization URL is copied to the clipboard (Windows: "Copy URL" button as before)
 
 
 ## 2.3.0 (2026-11-26)
