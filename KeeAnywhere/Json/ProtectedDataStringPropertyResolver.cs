@@ -27,7 +27,97 @@ namespace KeeAnywhere.Json
                 }
             }
 
+            // Dictionaries with [JsonEncrypt(Keys = ...)]: encrypt the values of these keys only
+            foreach (var prop in props.Where(p => p.PropertyType == typeof(Dictionary<string, string>)))
+            {
+                var pi = type.GetProperty(prop.UnderlyingName);
+                var attribute = pi != null ? (JsonEncryptAttribute)pi.GetCustomAttribute(typeof(JsonEncryptAttribute), true) : null;
+                if (attribute != null && attribute.Keys != null && attribute.Keys.Length > 0)
+                {
+                    prop.ValueProvider = new ProtectedDictionaryValueProvider(pi, attribute.Keys);
+                }
+            }
+
             return props;
+        }
+
+        private static string Protect(string value)
+        {
+            var encrypted = ProtectedData.Protect(Encoding.UTF8.GetBytes(value), null, DataProtectionScope.CurrentUser);
+            return Convert.ToBase64String(encrypted);
+        }
+
+        private static string Unprotect(string value)
+        {
+            var buffer = ProtectedData.Unprotect(Convert.FromBase64String(value), null, DataProtectionScope.CurrentUser);
+            return Encoding.UTF8.GetString(buffer);
+        }
+
+        // Encrypted dictionary values get this prefix: values written by older versions (unencrypted) are read
+        // as they are and encrypted with the next save. Base64 never contains ':'.
+        internal const string ProtectedValuePrefix = "protected:";
+
+        internal class ProtectedDictionaryValueProvider : IValueProvider
+        {
+            private readonly PropertyInfo _targetProperty;
+            private readonly string[] _keys;
+
+            public ProtectedDictionaryValueProvider(PropertyInfo targetProperty, string[] keys)
+            {
+                if (targetProperty == null) throw new ArgumentNullException("targetProperty");
+                if (keys == null) throw new ArgumentNullException("keys");
+
+                _targetProperty = targetProperty;
+                _keys = keys;
+            }
+
+            public void SetValue(object target, object value)
+            {
+                var dictionary = (Dictionary<string, string>)value;
+                if (dictionary != null)
+                {
+                    foreach (var key in _keys)
+                    {
+                        string stored;
+                        if (!dictionary.TryGetValue(key, out stored) || stored == null || !stored.StartsWith(ProtectedValuePrefix)) continue;
+
+                        try
+                        {
+                            dictionary[key] = Unprotect(stored.Substring(ProtectedValuePrefix.Length));
+                        }
+                        catch (Exception ex)
+                        {
+                            throw new JsonDecryptException(ex);
+                        }
+                    }
+                }
+
+                _targetProperty.SetValue(target, dictionary);
+            }
+
+            public object GetValue(object target)
+            {
+                var dictionary = (Dictionary<string, string>)_targetProperty.GetValue(target);
+                if (dictionary == null) return null;
+
+                try
+                {
+                    // Copy: the account in memory keeps the plain value
+                    var copy = new Dictionary<string, string>(dictionary);
+                    foreach (var key in _keys)
+                    {
+                        string plain;
+                        if (copy.TryGetValue(key, out plain) && plain != null)
+                            copy[key] = ProtectedValuePrefix + Protect(plain);
+                    }
+
+                    return copy;
+                }
+                catch (Exception ex)
+                {
+                    throw new JsonEncryptException(ex);
+                }
+            }
         }
 
         internal class ProtectedDataStringValueProvider : IValueProvider
