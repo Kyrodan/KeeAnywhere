@@ -102,6 +102,7 @@ namespace KeeAnywhere.Configuration
             {
                 case AccountStorageLocation.KeePassConfig:
                     SaveAccountsToKeePassConfig();
+                    DeleteAccountsFromLocalSecureStore();
                     break;
 
                 case AccountStorageLocation.WindowsCredentialManager:

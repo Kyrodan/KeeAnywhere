@@ -86,6 +86,21 @@ namespace KeeAnywhere.Configuration
             return AccountsNotSavedHint + "\n\nTo add the accounts again, rename or delete the file \"" + filename + "\" and restart KeePass.";
         }
 
+        // After switching to "KeePass Configuration": the (encrypted) copy of the accounts isn't used anymore
+        private void DeleteAccountsFromLocalSecureStore()
+        {
+            var filename = Path.Combine(ConfigurationInfo.SettingsDirectory, ConfigurationFile_Accounts);
+            try
+            {
+                File.Delete(filename);
+                File.Delete(filename + ".tmp");
+            }
+            catch (Exception)
+            {
+                // Only cleanup (e.g. file locked) - the accounts have been saved to KeePass' configuration
+            }
+        }
+
         private void SaveAccountsToLocalSecureStore()
         {
             var path = ConfigurationInfo.SettingsDirectory;
