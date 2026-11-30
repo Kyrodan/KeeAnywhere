@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -75,8 +76,15 @@ namespace KeeAnywhere.StorageProviders.OneDrive
             //var api = new GraphServiceClient(ProxyTools.CreateHttpClient(), authProvider);
             //var api = new GraphServiceClient(authProvider);
 
+            // Without a final handler, Graph uses WinHttpHandler on .NET Framework - Windows only, so OneDrive failed
+            // under Mono (Linux, #18). Use the standard handler with KeePass' proxy settings like the other providers,
+            // configured like Graph's own non-WinHTTP handler: redirects are followed by Graph's RedirectHandler.
+            var httpHandler = ProxyTools.CreateHttpClientHandler();
+            httpHandler.AllowAutoRedirect = false;
+            httpHandler.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+
             var handlers = GraphClientFactory.CreateDefaultHandlers();
-            var httpClient = GraphClientFactory.Create(handlers, "v1.0", "Global", ProxyTools.GetProxy());
+            var httpClient = GraphClientFactory.Create(handlers, "v1.0", "Global", null, httpHandler);
             // Default of HttpClient is 100 seconds - too short for big databases on slow connections (#139)
             httpClient.Timeout = ProxyTools.RequestTimeout;
             var api = new GraphServiceClient(httpClient, authProvider);
