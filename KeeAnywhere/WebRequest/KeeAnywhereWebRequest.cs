@@ -123,24 +123,28 @@ namespace KeeAnywhere.WebRequest
             }
             else // Get File
             {
-                var task = Task.Run(async () => await _provider.Load(_itemPath));
-
-                // Issue #44: Sometimes can't load kdbx file (Dropbox, hubiC)
-                //var wrappeedStream = new WrapperStream(stream.Result);
-                WaitForTask(task);
-                var memoryStream = task.Result as MemoryStream;
-
-                if (memoryStream == null)
+                // Issue #44: Sometimes can't load kdbx file (Dropbox, hubiC) - the content is copied into memory.
+                // Copy inside the task: some providers return network streams, reading them is part of the
+                // download and must be covered by the timeout (and not block the UI thread)
+                var task = Task.Run(async () =>
                 {
-                    using (task.Result)
+                    var stream = await _provider.Load(_itemPath);
+
+                    var memoryStream = stream as MemoryStream;
+                    if (memoryStream != null) return memoryStream;
+
+                    using (stream)
                     {
                         memoryStream = new MemoryStream();
-                        task.Result.CopyTo(memoryStream);
+                        await stream.CopyToAsync(memoryStream);
                         memoryStream.Position = 0;
+                        return memoryStream;
                     }
-                }
+                });
 
-                _response = new KeeAnywhereWebResponse(memoryStream);
+                WaitForTask(task);
+
+                _response = new KeeAnywhereWebResponse(task.Result);
             }
 
             return _response;
