@@ -12,7 +12,9 @@ namespace KeeAnywhere.StorageProviders
 
             var scheme = StorageRegistry.Descriptors.First(_ => _.Type == type).Scheme;
 
-            return string.Format("{0}:///{1}/{2}", scheme, accountName, path);
+            // GetAccountName/GetPath unescape: escape only '%', so a name like "Pass%20words.kdbx" stays as it is.
+            // URLs of names without '%' don't change (recent files, offline cache keys).
+            return string.Format("{0}:///{1}/{2}", scheme, accountName.Replace("%", "%25"), path.Replace("%", "%25"));
         }
 
         public StorageUri(string uriString) : base(uriString)

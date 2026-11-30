@@ -34,7 +34,9 @@ namespace KeeAnywhere.StorageProviders.Azure
         {
             var dlg = new AzureAccountForm(_storageType);
             if (existing != null) dlg.SetAccount(existing);
-            var result = await Task.Run(() => UIUtil.ShowDialogAndDestroy(dlg));
+            // Show it in the UI thread (like S3 and GCS) - in a thread pool thread (MTA, no owner) e.g. the
+            // clipboard doesn't work and the dialog isn't modal to the settings
+            var result = UIUtil.ShowDialogAndDestroy(dlg);
 
             if (result != DialogResult.OK)
                 return null;
