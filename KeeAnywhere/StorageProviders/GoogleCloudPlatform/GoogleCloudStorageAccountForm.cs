@@ -162,7 +162,8 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
 
         private void m_btnBrowse_Click(object sender, EventArgs e)
         {
-            DialogResult result = this.m_dlgOpenKeyFile.ShowDialog();
+            // With owner: otherwise the dialog may appear behind this form (e.g. Mono, "Always on Top")
+            DialogResult result = this.m_dlgOpenKeyFile.ShowDialog(this);
             if (result == DialogResult.OK)
             {
                 this.m_txtKeyFileLocation.Text = this.m_dlgOpenKeyFile.FileName;
