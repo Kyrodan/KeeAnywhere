@@ -13,7 +13,7 @@
 - \#174 File dialog: opens the last used folder of the account
 - \#426 Settings: the shortcut of "Open from Cloud Drive" (default `Ctrl+Alt+O`) can be changed, removed or reset to default - e.g. if it blocks typing characters with `AltGr+O` (Polish keyboard layout)
 - \#324 HiDrive: the file dialog starts at the HiDrive root, so Common folders (`public`) can be opened; existing database paths keep working
-- \#511 Release: the release files have a build provenance attestation to verify a download (see [Installation](https://keeanywhere.de/install))
+- \#511 Release: the release files have a build provenance attestation to verify a download, and releases are immutable - files and tag can't be changed after publishing (see [Installation](https://keeanywhere.de/install))
 
 ### Fixed
 
@@ -61,6 +61,7 @@
 - \#513 Chocolatey: the package icon is loaded from jsDelivr (the RawGit CDN was discontinued)
 - \#18 Linux: if the web browser can't be opened when adding an account, the authorization URL is copied to the clipboard (Windows: "Copy URL" button as before)
 - \#18 Linux: Box is available on Linux again (it was hidden since its authorization used the integrated browser)
+- Release: the file `SHA256SUMS.txt` is no longer attached - the release page shows the SHA256 checksum next to each file
 
 
 ## 2.3.0 (2026-11-26)
