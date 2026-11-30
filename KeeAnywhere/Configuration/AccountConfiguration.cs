@@ -25,6 +25,7 @@ namespace KeeAnywhere.Configuration
         public string Secret { get; set; }
 
         [DataMember]
+        [JsonEncrypt] // only the keys listed in StorageDescriptor.SecretSettings of the account's provider
         public Dictionary<string, string> AdditionalSettings { get; set; }
 
         public string DisplayName
