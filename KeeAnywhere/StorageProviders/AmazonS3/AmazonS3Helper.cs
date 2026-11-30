@@ -40,9 +40,13 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
             AmazonS3Config config;
 
             if (account.AdditionalSettings.ContainsKey("EndpointURL")) {
+                // "OverridedAuthRegion" exists since 2.2.0 only - accounts of S3 compatible services added with 2.0/2.1 don't have it
+                string authRegion;
+                account.AdditionalSettings.TryGetValue("OverridedAuthRegion", out authRegion);
+
                 config = GetConfig(
                     account.AdditionalSettings["EndpointURL"],
-                    authRegion: account.AdditionalSettings["OverridedAuthRegion"]
+                    authRegion: authRegion
                 );
             } else
             {
