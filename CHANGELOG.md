@@ -2,6 +2,8 @@
 
 **New recommended installation:** starting with this version, the ZIP file (DLL version) is the recommended way to install KeeAnywhere, as recommended by KeePass for security reasons. Switching is optional - the PLGX file is still available and keeps working (e.g. needed for KeePass packages of Linux distributions). How to switch from the PLGX file to the ZIP file is described in [Updating](https://keeanywhere.de/install#updating). Chocolatey: close KeePass before updating - the package switches to the DLL version automatically.
 
+**Linux support (\#18):** KeeAnywhere now runs on Linux with Mono - the ZIP file (DLL version) with the official portable KeePass, and the PLGX file with the KeePass packages of Linux distributions. Box is available on Linux again. Many thanks to everyone who reported, analyzed and tested in \#18 over the years - especially @vossim (analysis and \#434), @tburba and @Idah00 (testing).
+
 ### New
 
 - \#512 Distribution: the ZIP file (DLL version) is the recommended way to install KeeAnywhere now, as recommended by KeePass (see note above); the Chocolatey package installs the DLL version and removes the PLGX file of older versions
@@ -17,7 +19,7 @@
 
 - \#507 KeeAnywhere could not be loaded after an update if no application is registered for https links ("Application not found") - the changelog is only shown if possible now; when adding an account, the URL to open manually is shown if the browser cannot be opened
 - \#18 Linux: the PLGX referenced build-time analyzer files of the AWS SDK that are not shipped - KeePass on Mono could fail to load the plugin ("Attempted to perform an unauthorized operation")
-- \#18 Linux: the PLGX couldn't be compiled with Mono ("Operation is not valid due to the current state of the object"), e.g. with the KeePass packages of Linux distributions - one PLGX works on Windows and Linux now. Thanks to @vossim (analysis in \#434), @tburba and @Idah00 (testing)
+- \#18 Linux: the PLGX couldn't be compiled with Mono ("Operation is not valid due to the current state of the object"), e.g. with the KeePass packages of Linux distributions - one PLGX works on Windows and Linux now
 - \#18 Linux: OneDrive didn't work with Mono (Windows-only HTTP stack) - OneDrive uses the same HTTP stack as the other providers now
 - \#18 Linux: the buttons of the account list in the settings were cut off
 - \#529 Chocolatey: installing without administrator rights (e.g. with UniGetUI) reported success although nothing was copied to KeePass in *Program Files* - the installation fails with an error message now
