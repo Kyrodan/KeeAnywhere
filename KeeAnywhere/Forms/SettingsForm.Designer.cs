@@ -138,7 +138,6 @@
             // 
             // m_btnAccountCheck
             // 
-            this.m_btnAccountCheck.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.m_btnAccountCheck.Location = new System.Drawing.Point(490, 125);
             this.m_btnAccountCheck.Name = "m_btnAccountCheck";
             this.m_btnAccountCheck.Size = new System.Drawing.Size(75, 23);
@@ -149,7 +148,6 @@
             // 
             // m_btnAccountAdd
             // 
-            this.m_btnAccountAdd.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.m_btnAccountAdd.Location = new System.Drawing.Point(490, 38);
             this.m_btnAccountAdd.Menu = this.m_mnuAdd;
             this.m_btnAccountAdd.Name = "m_btnAccountAdd";
@@ -165,7 +163,6 @@
             // 
             // m_btnAccountEdit
             // 
-            this.m_btnAccountEdit.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.m_btnAccountEdit.Location = new System.Drawing.Point(490, 67);
             this.m_btnAccountEdit.Name = "m_btnAccountEdit";
             this.m_btnAccountEdit.Size = new System.Drawing.Size(75, 23);
@@ -176,7 +173,6 @@
             // 
             // m_btnAccountRemove
             // 
-            this.m_btnAccountRemove.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.m_btnAccountRemove.Location = new System.Drawing.Point(490, 96);
             this.m_btnAccountRemove.Name = "m_btnAccountRemove";
             this.m_btnAccountRemove.Size = new System.Drawing.Size(75, 23);
@@ -187,9 +183,6 @@
             // 
             // m_lvAccounts
             // 
-            this.m_lvAccounts.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.m_lvAccounts.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
             this.m_lvAccounts.HideSelection = false;
             this.m_lvAccounts.LabelEdit = true;
@@ -270,8 +263,6 @@
             // 
             // m_gbBackup
             // 
-            this.m_gbBackup.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.m_gbBackup.Controls.Add(this.m_btnBackupToLocalFolder);
             this.m_gbBackup.Controls.Add(this.m_numUpDownBackupCopies);
             this.m_gbBackup.Controls.Add(this.m_lblBackupCopies);
@@ -362,8 +353,6 @@
             // 
             // m_gbShortcuts
             // 
-            this.m_gbShortcuts.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.m_gbShortcuts.Controls.Add(this.m_btnResetShortcut);
             this.m_gbShortcuts.Controls.Add(this.m_hkOpenFromCloudDrive);
             this.m_gbShortcuts.Controls.Add(this.m_lblOpenFromCloudDrive);
@@ -402,8 +391,6 @@
             // 
             // m_gbOfflineCache
             // 
-            this.m_gbOfflineCache.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.m_gbOfflineCache.Controls.Add(this.m_btnOpenCacheFolder);
             this.m_gbOfflineCache.Controls.Add(this.m_btnClearCache);
             this.m_gbOfflineCache.Controls.Add(this.m_chkOfflineCache);
@@ -459,8 +446,6 @@
             // 
             // m_lblAboutVersion
             // 
-            this.m_lblAboutVersion.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.m_lblAboutVersion.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblAboutVersion.Location = new System.Drawing.Point(12, 35);
             this.m_lblAboutVersion.Name = "m_lblAboutVersion";
@@ -471,9 +456,6 @@
             // 
             // m_lblAboutExplanation
             // 
-            this.m_lblAboutExplanation.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.m_lblAboutExplanation.Location = new System.Drawing.Point(12, 66);
             this.m_lblAboutExplanation.Name = "m_lblAboutExplanation";
             this.m_lblAboutExplanation.Size = new System.Drawing.Size(560, 174);
@@ -483,8 +465,6 @@
             // 
             // m_lblAboutHeader
             // 
-            this.m_lblAboutHeader.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.m_lblAboutHeader.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.m_lblAboutHeader.Location = new System.Drawing.Point(11, 12);
             this.m_lblAboutHeader.Name = "m_lblAboutHeader";

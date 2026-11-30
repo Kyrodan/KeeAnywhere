@@ -57,14 +57,6 @@ namespace KeeAnywhere.Offline
                    && File.Exists(this.LocalHashFilename);
         }
 
-        public bool IsCachedFileChanged()
-        {
-            var localHash = GetLocalHash();
-            var baseHash = GetBaseHash();
-
-            return localHash != baseHash;
-        }
-
         private string GetBaseHash()
         {
             return File.ReadAllText(this.BaseHashFilename);
@@ -141,10 +133,14 @@ namespace KeeAnywhere.Offline
 
         private async Task UpdateRemoteFromCache(string path)
         {
-            var cachedStream = File.OpenRead(this.CachedFilename);
-            await this.Save(cachedStream, path);
-            var localHash = GetLocalHash();
-            File.WriteAllText(this.BaseHashFilename, localHash);
+            // Upload a copy directly: this.Save would write the cache file that is read here (sharing violation)
+            // and swallow upload errors - the base hash must only be updated after a successful upload
+            using (var cachedStream = new MemoryStream(File.ReadAllBytes(this.CachedFilename)))
+            {
+                await this.BaseProvider.Save(cachedStream, path);
+            }
+
+            File.WriteAllText(this.BaseHashFilename, GetLocalHash());
         }
 
         private async Task UpdateCacheFromRemote(CacheFileInfo remoteInfo)
@@ -155,6 +151,9 @@ namespace KeeAnywhere.Offline
 
         private async Task UpdateCache(Stream stream, string hash)
         {
+            // The folder is created at plugin start only - "Clear Offline Cache" in the settings deletes it
+            Directory.CreateDirectory(Path.GetDirectoryName(this.CachedFilename));
+
             using (var cachedStream = File.Create(this.CachedFilename))
             {
                 await stream.CopyToAsync(cachedStream);

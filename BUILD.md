@@ -56,6 +56,16 @@ By default a test copy of the KeePass in *lib* (the version KeeAnywhere is built
 
 Note: KeeAnywhere accounts in the Windows Credential Manager and the KeePass PluginCache (*%LOCALAPPDATA%\KeePass\PluginCache*) are per Windows user, so test and productive use share them.
 
+## Test on Linux (Mono in WSL)
+Run *test-plgx-wsl.ps1 [-Dll] [-Cleanup] [-Reset] [-Distro <name>]* on Windows.
+It builds KeeAnywhere, starts the KeePass from *lib* with Mono in WSL (windows shown via WSLg) and - after you close KeePass - reports whether KeePass could compile the PLGX.
+
+* Requires Mono in the WSL distribution: `sudo apt install mono-complete`. KeePass must not be running in WSL.
+* The test copy lives in *~/keeanywhere-test* in WSL (portable mode; accounts and test databases in *~/keeanywhere-test/Databases* are kept between runs).
+* Default: the PLGX - compiled by KeePass with Mono's compiler, like with the KeePass packages of Linux distributions. *-Dll* deploys the DLL version (content of the ZIP file) to *Plugins/KeeAnywhere* instead.
+* *-Cleanup* wipes the KeePass PluginCache in WSL (*~/.local/share/KeePass/PluginCache*), *-Reset* deletes *~/keeanywhere-test* first.
+* If the web browser can't be opened in WSL (no *xdg-utils*), KeeAnywhere copies the authorization URL to the clipboard - paste it into a browser on Windows.
+
 # Prepare new release
 Each released version is tagged with a version tag: this tag follows [Semantic Versioning](http://semver.org/).
 When preparing for a new release the last steps is to change the version informations (e.g. 0.1.0-alpha):

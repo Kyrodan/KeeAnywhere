@@ -148,6 +148,7 @@ namespace KeeAnywhere.Forms
 
             m_lvAccounts.BeginUpdate();
             m_lvAccounts.Items.Clear();
+            m_lvAccounts.Groups.Clear();
 
             var groups =
                 StorageRegistry.Descriptors.Select(_ => new ListViewGroup(_.Type.ToString(), _.FriendlyName)).ToArray();
@@ -216,8 +217,19 @@ namespace KeeAnywhere.Forms
             var item = sender as ToolStripMenuItem;
             if (item == null) return;
 
-            await m_uiService.CreateOrUpdateAccount(((StorageDescriptor)item.Tag).Type);
-            UpdateAccountList();
+            // async void: an exception would show KeePass' "Unhandled exception" dialog (Quit closes KeePass)
+            try
+            {
+                await m_uiService.CreateOrUpdateAccount(((StorageDescriptor)item.Tag).Type);
+            }
+            catch (Exception ex)
+            {
+                ErrorMessageService.ShowError("Adding the account failed", null, ex);
+            }
+
+            // The authorization runs in the browser - the settings may have been closed meanwhile
+            if (!IsDisposed)
+                UpdateAccountList();
         }
 
         private async void OnAccountEdit(object sender, EventArgs e)
@@ -227,8 +239,15 @@ namespace KeeAnywhere.Forms
             var account = m_lvAccounts.SelectedItems[0].Tag as AccountConfiguration;
             if (account == null) return;
 
-            if (await m_uiService.EditAccount(account))
-                UpdateAccountList();
+            try
+            {
+                if (await m_uiService.EditAccount(account) && !IsDisposed)
+                    UpdateAccountList();
+            }
+            catch (Exception ex)
+            {
+                ErrorMessageService.ShowError("Editing the account failed", null, ex);
+            }
         }
 
         private void OnAccountRemove(object sender, EventArgs e)
@@ -348,17 +367,30 @@ namespace KeeAnywhere.Forms
             m_tcSettings.Enabled = false;
             m_pnlFormButtons.Enabled = false;
 
-            foreach (ListViewItem item in m_lvAccounts.SelectedItems)
+            try
             {
-                var account = item.Tag as AccountConfiguration;
-                if (account == null) continue;
+                var accounts = m_lvAccounts.SelectedItems.Cast<ListViewItem>()
+                    .Select(_ => _.Tag as AccountConfiguration).Where(_ => _ != null).ToList();
 
-                await m_uiService.CheckOrUpdateAccount(account);
+                foreach (var account in accounts)
+                {
+                    await m_uiService.CheckOrUpdateAccount(account);
+                }
             }
-
-            m_tcSettings.Enabled = true;
-            m_pnlFormButtons.Enabled = true;
-            this.UseWaitCursor = false;
+            catch (Exception ex)
+            {
+                // e.g. the re-authorization failed - otherwise the settings would stay disabled
+                ErrorMessageService.ShowError("Checking the account failed", null, ex);
+            }
+            finally
+            {
+                if (!IsDisposed)
+                {
+                    m_tcSettings.Enabled = true;
+                    m_pnlFormButtons.Enabled = true;
+                    this.UseWaitCursor = false;
+                }
+            }
         }
 
         private void OnClearCache(object sender, EventArgs e)

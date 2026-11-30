@@ -200,7 +200,8 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
                     var fileQuery = api.Files.Get(_.Id);
                     fileQuery.Fields = "shortcutDetails";
 
-                    _ = await fileQuery.ExecuteAsync();
+                    // The response contains only shortcutDetails - keep name, parents etc. of the listed item
+                    _.ShortcutDetails = (await fileQuery.ExecuteAsync()).ShortcutDetails;
                 }
             }
             var result = new StorageProviderItem()

@@ -13,7 +13,6 @@ namespace KeeAnywhere.StorageProviders.AmazonS3
     public class AmazonS3StorageProvider : IStorageProvider
     {
         private readonly AccountConfiguration _account;
-        private readonly AmazonS3Client _api;
 
         public AmazonS3StorageProvider(AccountConfiguration account)
         {

@@ -167,16 +167,7 @@ namespace KeeAnywhere.OAuth2
                 {
                     var context = await listener.GetContextAsync();
 
-                    string result;
-
-                    //if (options.ResponseMode == IdentityModel.OidcClient.OidcClientOptions.AuthorizeResponseMode.Redirect)
-                    //{
-                        result = context.Request.Url.Query;
-                    //}
-                    //else
-                    //{
-                    //    result = ProcessFormPost(context.Request);
-                    //}
+                    var result = context.Request.Url.Query;
 
                     await SendResponse(context.Response, context.Request.QueryString);
 
@@ -256,22 +247,6 @@ namespace KeeAnywhere.OAuth2
             response.Close();
         }
 
-        private static string ProcessFormPost(HttpListenerRequest request)
-        {
-            if (!request.HasEntityBody)
-            {
-                return null;
-            }
-
-            using (var body = request.InputStream)
-            {
-                using (var reader = new StreamReader(body, request.ContentEncoding))
-                {
-                    return reader.ReadToEnd();
-                }
-            }
-        }
-
         public static void OpenBrowser(string url)
         {
             try
@@ -312,21 +287,33 @@ namespace KeeAnywhere.OAuth2
 
             if (!dlg.ShowDialog(mainForm))
             {
-                // Task dialogs are not supported: the text of a message box can be copied with Ctrl+C
-                KeePassLib.Utility.MessageService.ShowWarning(mainInstruction, content, url);
+                // Task dialogs are not supported (e.g. Mono on Linux): the message box has no copy button,
+                // so copy the URL right away - it is too long to type
+                if (TryCopyToClipboard(url))
+                    KeePassLib.Utility.MessageService.ShowWarning(mainInstruction,
+                        "The URL has been copied to the clipboard. Please paste it into the address bar of your web browser to continue the authorization:",
+                        url);
+                else
+                    KeePassLib.Utility.MessageService.ShowWarning(mainInstruction, content, url,
+                        "To copy the URL, select this message and press Ctrl+C.");
                 return;
             }
 
             if (dlg.Result == ButtonCopy)
+                TryCopyToClipboard(url);
+        }
+
+        private static bool TryCopyToClipboard(string url)
+        {
+            try
             {
-                try
-                {
-                    System.Windows.Forms.Clipboard.SetText(url);
-                }
-                catch (Exception)
-                {
-                    // Clipboard may be locked by another application
-                }
+                System.Windows.Forms.Clipboard.SetText(url);
+                return true;
+            }
+            catch (Exception)
+            {
+                // Clipboard may be locked by another application
+                return false;
             }
         }
     }

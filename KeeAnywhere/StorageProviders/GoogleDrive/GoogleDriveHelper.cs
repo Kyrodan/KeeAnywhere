@@ -127,6 +127,12 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
             return client;
         }
 
+        // String values in Drive queries are enclosed in single quotes: escape \ and ' (e.g. "Bob's.kdbx")
+        private static string EscapeQueryValue(string value)
+        {
+            return value.Replace("\\", "\\\\").Replace("'", "\\'");
+        }
+
         public static async Task<File> GetFileByPath(this DriveService api, string path, bool resolveFinalShortcut)
         {
             var parts = path.Split('/');
@@ -136,7 +142,7 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
             {
 				var part = parts[i];
                 var query = api.Files.List();
-                query.Q = string.Format("name = '{0}' and '{1}' in parents and trashed = false", part,
+                query.Q = string.Format("name = '{0}' and '{1}' in parents and trashed = false", EscapeQueryValue(part),
                 //query.Q = string.Format("title = '{0}'", part,
                     file == null ? "root" : file.Id);
 
