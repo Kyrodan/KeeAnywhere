@@ -48,9 +48,14 @@ namespace KeeAnywhere.StorageProviders.Box
 
             try
             {
-                HttpClient client = CreateClient(request);
+                HttpClient client = GetClient(request.FollowRedirect);
 
-                HttpResponseMessage response = await client.SendAsync(httpRequest, completionOption).ConfigureAwait(false);
+                // The shared client has no timeout of its own: the timeout of the request applies to the request only
+                HttpResponseMessage response;
+                using (var timeout = new CancellationTokenSource(request.Timeout.HasValue ? request.Timeout.Value : ProxyTools.RequestTimeout))
+                {
+                    response = await client.SendAsync(httpRequest, completionOption, timeout.Token).ConfigureAwait(false);
+                }
 
                 BoxResponse<T> boxResponse = new BoxResponse<T>();
                 boxResponse.Headers = response.Headers;
@@ -97,20 +102,49 @@ namespace KeeAnywhere.StorageProviders.Box
             }
         }
 
-        private HttpClient CreateClient(IBoxRequest request)
+        // One client per redirect setting for all Box requests: a new handler per request opened a new connection
+        // (TCP + TLS) for every request. Recreated when the proxy settings of KeePass change.
+        private static readonly object ClientsLock = new object();
+        private static string _clientsProxyKey;
+        private static HttpClient _clientFollowRedirect;
+        private static HttpClient _clientNoRedirect;
+
+        private static HttpClient GetClient(bool followRedirect)
+        {
+            lock (ClientsLock)
+            {
+                var proxyKey = GetProxyKey();
+                if (_clientsProxyKey != proxyKey)
+                {
+                    // the old clients are not disposed: requests may still be running on them
+                    _clientFollowRedirect = null;
+                    _clientNoRedirect = null;
+                    _clientsProxyKey = proxyKey;
+                }
+
+                if (followRedirect)
+                    return _clientFollowRedirect ?? (_clientFollowRedirect = CreateClient(true));
+
+                return _clientNoRedirect ?? (_clientNoRedirect = CreateClient(false));
+            }
+        }
+
+        private static HttpClient CreateClient(bool followRedirect)
         {
             HttpClientHandler handler = new HttpClientHandler() { AutomaticDecompression = DecompressionMethods.Deflate | DecompressionMethods.GZip };
-            handler.AllowAutoRedirect = request.FollowRedirect;
+            handler.AllowAutoRedirect = followRedirect;
+            // Box authenticates with the access token: no cookies shared between requests and accounts
+            handler.UseCookies = false;
             handler.ApplyProxy();
 
-            HttpClient client = new HttpClient(handler);
+            return new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
+        }
 
-            if (request.Timeout.HasValue)
-                client.Timeout = request.Timeout.Value;
-            else 
-                client.Timeout = ProxyTools.RequestTimeout;
-
-            return client;
+        private static string GetProxyKey()
+        {
+            var integration = KeePass.Program.Config.Integration;
+            return string.Join("\n", integration.ProxyType, integration.ProxyAddress, integration.ProxyPort,
+                integration.ProxyAuthType, integration.ProxyUserName, integration.ProxyPassword);
         }
 
         private HttpRequestMessage BuildRequest(IBoxRequest request)
