@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using KeeAnywhere.Configuration;
 using Google.Apis.Auth.OAuth2;
 using Google.Cloud.Storage.V1;
+using KeeAnywhere.StorageProviders.GoogleDrive;
 
 namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
 {
@@ -20,9 +21,20 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
 
         private StorageClient GetClient(AccountConfiguration account)
         {
-            var credentials = GoogleCredential.FromJson(account.Secret);
-            var client = StorageClient.Create(credentials);
-            return client;
+            return CreateClient(GoogleCredential.FromJson(account.Secret));
+        }
+
+        // StorageClient.Create ignores the proxy settings of KeePass: use the HttpClientFactory of Google Drive, which
+        // applies them, for the API requests and for requesting the access token of the service account
+        internal static StorageClient CreateClient(GoogleCredential credentials)
+        {
+            var httpClientFactory = new GoogleDriveHttpClientFactory();
+
+            return new StorageClientBuilder
+            {
+                Credential = credentials.CreateWithHttpClientFactory(httpClientFactory),
+                HttpClientFactory = httpClientFactory
+            }.Build();
         }
         private static void GetBucketAndFilename(string path, out string bucket, out string filename)
         {

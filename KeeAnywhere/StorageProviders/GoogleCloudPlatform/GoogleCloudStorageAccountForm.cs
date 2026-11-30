@@ -90,7 +90,7 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
                 }
                 m_isKeyValid = true;
 
-                using (var client = StorageClient.Create(credentials))
+                using (var client = GoogleCloudStorageProvider.CreateClient(credentials))
                 {
                     var buckets = client.ListBucketsAsync(this.ProjectId);
                     await buckets.ReadPageAsync(1);
