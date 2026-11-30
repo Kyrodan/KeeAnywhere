@@ -2,6 +2,8 @@
 
 **New recommended installation:** starting with this version, the ZIP file (DLL version) is the recommended way to install KeeAnywhere, as recommended by KeePass for security reasons. Switching is optional - the PLGX file is still available and keeps working (e.g. needed for KeePass packages of Linux distributions). How to switch from the PLGX file to the ZIP file is described in [Updating](https://keeanywhere.de/install#updating). Chocolatey: close KeePass before updating - the package switches to the DLL version automatically.
 
+**Linux support (\#18):** KeeAnywhere now runs on Linux with Mono - the ZIP file (DLL version) with the official portable KeePass, and the PLGX file with the KeePass packages of Linux distributions. Box is available on Linux again. Many thanks to everyone who reported, analyzed and tested in \#18 over the years - especially @vossim (analysis and \#434), @tburba and @Idah00 (testing).
+
 ### New
 
 - \#512 Distribution: the ZIP file (DLL version) is the recommended way to install KeeAnywhere now, as recommended by KeePass (see note above); the Chocolatey package installs the DLL version and removes the PLGX file of older versions
@@ -17,10 +19,25 @@
 
 - \#507 KeeAnywhere could not be loaded after an update if no application is registered for https links ("Application not found") - the changelog is only shown if possible now; when adding an account, the URL to open manually is shown if the browser cannot be opened
 - \#18 Linux: the PLGX referenced build-time analyzer files of the AWS SDK that are not shipped - KeePass on Mono could fail to load the plugin ("Attempted to perform an unauthorized operation")
+- \#18 Linux: the PLGX couldn't be compiled with Mono ("Operation is not valid due to the current state of the object"), e.g. with the KeePass packages of Linux distributions - one PLGX works on Windows and Linux now
+- \#18 Linux: OneDrive didn't work with Mono (Windows-only HTTP stack) - OneDrive uses the same HTTP stack as the other providers now
+- \#18 Linux: the buttons of the account list in the settings were cut off
 - \#529 Chocolatey: installing without administrator rights (e.g. with UniGetUI) reported success although nothing was copied to KeePass in *Program Files* - the installation fails with an error message now
 - Chocolatey: KeePass not registered as installed program was not found via `PATH`
 - \#510 The build tool PlgxTool.exe is no longer contained in the ZIP and PLGX files
 - S3: saving into a folder that exists only as key prefix (without folder object, e.g. files uploaded with the AWS CLI) failed with "404 Not Found"
+- \#532 Offline cache: after "Clear Offline Cache", saving and opening databases failed until KeePass was restarted
+- \#532 File dialog: double-clicking an existing file in "Save to Cloud Drive" overwrote it without confirmation
+- \#532 File dialog: changing the file filter while loading, clicking OK after a failed folder listing, two files with the same name (Google Drive) or selecting a provider heading in the account list caused an unhandled exception
+- \#532 Settings: errors while adding, editing or checking an account (e.g. no network connection) caused an unhandled exception ("Quit" closed KeePass); after a failed "Check" the settings stayed disabled. Google Drive, OneDrive: such errors left the authorization wait dialog open
+- \#532 Settings: the groups of the account list multiplied with every change
+- \#532 Box: no remote backups and no saving of new files for databases in the root folder; opening a missing file showed "Object reference not set to an instance of an object" instead of "file not found"
+- \#532 Google Drive: files or folders with an apostrophe in the name (e.g. `Bob's.kdbx`) couldn't be opened or saved; shortcuts could break the folder listing
+- \#532 S3: accounts of S3 compatible services added with 2.0 or 2.1 failed with "The given key was not present in the dictionary"
+- \#532 S3, Azure, Google Cloud Storage: adding an existing account again or re-authorizing it lost the new settings (e.g. S3 session token, region or endpoint)
+- \#532 File dialog: a `%` in a file name opened another file (e.g. `Pass%20words.kdbx` opened `Pass words.kdbx`)
+- \#532 Azure: the account dialog was shown in a background thread (e.g. pasting the access key could fail, the dialog wasn't modal to the settings)
+- \#532 OneDrive: requests timed out after 100 seconds instead of 5 minutes - big databases on slow connections failed (see \#139)
 
 ### Improved
 
@@ -29,6 +46,8 @@
 - Storage providers: current logos of Google Drive, OneDrive and Box; the icons are displayed sharp and with smooth edges in the account lists; the providers are sorted alphabetically and the account list shows the readable provider name
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
 - \#513 Chocolatey: the package icon is loaded from jsDelivr (the RawGit CDN was discontinued)
+- \#18 Linux: if the web browser can't be opened when adding an account, the authorization URL is copied to the clipboard (Windows: "Copy URL" button as before)
+- \#18 Linux: Box is available on Linux again (it was hidden since its authorization used the integrated browser)
 
 
 ## 2.3.0 (2026-11-26)

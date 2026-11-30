@@ -41,13 +41,6 @@ namespace KeeAnywhere.StorageProviders
             return provider;
         }
 
-        public IStorageProvider GetProviderByUri(string uriString)
-        {
-            var uri = new StorageUri(uriString);
-
-            return GetProviderByUri(uri);
-        }
-
         public IStorageProvider GetProviderByAccount(AccountConfiguration account)
         {
             if (account == null) throw new ArgumentNullException("account");

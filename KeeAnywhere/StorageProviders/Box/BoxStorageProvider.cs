@@ -25,7 +25,7 @@ namespace KeeAnywhere.StorageProviders.Box
 
             var item = await api.GetFileByPath(path);
             if (item == null)
-                return null;
+                throw new FileNotFoundException("Box: File not found.", path);
 
             var stream = await api.FilesManager.DownloadAsync(item.Id);
 
@@ -48,14 +48,14 @@ namespace KeeAnywhere.StorageProviders.Box
                 var folderName = CloudPath.GetDirectoryName(path);
                 var fileName = CloudPath.GetFileName(path);
 
-                var folder = await api.GetFileByPath(folderName);
-                if (folder == null)
+                var folderId = await api.GetFolderIdByPath(folderName);
+                if (folderId == null)
                     throw new InvalidOperationException(string.Format("Folder does not exist: {0}", folderName));
 
                 var request = new BoxFileRequest()
                 {
                     Name = fileName,
-                    Parent = new BoxRequestEntity { Id = folder.Id },
+                    Parent = new BoxRequestEntity { Id = folderId },
                 };
 
                 item = await api.FilesManager.UploadAsync(request, stream);
@@ -77,14 +77,14 @@ namespace KeeAnywhere.StorageProviders.Box
             var destFilename = CloudPath.GetFileName(destPath);
             var destFolder = CloudPath.GetDirectoryName(destPath);
 
-            var destParent = await api.GetFileByPath(destFolder);
-            if (destParent == null)
+            var destParentId = await api.GetFolderIdByPath(destFolder);
+            if (destParentId == null)
                 throw new FileNotFoundException("Box: File not found.", destFolder);
 
             var request = new BoxFileRequest
             {
                 Id = item.Id,
-                Parent = new BoxFileRequest {Id = destParent.Id},
+                Parent = new BoxFileRequest {Id = destParentId},
                 Name = destFilename,
             };
 
