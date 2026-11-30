@@ -22,7 +22,7 @@ namespace KeeAnywhere.WebRequest
         public override bool PreAuthenticate { get; set; }
         public override IWebProxy Proxy { get; set; }
 
-        // Set by KeePass from the connection property "Timeout" (milliseconds, -1 = infinite).
+        // Set by KeePass from the connection property "Timeout" (milliseconds, -1 = infinite); used for opening only.
         // The requests of the storage providers time out after ProxyTools.RequestTimeout anyway,
         // so only a shorter timeout has an effect.
         private int _timeout = (int)ProxyTools.RequestTimeout.TotalMilliseconds;
@@ -60,12 +60,12 @@ namespace KeeAnywhere.WebRequest
 
         // Task.Wait throws an AggregateException, which KeePass shows as "One or more errors occurred".
         // Throw an IOException with a readable message instead (the original exception is kept as InnerException).
-        private void WaitForTask(Task task)
+        private void WaitForTask(Task task, int timeout)
         {
             bool isCompleted;
             try
             {
-                isCompleted = task.Wait(_timeout);
+                isCompleted = task.Wait(timeout);
             }
             catch (AggregateException ex)
             {
@@ -75,8 +75,8 @@ namespace KeeAnywhere.WebRequest
 
             if (!isCompleted)
             {
-                var timeout = new TimeoutException(string.Format("No response within {0} seconds.", _timeout / 1000));
-                throw new IOException("KeeAnywhere: " + ErrorMessageService.GetUserMessage(timeout), timeout);
+                var timeoutException = new TimeoutException(string.Format("No response within {0} seconds.", timeout / 1000));
+                throw new IOException("KeeAnywhere: " + ErrorMessageService.GetUserMessage(timeoutException), timeoutException);
             }
         }
 
@@ -117,7 +117,10 @@ namespace KeeAnywhere.WebRequest
                     }
                 });
 
-                WaitForTask(task);
+                // No timeout of our own for saving: after it, KeePass reports an error but the upload continues in the
+                // background - saving again could be overtaken by it and the older version would win. The HTTP requests
+                // of the providers time out themselves (ProxyTools.RequestTimeout), so KeePass doesn't wait forever.
+                WaitForTask(task, System.Threading.Timeout.Infinite);
 
                 _response = new KeeAnywhereWebResponse();
             }
@@ -142,7 +145,7 @@ namespace KeeAnywhere.WebRequest
                     }
                 });
 
-                WaitForTask(task);
+                WaitForTask(task, _timeout);
 
                 _response = new KeeAnywhereWebResponse(task.Result);
             }
