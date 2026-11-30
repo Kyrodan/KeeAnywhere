@@ -38,7 +38,7 @@ In addition, releases are [immutable](https://docs.github.com/en/code-security/c
 gh release verify-asset v2.4.0 KeeAnywhere-2.4.0.zip --repo Kyrodan/KeeAnywhere
 ```
 
-_Remarks:_ This proves the origin of the file, not that the code is free of bugs.
+_Remarks:_ The first check proves how the file was built (by the release workflow from the source code of this repository), the second that it wasn't replaced after it was published. Neither proves that the code is free of bugs.
 
 ## Automatic Installation using Chocolatey/Scoop
 [Chocolatey](https://chocolatey.org/) is a package manager for Windows. To install KeeAnywhere (and KeePass, if not present) just type `choco install keepass-plugin-keeanywhere` in a command shell.
