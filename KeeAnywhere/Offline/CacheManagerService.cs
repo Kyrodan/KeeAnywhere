@@ -32,8 +32,6 @@ namespace KeeAnywhere.Offline
             if (!this.EnsureCacheFolderExists()) { return; }
 
             var kp = _host.MainWindow;
-            //kp.FileOpened += OnFileOpened;
-            //kp.FileClosed += OnFileClosed;
             kp.FileSavingPre += OnFileSaving;
             //kp.FileSaving += OnFileSaving;
             kp.FileSaved += OnFileSaved;
@@ -42,8 +40,6 @@ namespace KeeAnywhere.Offline
         public void UnRegisterEvents()
         {
             var kp = _host.MainWindow;
-            //kp.FileOpened -= OnFileOpened;
-            //kp.FileClosed -= OnFileClosed;
             kp.FileSavingPre -= OnFileSaving;
             //kp.FileSaving -= OnFileSaving;
             kp.FileSaved -= OnFileSaved;
@@ -90,16 +86,6 @@ namespace KeeAnywhere.Offline
         private void OnFileSaving(object sender, FileSavingEventArgs fileSavingEventArgs)
         {
             this.IsSaving = true;
-        }
-
-        private void OnFileClosed(object sender, FileClosedEventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        private void OnFileOpened(object sender, FileOpenedEventArgs e)
-        {
-            throw new NotImplementedException();
         }
 
         public IStorageProvider WrapInCacheProvider(IStorageProvider provider, Uri uri)

@@ -48,17 +48,18 @@ namespace KeeAnywhere.OAuth2
             var f = CreateWaitForm();
             f.Show();
 
-            var options = CreateBaseOptions();
-
-            var browser = CreateBrowser();
-            options.RedirectUri = browser.RedirectUri;
-            options.Browser = browser;
-
-            var client = new OidcClient(options);
-
             LoginResult credential = null;
+            Exception error = null;
             try
             {
+                var options = CreateBaseOptions();
+
+                var browser = CreateBrowser();
+                options.RedirectUri = browser.RedirectUri;
+                options.Browser = browser;
+
+                var client = new OidcClient(options);
+
                 var request = new LoginRequest();
                 if (PrepareLoginRequest != null)
                 {
@@ -71,13 +72,27 @@ namespace KeeAnywhere.OAuth2
             {
                 credential = null;
             }
+            catch (Exception ex)
+            {
+                // e.g. offline: "Error loading discovery document" - the wait form must be closed anyway
+                error = ex;
+            }
 
             // Check before closing: closing the wait form cancels the token
             var isCancelled = f.CancellationToken.IsCancellationRequested;
 
             f.Close();
 
-            if (credential == null || isCancelled) // Cancelled by user
+            if (isCancelled) // Cancelled by user
+                return null;
+
+            if (error != null)
+            {
+                ErrorMessageService.ShowError("Authorization failed", null, error);
+                return null;
+            }
+
+            if (credential == null)
                 return null;
 
             if (credential.IsError)

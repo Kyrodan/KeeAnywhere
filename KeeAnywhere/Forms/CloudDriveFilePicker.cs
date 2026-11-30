@@ -65,8 +65,9 @@ namespace KeeAnywhere.Forms
         private string GetResultUri()
         {
             var path = GetPath();
-            var item = (ImageComboBoxItem) m_cbAccounts.SelectedItem;
-            var account = item.Item as AccountConfiguration;
+            var item = m_cbAccounts.SelectedItem as ImageComboBoxItem;
+            var account = item != null ? item.Item as AccountConfiguration : null;
+            if (account == null) return null; // no account or a provider heading selected
 
             var s = StorageUri.BuildUriString(account.Type, account.Name, path);
 
@@ -96,7 +97,6 @@ namespace KeeAnywhere.Forms
             m_isInit = true;
 
 
-            //m_ilFiletypeIcons.Images.Add("folder", PluginResources.Folder_16x16);
             m_ilFiletypeIcons.Images.Add(IconFolder, m_kpResources.B16x16_Folder);
             m_ilFiletypeIcons.Images.Add(IconDatabase, m_kpResources.B16x16_KeePass);
             m_ilFiletypeIcons.Images.Add(IconDocument, m_kpResources.B16x16_Binary);
@@ -237,7 +237,13 @@ namespace KeeAnywhere.Forms
             if (item == null) return;
 
             var account = item.Item as AccountConfiguration;
-            if (account == null) return;
+            if (account == null)
+            {
+                // A provider heading was selected: select its first account instead
+                if (m_cbAccounts.SelectedIndex + 1 < m_cbAccounts.Items.Count)
+                    m_cbAccounts.SelectedIndex++;
+                return;
+            }
 
             SetWaitState(true);
             SaveLastUsedFolder(); // folder of the previous account, restored when switching back
@@ -293,6 +299,7 @@ namespace KeeAnywhere.Forms
             m_lvDetails.Enabled = !isWait;
             m_btnOk.Enabled = !isWait;
             m_txtFilename.Enabled = !isWait;
+            m_cbFilter.Enabled = !isWait; // changing the filter would load the folder a second time in parallel
 
             if (isWait)
             {
@@ -453,8 +460,9 @@ namespace KeeAnywhere.Forms
                     SetWaitState(false);
                     break;
                 case StorageProviderItemType.File:
-                    this.DialogResult = DialogResult.OK;
-                    this.Close();
+                    // Same checks as the OK button (e.g. confirmation before overwriting a file when saving)
+                    m_txtFilename.Text = item.Name;
+                    OnOkClick(sender, e);
                     break;
             }
         }
@@ -467,7 +475,8 @@ namespace KeeAnywhere.Forms
             var info = new ItemInfo();
             if (item.ParentReferenceId != null)
             {
-                var parent = m_cache.Keys.SingleOrDefault(_ => _.Id == item.ParentReferenceId);
+                // FirstOrDefault: the same folder may be cached twice (e.g. directly and via a shortcut)
+                var parent = m_cache.Keys.FirstOrDefault(_ => _.Id == item.ParentReferenceId);
                 if (parent != null)
                     info.Parent = parent;
                 else
@@ -492,7 +501,7 @@ namespace KeeAnywhere.Forms
 
             info.Children = result.OrderByDescending(_ => _.Type).ThenBy(_ => _.Name).ToArray();
 
-            m_cache.Add(item, info);
+            m_cache[item] = info; // the folder may have been loaded in parallel meanwhile
 
             return info;
         }
@@ -523,8 +532,14 @@ namespace KeeAnywhere.Forms
             if (string.IsNullOrEmpty(filename))
                 return;
 
+            // No account selected or the folder couldn't be loaded (the error has been shown already)
+            if (m_provider == null || m_selectedItem == null) return;
+
             var itemInfo = await GetItemInfo(m_selectedItem);
-            var subItem = itemInfo.Children.SingleOrDefault(_ => _.Name == filename);
+            if (itemInfo.Children == null) return;
+
+            // FirstOrDefault: some providers allow several files with the same name (e.g. Google Drive)
+            var subItem = itemInfo.Children.FirstOrDefault(_ => _.Name == filename);
 
             switch (m_mode)
             {

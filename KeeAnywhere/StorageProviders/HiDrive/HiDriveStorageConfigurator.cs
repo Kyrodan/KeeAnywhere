@@ -22,13 +22,17 @@ namespace KeeAnywhere.StorageProviders.HiDrive
             var redirectUri = browser.RedirectUri;
 
             var authenticator = HiDriveHelper.GetAuthenticator();
-            var uri = authenticator.GetAuthorizationCodeRequestUrl(new AuthorizationScope(AuthorizationRole.User, AuthorizationPermission.ReadWrite), redirectUri);
+            // state: the code must belong to this request - otherwise another local process could send
+            // its own authorization code to the loopback port and KeePass would add a foreign account
+            var state = Guid.NewGuid().ToString("N");
+            var uri = authenticator.GetAuthorizationCodeRequestUrl(new AuthorizationScope(AuthorizationRole.User, AuthorizationPermission.ReadWrite), redirectUri)
+                      + "&state=" + state;
             AccountConfiguration account = null;
             string error = null;
 
             try
             {
-                var query = await browser.GetQueryStringAsync(uri.ToString(), f.CancellationToken);
+                var query = await browser.GetQueryStringAsync(uri, f.CancellationToken);
 
                 if (query == null) // Cancelled
                     return null;
@@ -40,6 +44,12 @@ namespace KeeAnywhere.StorageProviders.HiDrive
                     if (queryError != "access_denied")
                         error = query["error_description"] ?? queryError;
 
+                    return null;
+                }
+
+                if (query["state"] != state)
+                {
+                    error = "Invalid response (state doesn't match).";
                     return null;
                 }
 

@@ -220,7 +220,9 @@
     <Reference Include="Microsoft.Threading.Tasks.Extensions.Desktop, Version=1.0.168.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Bcl.Async.1.0.168\lib\net40\Microsoft.Threading.Tasks.Extensions.Desktop.dll</HintPath>
     </Reference>
-    <Reference Include="netstandard" />
+    <Reference Include="netstandard">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\Facades\netstandard.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -367,7 +369,6 @@
   <ItemGroup>
     <Compile Include="Backup\BackupProvider.cs" />
     <Compile Include="ApiKeys.cs" />
-    <Compile Include="BrowserHelper.cs" />
     <Compile Include="CloudPath.cs" />
     <Compile Include="ErrorMessageService.cs" />
     <Compile Include="Configuration\AccountConfiguration.cs" />
@@ -506,7 +507,6 @@
     <Compile Include="WebRequest\KeeAnywhereWebRequest.cs" />
     <Compile Include="Offline\CacheProvider.cs" />
     <Compile Include="WebRequest\RequestStream.cs" />
-    <Compile Include="WebRequest\WrapperStream.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Forms\CloudDriveFilePicker.resx">
@@ -566,7 +566,6 @@
     <None Include="Resources\Box_16x16.png" />
     <None Include="Resources\AmazonS3_16x16.png" />
     <None Include="Resources\Azure_16x16.png" />
-    <Content Include="Resources\Folder_16x16.png" />
     <None Include="Resources\GoogleDrive_16x16.png" />
     <None Include="Resources\HiDrive_16x16.png" />
     <Content Include="Resources\GoogleCloudStorage_16x16.png" />

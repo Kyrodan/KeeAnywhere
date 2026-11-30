@@ -92,5 +92,14 @@ namespace KeeAnywhere.StorageProviders.Box
 
             return item;
         }
+
+        // Returns the id of the folder ("0" = root folder, for an empty path); null if it doesn't exist
+        public static async Task<string> GetFolderIdByPath(this BoxClient api, string path)
+        {
+            if (string.IsNullOrEmpty(path)) return "0";
+
+            var folder = await api.GetFileByPath(path);
+            return folder != null ? folder.Id : null;
+        }
     }
 }

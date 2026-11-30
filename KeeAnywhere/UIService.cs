@@ -52,6 +52,8 @@ namespace KeeAnywhere
 
             //existingAccount.Name = newAccount.Name;
             existingAccount.Secret = newAccount.Secret;
+            // e.g. S3: new session token, region or endpoint (OAuth providers have no additional settings)
+            existingAccount.AdditionalSettings = newAccount.AdditionalSettings;
             InvalidateProviderCache(existingAccount);
 
             return existingAccount;
@@ -120,6 +122,7 @@ namespace KeeAnywhere
             else
             {
                 account.Secret = newAccount.Secret;
+                account.AdditionalSettings = newAccount.AdditionalSettings;
                 InvalidateProviderCache(account);
                 MessageService.ShowInfo("Re-Authorization succeeded!");
             }
