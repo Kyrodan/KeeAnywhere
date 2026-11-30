@@ -8,7 +8,7 @@ In folder *build* you now see two subfolders:
 Note: NuGet packages are restored via MSBuild (`msbuild -t:restore -p:RestorePackagesConfig=true`) - no separate *nuget.exe* needed.
 
 # CI (GitHub Actions)
-*.github\workflows\build.yml* builds PLGX, ZIP, Chocolatey package and *SHA256SUMS.txt* (uploaded as workflow artifact):
+*.github\workflows\build.yml* builds PLGX, ZIP and Chocolatey package (uploaded as workflow artifact):
 
 * Every push and pull request on master (except changes in *docs*): build check with **dummy API keys** - artifact name ends with *-dummy-keys*, not for production use.
 * Tags *v\** (e.g. *v2.2.0*): release build with the **real API keys**. The tag must match AssemblyInformationalVersion in *AssemblyInfo.cs* (tag *v2.2.0* for version *2.2.0*), otherwise the build fails.
