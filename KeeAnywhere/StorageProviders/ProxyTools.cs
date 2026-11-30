@@ -33,6 +33,14 @@ namespace KeeAnywhere.StorageProviders
             return handler;
         }
 
+        // Changes whenever the proxy settings of KeePass change: cached HTTP clients are recreated then
+        public static string GetProxyKey()
+        {
+            var integration = KeePass.Program.Config.Integration;
+            return string.Join("\n", integration.ProxyType, integration.ProxyAddress, integration.ProxyPort,
+                integration.ProxyAuthType, integration.ProxyUserName, integration.ProxyPassword);
+        }
+
         public static void ApplyProxy(this HttpClientHandler handler)
         {
             var proxy = GetProxy();
