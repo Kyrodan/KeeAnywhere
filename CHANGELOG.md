@@ -17,7 +17,6 @@
 
 ### Fixed
 
-- HiDrive: the account had to be authorized again about every 60 days - the refresh token HiDrive renews shortly before it expires is stored now
 - \#507 KeeAnywhere could not be loaded after an update if no application is registered for https links ("Application not found") - the changelog is only shown if possible now; when adding an account, the URL to open manually is shown if the browser cannot be opened
 - \#18 Linux: the PLGX referenced build-time analyzer files of the AWS SDK that are not shipped - KeePass on Mono could fail to load the plugin ("Attempted to perform an unauthorized operation")
 - \#18 Linux: the PLGX couldn't be compiled with Mono ("Operation is not valid due to the current state of the object"), e.g. with the KeePass packages of Linux distributions - one PLGX works on Windows and Linux now
