@@ -5,6 +5,8 @@ description: A cloud storage provider plugin for KeePass Password Safe
 
 KeeAnywhere is a [KeePass Password Safe](https://keepass.info) plugin that provides access to cloud storage providers (cloud drives). The main goal is to offer a simple UI while integrating deeply into KeePass. This covers all kind of users: novices, experienced and power users.
 
+KeeAnywhere runs on Windows and - starting with version 2.4.0 - on Linux with Mono (see [Installation](install#linux)).
+
 ![KeeAnywhere in Action](assets/images/KeeAnywhere_Teaser.png)
 
 # Project Status

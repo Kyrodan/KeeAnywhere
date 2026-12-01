@@ -17,7 +17,7 @@ Modern cloud drives are more than just a simple file storage. Many of them provi
 Additionally most of the cloud provider's native clients do not support multiple accounts.
 
 ## Does KeeAnywhere work with portable KeePass (without installation)?
-Yes! Starting with version 1.5.0 KeeAnywhere can be used portable. All settings are stored beside KeePass.exe.
+Yes! Starting with version 1.5.0 KeeAnywhere can be used portable. All settings are stored beside KeePass.exe. On Linux the settings are always stored in `~/.config/KeePass`.
 
 ## What happens if the connection is interrupted while opening or saving? {#timeout}
 KeePass waits while a database is opened or saved. If the connection to the cloud storage is interrupted, KeeAnywhere cancels the request after **5 minutes** and shows an error message (before version 2.3.0 KeePass could wait forever for some storage providers).
@@ -55,7 +55,7 @@ Use the provider `S3 Object Storage` (up to version 2.3: `Amazon S3`) - it works
 
 _Remarks:_
 * KeeAnywhere uses path-style requests (`https://server/bucket/file`), so no DNS setup for buckets is required.
-* With HTTPS the server certificate must be trusted by Windows. If your server uses a self-signed certificate or your own CA, import the (CA) certificate into the Windows certificate store - otherwise the connection fails.
+* With HTTPS the server certificate must be trusted by Windows. If your server uses a self-signed certificate or your own CA, import the (CA) certificate into the Windows certificate store - otherwise the connection fails. On Linux, Mono uses its own certificate store: add the (CA) certificate to your system and import it with `cert-sync` (on Debian/Ubuntu the package `ca-certificates-mono` does this automatically).
 
 ## How to restrict access (not giving S3FullAccess Policy) with IAM Provider?
 Here is a working sample - see details in [#187](https://github.com/Kyrodan/KeeAnywhere/issues/187):
