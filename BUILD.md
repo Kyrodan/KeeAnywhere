@@ -86,7 +86,7 @@ The website [keeanywhere.de](https://keeanywhere.de) is the Jekyll site in *docs
 One-time setup:
 1. Create the public repository *Kyrodan/keeanywhere-staging* (with a README, so it isn't empty).
 2. DNS of keeanywhere.de: `staging` as CNAME to `kyrodan.github.io`.
-3. Create a fine-grained personal access token: repository access only *keeanywhere-staging*, permission *Contents: Read and write*. Save it in this repository as secret **STAGING_DEPLOY_TOKEN**.
+3. Create an SSH key pair without passphrase (e.g. `ssh-keygen -t ed25519 -N "" -f staging_key`). Add the public key in *keeanywhere-staging* as deploy key with write access (Settings - Deploy keys), save the private key in this repository as secret **STAGING_DEPLOY_KEY** and delete the local files.
 4. Run the workflow once, then in *keeanywhere-staging*: Settings - Pages - Deploy from a branch: *gh-pages* / root, custom domain *staging.keeanywhere.de*, Enforce HTTPS (as soon as the certificate is there).
 
 # Prepare new release

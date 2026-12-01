@@ -1,6 +1,6 @@
 # Website staging: builds the website (docs/) of a branch with staging settings and publishes it
 # to the repository of staging.keeanywhere.de (see BUILD.md, "Website"). Without the secret
-# STAGING_DEPLOY_TOKEN the website is only built (checks that Jekyll can build it).
+# STAGING_DEPLOY_KEY the website is only built (checks that Jekyll can build it).
 name: Website staging
 
 on:
@@ -41,12 +41,16 @@ jobs:
 
       - name: Publish to staging
         env:
-          TOKEN: ${{ secrets.STAGING_DEPLOY_TOKEN }}
+          # private SSH key; its public key is a deploy key with write access in the staging repository
+          DEPLOY_KEY: ${{ secrets.STAGING_DEPLOY_KEY }}
         run: |
-          if [ -z "$TOKEN" ]; then
-            echo "::notice::Secret STAGING_DEPLOY_TOKEN is missing - the website was built but not published."
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::notice::Secret STAGING_DEPLOY_KEY is missing - the website was built but not published."
             exit 0
           fi
+          install -m 600 /dev/null "$RUNNER_TEMP/deploy_key"
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/deploy_key"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
           # _site belongs to root (Jekyll runs in a container): publish a copy
           cp -r _site "$RUNNER_TEMP/site"
           cd "$RUNNER_TEMP/site"
@@ -59,5 +63,6 @@ jobs:
           git add -A
           git commit -q -m "Staging of ${GITHUB_REPOSITORY}@${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
           # generated content only: the branch always contains just the latest build
-          git push -q --force "https://x-access-token:${TOKEN}@github.com/${STAGING_REPOSITORY}.git" gh-pages
+          git push -q --force "git@github.com:${STAGING_REPOSITORY}.git" gh-pages
+          rm -f "$RUNNER_TEMP/deploy_key"
           echo "Published ${GITHUB_REF_NAME} to https://${STAGING_DOMAIN}" >> "$GITHUB_STEP_SUMMARY"
