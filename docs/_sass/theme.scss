@@ -1452,6 +1452,9 @@ img {
   width: 7.5rem;
   height: 7.5rem;
   border-radius: 50%;
+  /* ring in the logo blue, like the outer ring of the logo */
+  outline: 3px solid #3e9ef8;
+  outline-offset: 3px;
 }
 
 .main-content .about p:last-child {
