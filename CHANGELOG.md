@@ -37,7 +37,8 @@
 - \#532 S3, Azure, Google Cloud Storage: adding an existing account again or re-authorizing it lost the new settings (e.g. S3 session token, region or endpoint)
 - \#532 File dialog: a `%` in a file name opened another file (e.g. `Pass%20words.kdbx` opened `Pass words.kdbx`)
 - \#532 Azure: the account dialog was shown in a background thread (e.g. pasting the access key could fail, the dialog wasn't modal to the settings)
-- \#532 OneDrive: requests timed out after 100 seconds instead of 5 minutes - big databases on slow connections failed (see \#139)
+- \#532 OneDrive, HiDrive: requests timed out after 100 seconds instead of 5 minutes - big databases on slow connections failed (see \#139)
+- HiDrive: the account had to be authorized again about every 60 days - the refresh token HiDrive renews shortly before it expires is stored now
 - \#532 Accounts: if the account configuration couldn't be read (e.g. an unknown account type, or secrets that can't be decrypted on another computer), it was overwritten on exit with an empty list or with accounts without secrets - all accounts were lost. It isn't saved in this case anymore; a broken or truncated account file no longer prevents KeeAnywhere from starting, and the file is written safely
 - \#532 Accounts: after switching the account storage location, the accounts stayed in the previous location (unencrypted in `KeePass.config.xml` or encrypted in `KeeAnywhere.Accounts.json`) - they are removed now
 - \#532 Offline cache: changes saved while the cloud was unreachable were never uploaded when the database was opened online again
@@ -57,9 +58,10 @@
 - \#532 Smaller download: 24 unused libraries were removed from the ZIP and PLGX files
 - \#532 Development: unit tests (e.g. URLs of the file dialog, local backup folders) run with every build (CI and `build.cmd`)
 - \#106 Error messages explain how to re-authorize an account if its authorization is no longer valid (e.g. expired or revoked token), and if an Azure access key or SAS token is wrong or expired
-- Storage providers: current logos of Google Drive, OneDrive and Box; the icons are displayed sharp and with smooth edges in the account lists; the providers are sorted alphabetically and the account list shows the readable provider name
+- Storage providers: current logos of Google Drive, OneDrive, Box and HiDrive; the icons are displayed sharp and with smooth edges in the account lists; the providers are sorted alphabetically and the account list shows the readable provider name
+- \#514 New KeeAnywhere logo: a padlock with a cloud, an own design instead of the previous logo based on a third-party OneDrive icon; window icons are sharp with display scaling
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
-- \#513 Chocolatey: the package icon is loaded from jsDelivr (the RawGit CDN was discontinued)
+- \#513 Chocolatey: the package icon is loaded from keeanywhere.de (the RawGit CDN was discontinued)
 - \#18 Linux: if the web browser can't be opened when adding an account, the authorization URL is copied to the clipboard (Windows: "Copy URL" button as before)
 - \#18 Linux: Box is available on Linux again (it was hidden since its authorization used the integrated browser)
 - Release: the file `SHA256SUMS.txt` is no longer attached - the release page shows the SHA256 checksum next to each file
