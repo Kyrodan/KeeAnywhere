@@ -1142,6 +1142,40 @@ img {
   margin-top: 0;
 }
 
+/* Two levels: platform (big tabs), then distribution channel (smaller tabs inside the panel) */
+.tabs-platform > .tab-bar .tab-btn {
+  min-height: 2.9rem;
+  padding: 0.5rem 1.4rem;
+  font-size: 1.05rem;
+}
+
+.tabs-channel > .tab-bar {
+  margin-top: 0.5rem;
+}
+
+.tabs-channel > .tab-bar .tab-btn {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.tabs-channel > .tab-bar .tab-btn[aria-selected="true"] {
+  color: var(--primary);
+  background-color: var(--bg);
+  border-color: var(--primary);
+}
+
+.tabs-channel > .tab-panel {
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.main-content .tabs-channel > .tab-panel > h3:first-child {
+  margin-top: 0;
+}
+
 /* ---------- Callouts ---------- */
 
 .callout {

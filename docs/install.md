@@ -6,17 +6,46 @@ redirect_from: /use/installation.html
 {% assign release = site.github.latest_release %}
 {% assign plgx = release.assets | where_exp: "asset", "asset.name contains '.plgx'" | first %}
 {% assign zip = release.assets | where_exp: "asset", "asset.name contains '.zip'" | first %}
-**You need:** KeePass 2.62 or newer - on Windows with .NET Framework 4.8 or newer, or on Linux with Mono. The latest version is **{{ release.tag_name }}** ([release page]({{ release.html_url }}), the SHA256 checksum is shown next to each file).
+The latest version is **{{ release.tag_name }}** ([release page]({{ release.html_url }}), the SHA256 checksum is shown next to each file).
 
 # Choose your installation {#choose}
 
-<div class="tabs" data-tabs data-tabs-label="Installation methods" markdown="1">
+<div class="tabs tabs-platform" data-tabs data-tabs-label="Platform" markdown="1">
 
-<section class="tab-panel" id="zip" data-tab-title="Windows" data-tab-badge="Recommended" markdown="1">
+<section class="tab-panel" id="windows" data-tab-title="Windows" data-platform="windows" markdown="1">
 
-## Windows: ZIP file (DLL version)
+## Windows {#windows-heading}
 
-The recommended way, as [recommended by KeePass](https://keepass.info/help/v2_dev/plg_index.html#plgx) for security reasons. KeePass plugins are installed in the `Plugins` folder next to `KeePass.exe`, e.g. `C:\Program Files\KeePass Password Safe 2\Plugins`.
+**You need:** KeePass 2.62 or newer and .NET Framework 4.8 or newer. Then choose how to install KeeAnywhere:
+
+<div class="tabs tabs-channel" data-tabs data-tabs-label="Installation on Windows" markdown="1">
+
+<section class="tab-panel" id="chocolatey" data-tab-title="Chocolatey" data-tab-badge="Recommended" markdown="1">
+
+### Chocolatey {#chocolatey-heading}
+
+The package is provided by me together with every release, so it's updated first. [Chocolatey](https://chocolatey.org/) installs KeeAnywhere - and KeePass, if it isn't installed yet.
+
+1. **Open a command shell as administrator** - needed if KeePass is installed in *Program Files*.
+2. **Install** the package:
+
+   ```
+   choco install keepass-plugin-keeanywhere
+   ```
+3. **Start KeePass** and [check the installation](#check). Updates later: `choco upgrade keepass-plugin-keeanywhere`.
+{: .steps}
+
+<div class="callout" markdown="1">
+**Using UniGetUI or another graphical package manager?** They run Chocolatey without administrator rights by default - choose to install (or update) the package as administrator. Starting with version 2.4.0 the installation fails with an error message if the plugin can't be copied; older versions reported success although nothing was installed.
+</div>
+
+</section>
+
+<section class="tab-panel" id="zip" data-tab-title="ZIP file" markdown="1">
+
+### ZIP file (manual)
+
+The DLL version, [recommended by KeePass](https://keepass.info/help/v2_dev/plg_index.html#plgx) for security reasons. KeePass plugins are installed in the `Plugins` folder next to `KeePass.exe`, e.g. `C:\Program Files\KeePass Password Safe 2\Plugins`.
 
 1. **Close KeePass.**
 2. **Download** the [ZIP file]({{ zip.browser_download_url }}) ({{ release.tag_name }}).
@@ -26,30 +55,9 @@ The recommended way, as [recommended by KeePass](https://keepass.info/help/v2_de
 
 </section>
 
-<section class="tab-panel" id="chocolatey" data-tab-title="Chocolatey" markdown="1">
-
-## Windows: Chocolatey
-
-[Chocolatey](https://chocolatey.org/) installs KeeAnywhere - and KeePass, if it isn't installed yet.
-
-1. **Open a command shell as administrator** - needed if KeePass is installed in *Program Files*.
-2. **Install** the package:
-
-   ```
-   choco install keepass-plugin-keeanywhere
-   ```
-3. **Start KeePass** and [check the installation](#check).
-{: .steps}
-
-<div class="callout" markdown="1">
-**Using UniGetUI or another graphical package manager?** They run Chocolatey without administrator rights by default - choose to install (or update) the package as administrator. Starting with version 2.4.0 the installation fails with an error message if the plugin can't be copied; older versions reported success although nothing was installed.
-</div>
-
-</section>
-
 <section class="tab-panel" id="scoop" data-tab-title="Scoop" markdown="1">
 
-## Windows: Scoop
+### Scoop {#scoop-heading}
 
 [Scoop](https://scoop.sh/) is an [alternative to Chocolatey](https://github.com/ScoopInstaller/Scoop/wiki/Chocolatey-Comparison). KeeAnywhere is available in Scoop's *extras* bucket.
 
@@ -72,38 +80,69 @@ The Scoop package is maintained by the Scoop community and may be updated later 
 
 </section>
 
-<section class="tab-panel" id="linux" data-tab-title="Linux" markdown="1">
-
-## Linux (Mono)
-
-Starting with version 2.4.0, KeeAnywhere runs on Linux with [Mono](https://www.mono-project.com/). Linux support is tested by the community - and by me with Mono in WSL (Ubuntu 24.04), as I can't test on other Linux systems myself. Please report problems in [#18](https://github.com/Kyrodan/KeeAnywhere/issues/18) or in a new issue (with your distribution, KeePass version and the variant you use).
-
-**You need:**
-* Mono, e.g. the package `mono-complete`
-* KeePass 2.62 or newer - some distributions ship an older KeePass (e.g. Ubuntu 24.04: 2.47). Then use the official portable KeePass.
-* For adding accounts: a web browser that can be opened via `xdg-open` (package `xdg-utils`). If it can't be opened, KeeAnywhere copies the authorization URL to the clipboard - paste it into your browser.
-
-Depending on your KeePass, use **one** of these variants - never both at the same time:
-
-1. **KeePass package of your distribution** (e.g. `keepass2`): copy the [PLGX file]({{ plgx.browser_download_url }}) into KeePass' `Plugins` folder (e.g. `/usr/lib/keepass2/Plugins`, root permissions needed). KeePass compiles it at the next start, which takes a moment.
-2. **Official portable KeePass** (ZIP file from [keepass.info](https://keepass.info/download.html), started with `mono KeePass.exe`): unpack the [ZIP file]({{ zip.browser_download_url }}) (DLL version) into the subfolder `Plugins/KeeAnywhere`.
-{: .steps}
-
-Then start KeePass and [check the installation](#check). KeePass' plugin cache on Linux is the folder `~/.local/share/KeePass/PluginCache`.
-
-</section>
-
 <section class="tab-panel" id="plgx" data-tab-title="PLGX file" markdown="1">
 
-## PLGX file
+### PLGX file (manual)
 
-An alternative for custom KeePass builds, e.g. KeePass packages of Linux distributions (see [Linux](#linux)). KeePass compiles the PLGX file itself at the next start. Use either the PLGX file or the ZIP file - never both at the same time.
+For custom KeePass builds. KeePass compiles the PLGX file itself at the next start. Use either the PLGX file or the ZIP file - never both at the same time.
 
 1. **Close KeePass.**
 2. **Download** the [PLGX file]({{ plgx.browser_download_url }}) ({{ release.tag_name }}).
 3. **Copy** it into the `Plugins` folder next to `KeePass.exe`.
 4. **Start KeePass** - it compiles KeeAnywhere now, which takes a moment - and [check the installation](#check).
 {: .steps}
+
+</section>
+
+</div>
+
+</section>
+
+<section class="tab-panel" id="linux" data-tab-title="Linux" data-platform="linux" markdown="1">
+
+## Linux {#linux-heading}
+
+Starting with version 2.4.0, KeeAnywhere runs on Linux with [Mono](https://www.mono-project.com/). Linux support is tested by the community - and by me with Mono in WSL (Ubuntu 24.04), as I can't test on other Linux systems myself. Please report problems in [#18](https://github.com/Kyrodan/KeeAnywhere/issues/18) or in a new issue (with your distribution, KeePass version and the variant you use).
+
+**You need:** Mono (e.g. the package `mono-complete`), KeePass 2.62 or newer and - for adding accounts - a web browser that can be opened via `xdg-open` (package `xdg-utils`; otherwise KeeAnywhere copies the authorization URL to the clipboard). Then choose your KeePass - use only one variant:
+
+<div class="tabs tabs-channel" data-tabs data-tabs-label="Installation on Linux" markdown="1">
+
+<section class="tab-panel" id="linux-package" data-tab-title="KeePass of your distribution" markdown="1">
+
+### KeePass package of your distribution
+
+E.g. `keepass2`. Some distributions ship an older KeePass (e.g. Ubuntu 24.04: 2.47) - then use the official portable KeePass.
+
+1. **Close KeePass.**
+2. **Download** the [PLGX file]({{ plgx.browser_download_url }}) ({{ release.tag_name }}).
+3. **Copy** it into KeePass' `Plugins` folder, e.g. `/usr/lib/keepass2/Plugins` (root permissions needed):
+
+   ```
+   sudo cp KeeAnywhere-*.plgx /usr/lib/keepass2/Plugins/
+   ```
+4. **Start KeePass** - it compiles KeeAnywhere now, which takes a moment - and [check the installation](#check).
+{: .steps}
+
+</section>
+
+<section class="tab-panel" id="linux-portable" data-tab-title="Portable KeePass" markdown="1">
+
+### Official portable KeePass
+
+The ZIP file from [keepass.info](https://keepass.info/download.html), started with `mono KeePass.exe`.
+
+1. **Close KeePass.**
+2. **Download** the [ZIP file]({{ zip.browser_download_url }}) ({{ release.tag_name }}).
+3. **Unpack** it into the subfolder `Plugins/KeeAnywhere` of your KeePass folder.
+4. **Start KeePass** with `mono KeePass.exe` and [check the installation](#check).
+{: .steps}
+
+</section>
+
+</div>
+
+KeePass' plugin cache on Linux is the folder `~/.local/share/KeePass/PluginCache`.
 
 </section>
 

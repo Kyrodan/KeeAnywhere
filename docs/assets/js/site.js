@@ -119,7 +119,8 @@
       }
 
       var initial = fromHash();
-      select(initial >= 0 ? initial : 0, false);
+      var preset = initial >= 0 ? initial : detectPlatform(panels);
+      select(preset >= 0 ? preset : 0, false);
       if (initial >= 0) {
         var target = document.getElementById(decodeURIComponent(location.hash.replace(/^#/, '')));
         if (target && target !== panels[initial]) target.scrollIntoView();
@@ -141,6 +142,16 @@
         });
       });
     });
+  }
+
+  /* Panels with data-platform: preselect the platform of the visitor (only a default, nothing is stored) */
+  function detectPlatform(panels) {
+    var ua = navigator.userAgent || '';
+    var platform = /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : (/Windows/.test(ua) ? 'windows' : '');
+    for (var i = 0; i < panels.length; i++) {
+      if (platform && panels[i].getAttribute('data-platform') === platform) return i;
+    }
+    return -1;
   }
 
   /* ---------- Copy buttons for code blocks ---------- */
