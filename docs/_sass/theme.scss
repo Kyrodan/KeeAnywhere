@@ -105,6 +105,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* space for the scrollbar on every page, so the layout doesn't shift between short and long pages */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -238,9 +240,10 @@ img {
   background-color: var(--bg-soft);
 }
 
+/* same font weight as the other items: a bolder active item would shift its neighbours */
 .nav-item.active {
   color: var(--primary);
-  font-weight: 600;
+  background-color: var(--bg-soft);
 }
 
 /* Small, quiet icon buttons: GitHub, theme toggle */
