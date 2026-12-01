@@ -25,7 +25,8 @@
       } catch (e) { }
     })();
   </script>
-  <link rel="icon" type="image/png" href="{{ '/assets/images/KeeAnywhere_48x48.png' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 24x24 32x32 48x48">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
 </head>
 
@@ -35,7 +36,7 @@
   <header class="site-header">
     <div class="container site-header-inner">
       <a class="brand" href="{{ '/' | relative_url }}">
-        <img src="{{ '/assets/images/KeeAnywhere_48x48.png' | relative_url }}" width="32" height="32" alt="">
+        <img src="{{ '/assets/images/KeeAnywhere.svg' | relative_url }}" width="32" height="32" alt="">
         <span>{{ site.title }}</span>
       </a>
 
