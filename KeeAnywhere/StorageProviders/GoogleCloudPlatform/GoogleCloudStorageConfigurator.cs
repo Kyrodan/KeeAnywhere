@@ -31,8 +31,7 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
                 return null;
 
             var credentialsJson = string.IsNullOrEmpty(dlg.KeyFile) ? dlg.CurrentKeyJson : File.ReadAllText(dlg.KeyFile);
-            var credentials = GoogleCredential.FromJson(credentialsJson);
-            var serviceCredentials = credentials.UnderlyingCredential as ServiceAccountCredential;
+            var serviceCredentials = CredentialFactory.FromJson<ServiceAccountCredential>(credentialsJson);
 
             var account = new AccountConfiguration
             {

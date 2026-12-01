@@ -80,14 +80,21 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
 
             try
             {
-                GoogleCredential credentials = string.IsNullOrEmpty(this.KeyFile)
-                    ? GoogleCredential.FromJson(CurrentKeyJson)
-                    : GoogleCredential.FromFile(this.KeyFile);
-                if (credentials == null || !(credentials.UnderlyingCredential is ServiceAccountCredential))
+                // Only service account keys: GoogleCredential.FromJson/FromFile accept any credential type,
+                // e.g. external account configurations that read local files or URLs
+                ServiceAccountCredential serviceCredential;
+                try
                 {
-                    m_lblTestResult.Text = "The provided key file is invalid.";
+                    serviceCredential = string.IsNullOrEmpty(this.KeyFile)
+                        ? CredentialFactory.FromJson<ServiceAccountCredential>(CurrentKeyJson)
+                        : CredentialFactory.FromFile<ServiceAccountCredential>(this.KeyFile);
+                }
+                catch (Exception ex)
+                {
+                    m_lblTestResult.Text = "The provided key file is invalid: " + ex.Message;
                     return;
                 }
+                var credentials = serviceCredential.ToGoogleCredential();
                 m_isKeyValid = true;
 
                 using (var client = GoogleCloudStorageProvider.CreateClient(credentials))
