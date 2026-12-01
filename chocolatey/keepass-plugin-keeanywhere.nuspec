@@ -28,7 +28,7 @@ If KeePass is installed in Program Files, this package needs administrator right
     <projectSourceUrl>https://github.com/Kyrodan/KeeAnywhere</projectSourceUrl>
     <bugTrackerUrl>https://github.com/Kyrodan/KeeAnywhere/issues</bugTrackerUrl>
     <docsUrl>https://keeanywhere.de/use/start</docsUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/Kyrodan/KeeAnywhere@95b05e59b80690037bfb1952715d5104fbf99b71/KeeAnywhere/Resources/KeeAnywhere_48x48.png</iconUrl>
+    <iconUrl>https://keeanywhere.de/assets/images/KeeAnywhere_256x256.png</iconUrl>
     <tags>keepass plugin backup sync cloud</tags>
     <copyright>© 2015-2026 Daniel Bölts</copyright>
     <licenseUrl>https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE</licenseUrl>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Simplified for 16x16 pixels: no rim, padlock aligned to the pixel grid -->
+  <circle cx="8" cy="8" r="8" fill="#3E9EF8"/>
+  <path d="M6,7.5 V5 a2,2 0 0 1 4,0 V7.5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="4" y="7" width="8" height="7" rx="1.2" fill="#FFFFFF"/>
+  <g fill="#FB8C00">
+    <circle cx="6.2" cy="11" r="1.2"/>
+    <circle cx="8" cy="10.2" r="1.7"/>
+    <circle cx="9.8" cy="11.1" r="1.1"/>
+    <rect x="5" y="11" width="6" height="1.5" rx="0.75"/>
+  </g>
+</svg>
