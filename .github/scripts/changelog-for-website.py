@@ -16,6 +16,8 @@ repository = 'https://github.com/Kyrodan/KeeAnywhere'
 
 
 def links(text):
+    # line break with a backslash at the end of a line (GitHub) is two spaces in kramdown
+    text = re.sub(r'\\\n', '  \n', text)
     text = re.sub(r'\\#(\d+)', r'[#\1](' + repository + r'/issues/\1)', text)
     return re.sub(r'(?<![\w/`.@-])@([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)\b', r'[@\1](https://github.com/\1)', text)
 
@@ -47,9 +49,10 @@ def picker(current):
         attr = ' aria-current="page"' if v is current else ''
         items += '<li><a href="/changelog/%s/"%s><span>%s</span><span class="version-picker-date">%s</span></a></li>' % (
             v['version'], attr, html.escape(v['version']), html.escape(label))
-    return ('<details class="version-picker">'
+    # div with markdown="0": kramdown doesn't know <details> as a block element and would wrap it in <p>
+    return ('<div markdown="0"><details class="version-picker">'
             '<summary>Other versions</summary>'
-            '<ul>' + items + '</ul></details>\n\n')
+            '<ul>' + items + '</ul></details></div>\n\n')
 
 
 os.makedirs(pages, exist_ok=True)
