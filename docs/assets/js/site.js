@@ -179,7 +179,25 @@
     });
   }
 
+  /* ---------- Example URL in the hero: shows other providers (the only automatic motion on the site) ---------- */
+  function initUrlCycle() {
+    var el = document.querySelector('[data-url-cycle]');
+    if (!el || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var urls = [el.textContent].concat(el.getAttribute('data-url-cycle').split('|'));
+    var i = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      el.classList.add('is-changing');
+      setTimeout(function () {
+        i = (i + 1) % urls.length;
+        el.textContent = urls[i];
+        el.classList.remove('is-changing');
+      }, 350);
+    }, 2800);
+  }
+
   initThemeToggle();
+  initUrlCycle();
   initTabs();
   initCopyButtons();
 })();

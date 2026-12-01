@@ -75,17 +75,21 @@
         <a class="version-pill" href="{{ '/changelog/' | append: release.tag_name | remove_first: 'v' | append: '/' | relative_url }}">
           <span class="version-tag">{{ release.tag_name }}</span>
           <span class="version-date">released {{ release.published_at | date: "%Y-%m-%d" }}</span>
-          <span class="version-more">What's new {% include icon.html name="arrow" %}</span>
+          <span class="version-more">What's new</span>
         </a>
-        <img class="hero-logo" src="{{ '/assets/images/KeeAnywhere.svg' | relative_url }}" width="64" height="64" alt="">
-        <h1 class="hero-title">{{ page.title }}</h1>
-        <p class="hero-tagline">{{ page.description }}</p>
+        <h1 class="hero-title">{{ page.hero_title }}</h1>
+        <!-- the most characteristic thing of KeeAnywhere: a database is just a URL of the cloud storage -->
+        <p class="url-field">
+          <span class="url-label">URL</span>
+          <code class="url-value" data-url-cycle="dropbox:///Private/Passwords.kdbx|gdrive:///Me/KeePass/Passwords.kdbx|hidrive:///Family/Passwords.kdbx|s3:///Work/my-bucket/Passwords.kdbx|box:///Team/Shared.kdbx">onedrive:///Account/Passwords.kdbx</code>
+        </p>
+        <p class="hero-tagline">{{ page.hero_text }}</p>
         <div class="hero-buttons">
           <!-- the ZIP file has to be unpacked into a subfolder - the install page explains it and links the files -->
           <a href="{{ '/install' | relative_url }}" class="btn btn-primary">{% include icon.html name="download" %}Install {{ release.tag_name }}</a>
           <a href="{{ '/use/start' | relative_url }}" class="btn btn-secondary">Getting started{% include icon.html name="arrow" %}</a>
         </div>
-        <p class="hero-note">Free and open source &middot; Windows and Linux &middot; Dropbox, Google Drive, OneDrive and more</p>
+        <p class="hero-note">Free and open source, for Windows and Linux.</p>
       </div>
       <div class="hero-visual">
         <div class="hero-glow" aria-hidden="true"></div>

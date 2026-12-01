@@ -511,11 +511,55 @@ img {
 
 .hero-title {
   margin: 0;
-  font-size: 2.6rem;
+  font-size: 2.3rem;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--heading);
+}
+
+/* The characteristic element: a database is a URL - shown like KeePass' URL field */
+.url-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  margin: 1.5rem 0 0;
+  padding: 0.55rem 1.1rem 0.55rem 0.55rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px var(--shot-shadow);
+}
+
+.url-label {
+  flex: none;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--on-primary);
+  background-color: var(--primary);
+  border-radius: 999px;
+}
+
+.url-value {
+  overflow: hidden;
+  font-family: ui-monospace, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 1.05rem;
+  color: var(--heading);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: opacity 0.35s ease;
+}
+
+.url-value.is-changing {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .url-value {
+    transition: none;
+  }
 }
 
 .hero-tagline {
@@ -580,7 +624,7 @@ img {
   }
 
   .hero-title {
-    font-size: 3.4rem;
+    font-size: 3rem;
   }
 
   .hero-buttons {
