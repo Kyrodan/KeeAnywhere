@@ -281,8 +281,11 @@ img {
   outline-offset: 2px;
 }
 
+/* The theme toggle needs JavaScript: until site.js shows it, it keeps its space (invisible),
+   otherwise the menu would shift when the page has loaded */
 .header-icon[hidden] {
-  display: none;
+  display: inline-flex;
+  visibility: hidden;
 }
 
 /* Theme toggle: auto -> light -> dark, the icon shows the current mode */
