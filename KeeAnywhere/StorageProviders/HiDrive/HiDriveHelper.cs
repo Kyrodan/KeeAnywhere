@@ -29,22 +29,22 @@ namespace KeeAnywhere.StorageProviders.HiDrive
 
         internal static IHiDriveClient GetClient(IHiDriveAuthenticator authenticator)
         {
-            return new HiDriveClient(authenticator, ProxyTools.CreateHttpClientHandler);
+            // Default of the SDK is 100 seconds - too short for big databases on slow connections (#139)
+            return new HiDriveClient(authenticator, ProxyTools.CreateHttpClientHandler) { Timeout = ProxyTools.RequestTimeout };
         }
 
         public static async Task<IHiDriveClient> GetClient(AccountConfiguration account)
         {
-            return await GetClient(account.Secret);
-        }
-
-        public static async Task<IHiDriveClient> GetClient(string refreshToken)
-        {
             var authenticator = GetAuthenticator();
-            await authenticator.AuthenticateByRefreshTokenAsync(refreshToken);
 
-            var client = GetClient(authenticator);
+            // HiDrive issues a new refresh token shortly before the old one expires. Keep the newest one in the
+            // account, so it is persisted when KeePass closes (ConfigurationService.Save in KeeAnywhereExt.Terminate) -
+            // otherwise the stored token expires after about 60 days and the account has to be authorized again.
+            // Also raised by the first refresh below and by the automatic refreshes before requests.
+            authenticator.TokenRefreshed += (sender, token) => account.Secret = token.RefreshToken;
+            await authenticator.AuthenticateByRefreshTokenAsync(account.Secret);
 
-            return client;
+            return GetClient(authenticator);
         }
     }
 }
