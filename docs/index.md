@@ -79,9 +79,5 @@ KeeAnywhere is actively maintained. I intend to keep the libraries up to date (e
 
 KeeAnywhere is developed in my spare time, so I can't make binding commitments - there are no guaranteed response times or release dates. If I can't maintain KeeAnywhere anymore, I'll say so here.
 
-<div class="cta" markdown="1">
-**Ready to start?** [Install KeeAnywhere](install){: .button} [Read the documentation](use/start){: .button .button-secondary}
-</div>
-
 # License {#license}
 The source code is licensed under the [MIT license](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE), the logo under [CC BY 4.0](https://github.com/Kyrodan/KeeAnywhere/blob/master/branding/README.md#license).
