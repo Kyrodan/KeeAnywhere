@@ -6,7 +6,8 @@ The KeeAnywhere logo: a white padlock with an orange cloud on a blue circle (#51
 |---|---|
 | `KeeAnywhere.svg` | Master, used for all sizes from 24x24 pixels |
 | `KeeAnywhere_16x16.svg` | Simplified version for 16x16 pixels (no rim, padlock aligned to the pixel grid) |
-| `build-icons.ps1` | Creates the PNG and ICO files for the plugin (`KeeAnywhere/Resources`) and the website (`docs`) |
+| `social-preview.svg` | Link preview of the website (Open Graph image, 1280x640 pixels) |
+| `build-icons.ps1` | Creates the PNG and ICO files for the plugin (`KeeAnywhere/Resources`) and the website (`docs`), including the link preview |
 
 Colors: blue `#3E9EF8`, rim `#64B1F9`, orange `#FB8C00`, white `#FFFFFF`.
 

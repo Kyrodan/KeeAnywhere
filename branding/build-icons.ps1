@@ -30,19 +30,25 @@ foreach ($s in $sizes) {
 }
 $work = Join-Path ([IO.Path]::GetTempPath()) ('keeanywhere-icons-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $work | Out-Null
-try {
-    Copy-Item (Join-Path $branding '*.svg') $work
-    $html = Join-Path $work 'sheet.html'
-    [IO.File]::WriteAllText($html, '<html><body style="margin:0;background:transparent;overflow:hidden">' + $imgs + '</body></html>')
-    $sheet = Join-Path $work 'sheet.png'
-    $height = ($sizes | Measure-Object -Maximum).Maximum
+
+# Renders the given HTML body with Edge into a PNG file of the given size
+function Invoke-Render([string]$name, [string]$body, [int]$width, [int]$height) {
+    $html = Join-Path $work "$name.html"
+    [IO.File]::WriteAllText($html, '<html><body style="margin:0;background:transparent;overflow:hidden">' + $body + '</body></html>')
+    $png = Join-Path $work "$name.png"
     $p = Start-Process $edge -PassThru -WindowStyle Hidden -ArgumentList @(
         '--headless', '--disable-gpu', '--force-device-scale-factor=1', '--hide-scrollbars',
         '--default-background-color=00000000', "--user-data-dir=`"$work\profile`"",
-        "--window-size=$x,$height", "--screenshot=`"$sheet`"", "`"file:///$($html -replace '\\', '/')`"")
+        "--window-size=$width,$height", "--screenshot=`"$png`"", "`"file:///$($html -replace '\\', '/')`"")
     if (-not $p.WaitForExit(60000)) { $p.Kill() }
-    for ($i = 0; $i -lt 50 -and -not (Test-Path $sheet); $i++) { Start-Sleep -Milliseconds 200 }
-    if (-not (Test-Path $sheet)) { throw 'Edge did not create the screenshot' }
+    for ($i = 0; $i -lt 50 -and -not (Test-Path $png); $i++) { Start-Sleep -Milliseconds 200 }
+    if (-not (Test-Path $png)) { throw 'Edge did not create the screenshot' }
+    return $png
+}
+
+try {
+    Copy-Item (Join-Path $branding '*.svg') $work
+    $sheet = Invoke-Render 'sheet' $imgs $x ($sizes | Measure-Object -Maximum).Maximum
 
     $bitmaps = @{}
     $full = New-Object System.Drawing.Bitmap $sheet
@@ -112,6 +118,9 @@ try {
     Save-Ico @(16, 24, 32, 48) (Join-Path $root 'docs\favicon.ico')
     Copy-Item (Join-Path $branding 'KeeAnywhere.svg') (Join-Path $images 'KeeAnywhere.svg')
     Write-Host "  $(Join-Path $images 'KeeAnywhere.svg')"
+    $social = Join-Path $images 'social-preview.png'
+    Copy-Item (Invoke-Render 'social' '<img src="social-preview.svg" width="1280" height="640">' 1280 640) $social
+    Write-Host "  $social"
 } finally {
     foreach ($b in $bitmaps.Values) { $b.Dispose() }
     Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
