@@ -15,19 +15,19 @@
           <li><a href="{{ '/install' | relative_url }}">Install</a></li>
           <li><a href="{{ '/use/start' | relative_url }}">Documentation</a></li>
           <li><a href="{{ '/use/faq' | relative_url }}">FAQ</a></li>
-          <li><a href="{{ site.github.repository_url }}/blob/master/CHANGELOG.md">Changelog</a></li>
+          <li><a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.repository_url }}/blob/master/CHANGELOG.md">Changelog</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col" aria-label="Project">
         <h2>Project</h2>
         <ul>
-          <li><a href="{{ site.github.repository_url }}">GitHub</a></li>
-          <li><a href="{{ site.github.issues_url }}/new/choose">Report a bug</a></li>
+          <li><a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.repository_url }}">GitHub</a></li>
+          <li><a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.issues_url }}/new/choose">Report a bug</a></li>
           <li><a href="{{ '/contribute' | relative_url }}">Contribute</a></li>
           <li><a href="{{ '/donate' | relative_url }}">Donate</a></li>
-          <li><a href="{{ site.github.repository_url }}/security/policy">Security policy</a></li>
-          {% if site.mastodon.url %}<li><a href="{{ site.mastodon.url }}" rel="me">Mastodon</a></li>{% endif %}
+          <li><a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.repository_url }}/security/policy">Security policy</a></li>
+          {% if site.mastodon.url %}<li><a class="external" target="_blank" rel="noopener noreferrer me" href="{{ site.mastodon.url }}">Mastodon</a></li>{% endif %}
         </ul>
       </nav>
 
@@ -41,7 +41,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>Maintained by <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a>. This is a private non-commercial web site without cookies, tracking or external resources. It is provided for information purposes only.</span>
+      <span>Maintained by <a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a>. This is a private non-commercial web site without cookies, tracking or external resources. It is provided for information purposes only.</span>
       <span>All product names and trademarks are the property of their respective owners. See <a href="{{ '/terms#trademarks' | relative_url }}">Terms of Use</a>.</span>
     </div>
   </div>
