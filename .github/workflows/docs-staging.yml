@@ -1,0 +1,63 @@
+# Website staging: builds the website (docs/) of a branch with staging settings and publishes it
+# to the repository of staging.keeanywhere.de (see BUILD.md, "Website"). Without the secret
+# STAGING_DEPLOY_TOKEN the website is only built (checks that Jekyll can build it).
+name: Website staging
+
+on:
+  push:
+    branches: ["docs-**"]
+    paths: ["docs/**", ".github/workflows/docs-staging.yml"]
+  # Manually from the Actions tab, for any branch
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-staging
+  cancel-in-progress: true
+
+env:
+  STAGING_REPOSITORY: Kyrodan/keeanywhere-staging
+  STAGING_DOMAIN: staging.keeanywhere.de
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Staging settings
+        run: |
+          sed -i -E "s|^url: .*|url: \"https://${STAGING_DOMAIN}\"|; s|^staging: false|staging: true|" docs/_config.yml
+          grep -E '^(url|staging):' docs/_config.yml
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+
+      - name: Publish to staging
+        env:
+          TOKEN: ${{ secrets.STAGING_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::Secret STAGING_DEPLOY_TOKEN is missing - the website was built but not published."
+            exit 0
+          fi
+          # _site belongs to root (Jekyll runs in a container): publish a copy
+          cp -r _site "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/site"
+          echo "$STAGING_DOMAIN" > CNAME
+          printf 'User-agent: *\nDisallow: /\n' > robots.txt
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Staging of ${GITHUB_REPOSITORY}@${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
+          # generated content only: the branch always contains just the latest build
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${STAGING_REPOSITORY}.git" gh-pages
+          echo "Published ${GITHUB_REF_NAME} to https://${STAGING_DOMAIN}" >> "$GITHUB_STEP_SUMMARY"

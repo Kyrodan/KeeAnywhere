@@ -13,13 +13,8 @@ Here are some ways how you could donate - if your preferred option is not includ
 
 ## PayPal
 
-In Euro: 
-
-[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=F2S2EV2NSBYA6 "PayPal - The safer, easier way to pay online!")
-
-In US$:
-
-[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GN2SL699CUXQ2 "PayPal - The safer, easier way to pay online!")
+<!-- class before href: the layout marks links starting with '<a href="http' as external (second class attribute) -->
+<p><a class="button" href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=F2S2EV2NSBYA6">Donate in Euro with PayPal</a> <a class="button" href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=GN2SL699CUXQ2">Donate in US$ with PayPal</a></p>
 
 
 ## Amazon Gift Card 

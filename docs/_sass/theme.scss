@@ -640,15 +640,366 @@ img {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  padding: 1.5rem 0 2rem;
+  padding: 2rem 0;
   font-size: 0.9rem;
   color: var(--text-muted);
+  background-color: var(--bg-soft);
   border-top: 1px solid var(--border);
 }
 
-.site-footer-owner {
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.footer-brand p {
+  margin: 0.5rem 0 0;
+}
+
+.brand-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.footer-col h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 0.35rem;
+}
+
+.footer-bottom {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom span {
   display: block;
   margin-bottom: 0.25rem;
+}
+
+@media (min-width: 48rem) {
+  .footer-columns {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+/* ---------- Staging note ---------- */
+
+.staging-note {
+  padding: 0.4rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  color: #3d2a00;
+  background-color: #ffd866;
+}
+
+.staging-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* ---------- Home ---------- */
+
+.banner-logo {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1rem;
+}
+
+.banner-note {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.main-content .lead {
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.main-content .hero-screenshot {
+  display: block;
+  margin: 1.5rem auto 0;
+  border-radius: var(--radius);
+}
+
+@media (min-width: 48rem) {
+  .banner-logo {
+    width: 6rem;
+    height: 6rem;
+  }
+}
+
+/* ---------- Cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.card {
+  padding: 1.1rem 1.25rem;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+}
+
+.main-content .card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.main-content .card p:last-child,
+.main-content .card ul:last-child {
+  margin-bottom: 0;
+}
+
+.card-icon {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+@media (min-width: 40rem) {
+  .cards,
+  .cards-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 60rem) {
+  .cards,
+  .cards-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Buttons in content ---------- */
+
+.main-content a.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--link);
+  border-radius: var(--radius);
+}
+
+.main-content a.button:hover {
+  text-decoration: none;
+  background-color: var(--link-hover);
+}
+
+.main-content a.button-secondary {
+  color: var(--link);
+  background-color: transparent;
+  border: 1px solid var(--link);
+}
+
+.main-content a.button-secondary:hover {
+  color: var(--link-hover);
+  background-color: var(--bg-soft);
+}
+
+[data-theme="dark"] .main-content a.button:not(.button-secondary) {
+  color: #0f1720;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .main-content a.button:not(.button-secondary) {
+    color: #0f1720;
+  }
+}
+
+.main-content a.button.external::after {
+  content: none;
+}
+
+.cta {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  text-align: center;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+}
+
+.cta p {
+  margin: 0;
+}
+
+/* ---------- Numbered steps ---------- */
+
+.main-content ol.steps {
+  counter-reset: step;
+  padding-left: 0;
+  list-style: none;
+}
+
+.main-content ol.steps > li {
+  position: relative;
+  min-height: 2rem;
+  margin-bottom: 1rem;
+  padding-left: 2.75rem;
+  counter-increment: step;
+}
+
+.main-content ol.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #1a6fb5; /* same in light and dark mode: white text stays readable */
+  border-radius: 50%;
+}
+
+/* ---------- Tabs (see site.js; without JavaScript all panels are shown) ---------- */
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  font: inherit;
   font-weight: 600;
   color: var(--text);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  border-color: var(--link);
+}
+
+.tab-btn:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.tab-btn[aria-selected="true"] {
+  color: #ffffff;
+  background-color: var(--header-bg);
+  border-color: var(--header-bg);
+}
+
+.tab-badge {
+  padding: 0.05rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #1d5c2e;
+  background-color: #d6f2dc;
+  border-radius: 999px;
+}
+
+.tab-panel {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+}
+
+.main-content .tab-panel > h2:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Callouts ---------- */
+
+.callout {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 0.3rem solid var(--link);
+  border-radius: var(--radius);
+}
+
+.callout-warning {
+  border-left-color: #d9822b;
+}
+
+.main-content .callout > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Copy buttons (see site.js) ---------- */
+
+.has-copy {
+  position: relative;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  color: var(--text);
+  border-color: var(--link);
+}
+
+/* ---------- Documentation pages ---------- */
+
+.page-meta {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
 }

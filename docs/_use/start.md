@@ -1,13 +1,28 @@
 ---
-title: Start using KeeAnywhere
+title: Documentation
 ---
-The following steps are required to use KeeAnywhere:
-* [Installation](/install)
-* [First Use](first_use)
-* [Advanced Topics](advanced_topics)
+Everything you need to use KeeAnywhere - from the first account to automatic backups.
 
-If you have questions or problems:
+<div class="cards cards-3" markdown="1">
+
+<div class="card" markdown="1">
+### Get started
+* [Installation](/install)
+* [First Use](first_use) - add an account, open a database
+</div>
+
+<div class="card" markdown="1">
+### Guides
+* [Advanced Topics](advanced_topics) - account storage, offline cache, backups, opening automatically
+* [URL Specification](url_specification)
+</div>
+
+<div class="card" markdown="1">
+### Help
 * [FAQ](faq)
 * [Troubleshooting](troubleshooting)
 * [Known Issues](known_issues)
-* [URL Specification](url_specification)
+* [Report a bug](/contribute#reporting-bugs)
+</div>
+
+</div>
