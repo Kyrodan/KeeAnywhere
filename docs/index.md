@@ -22,28 +22,27 @@ hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, 
 
 ## Supported cloud storage {#providers}
 
-<div class="provider-columns" markdown="1">
+<p class="provider-group">Maintained and tested by me</p>
 
-<div markdown="1">
-### Maintained
-Maintained and tested by me:
-* Amazon AWS S3
-* Box
-* Dropbox
-* Google Drive
-* HiDrive
-* OneDrive
-</div>
+<ul class="provider-chips provider-chips-maintained">
+<li><span>Amazon AWS S3</span><code>s3:///</code></li>
+<li><span>Box</span><code>box:///</code></li>
+<li><span>Dropbox</span><code>dropbox:///</code></li>
+<li><span>Google Drive</span><code>gdrive:///</code></li>
+<li><span>HiDrive</span><code>hidrive:///</code></li>
+<li><span>OneDrive</span><code>onedrive:///</code></li>
+</ul>
 
-<div markdown="1">
-### Community-driven
-Contributed and tested by the community - see [Contribute](contribute#community-driven-providers):
-* Amazon S3 compatible services (e.g. MinIO and other self-hosted S3 servers)
-* Azure (Blob and File storage)
-* Google Cloud Storage
-</div>
+<p class="provider-group">Contributed and tested by the community - see <a href="contribute#community-driven-providers">Contribute</a>. S3 compatible services are e.g. MinIO and other self-hosted S3 servers.</p>
 
-</div>
+<ul class="provider-chips provider-chips-community">
+<li><span>S3 compatible services</span><code>s3:///</code></li>
+<li><span>Azure Blob Storage</span><code>azureblob:///</code></li>
+<li><span>Azure File Storage</span><code>azurefile:///</code></li>
+<li><span>Google Cloud Storage</span><code>gs:///</code></li>
+</ul>
+
+<p class="provider-more">Every provider is reached by a URL like these - see the <a href="use/url_specification">URL specification</a>.</p>
 
 ## About {#about}
 

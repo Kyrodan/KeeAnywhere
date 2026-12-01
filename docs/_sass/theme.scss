@@ -1505,19 +1505,63 @@ img {
   color: var(--text-muted);
 }
 
-.provider-columns {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0 2.5rem;
+/* Supported cloud storage: name and URL scheme as pills - like the URL field in the hero */
+.main-content .provider-group {
+  margin: 1.25rem 0 0.6rem;
+  font-weight: 700;
+  color: var(--heading);
 }
 
-.main-content .provider-columns h3 {
-  margin-top: 1rem;
+.main-content .provider-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-content .provider-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.4rem 0.5rem 0.4rem 1rem;
+  font-weight: 700;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.main-content .provider-chips code {
+  padding: 0.1rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--primary);
+  background-color: var(--bg-soft);
+  border-radius: 999px;
+}
+
+.main-content .provider-chips-maintained li {
+  background-color: var(--bg-soft);
+  border-color: var(--primary);
+}
+
+.main-content .provider-chips-maintained code {
+  background-color: var(--bg);
+}
+
+.main-content .provider-chips-community li {
+  border-style: dashed;
+}
+
+.main-content .provider-more {
+  margin: 1rem 0 0;
+  color: var(--text-muted);
 }
 
 @media (min-width: 48rem) {
-  .main-content .feature-list,
-  .provider-columns {
+  .main-content .feature-list {
     grid-template-columns: repeat(2, 1fr);
   }
 }
