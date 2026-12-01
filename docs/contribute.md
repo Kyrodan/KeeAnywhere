@@ -26,7 +26,7 @@ Before creating a new issue:
 * Make sure you are using the [latest version]({{ site.github.latest_release.html_url }}).
 
 Then [create a new issue]({{ site.github.issues_url }}/new/choose) using the bug report template and include:
-* KeeAnywhere version, KeePass version and Windows version
+* KeeAnywhere version, KeePass version and operating system (Windows version, or Linux distribution, Mono version and whether you use the PLGX or the ZIP file)
 * The storage provider (e.g. `OneDrive`, `Dropbox (restricted)`)
 * The complete error message (the text of the error dialog, use the "Copy" button or Ctrl+C if available)
 * The steps to reproduce the problem

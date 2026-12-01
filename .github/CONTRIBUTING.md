@@ -8,7 +8,7 @@ KeeAnywhere is developed in my spare time. Please keep issues, pull requests and
 
 ## Reporting bugs
 - Check the [FAQ](https://keeanywhere.de/use/faq), [Known Issues](https://keeanywhere.de/use/known_issues) and the [existing issues](https://github.com/Kyrodan/KeeAnywhere/issues) first, and make sure you use the [latest version](https://github.com/Kyrodan/KeeAnywhere/releases/latest).
-- Use the bug report template and include KeeAnywhere, KeePass and Windows version, the storage provider and the complete error message.
+- Use the bug report template and include the KeeAnywhere and KeePass version, your operating system (Windows version, or Linux distribution and Mono version), the storage provider and the complete error message.
 - **Security vulnerabilities must not be reported as public issues** - see [SECURITY.md](SECURITY.md).
 
 ## Feature requests
