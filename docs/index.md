@@ -55,6 +55,3 @@ Contributed and tested by the community - see [Contribute](contribute#community-
 More about me and my projects: <a class="external" target="_blank" rel="me noopener noreferrer" href="https://daniel-boelts.de">daniel-boelts.de</a> and [GitHub](https://github.com/Kyrodan).
 </div>
 </div>
-
-## License {#license}
-The source code is licensed under the [MIT license](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE), the logo under [CC BY 4.0](https://github.com/Kyrodan/KeeAnywhere/blob/master/branding/README.md#license).
