@@ -1,17 +1,17 @@
-# Prepares CHANGELOG.md for the website:
-# - <include> (docs/_includes/changelog.md): all versions for the overview /changelog, each version
-#   heading links to its own page
-# - one page per version: docs/changelog/<version>.md -> /changelog/<version>/ with links to the
-#   previous and next version (the KeeAnywhere plugin opens the page of the installed version)
+# Creates one website page per version from CHANGELOG.md: docs/changelog/<version>.md -> /changelog/<version>/
+# - "Other versions" (a <details> list, works without JavaScript) and links to the previous and next version
+# - /changelog/ redirects to the newest version (jekyll-redirect-from); the KeeAnywhere plugin opens the page
+#   of the installed version
 # - sections "## x.y.z (unreleased)" only with --include-unreleased (staging)
 # - links issue numbers (\#123) and GitHub user names (@name)
-# Usage: python3 changelog-for-website.py CHANGELOG.md docs/_includes/changelog.md docs/changelog [--include-unreleased]
+# Usage: python3 changelog-for-website.py CHANGELOG.md docs/changelog [--include-unreleased]
+import html
 import os
 import re
 import sys
 
-source, include, pages = sys.argv[1], sys.argv[2], sys.argv[3]
-include_unreleased = '--include-unreleased' in sys.argv[4:]
+source, pages = sys.argv[1], sys.argv[2]
+include_unreleased = '--include-unreleased' in sys.argv[3:]
 repository = 'https://github.com/Kyrodan/KeeAnywhere'
 
 
@@ -35,32 +35,46 @@ for section in re.split(r'(?m)^(?=## )', text):
         continue
     versions.append({'version': m.group(1), 'date': m.group(2), 'body': links(section[m.end():])})
 
-# overview: version headings link to the version pages
-overview = ''
-for v in versions:
-    overview += '## [%s](/changelog/%s/) (%s)\n%s\n' % (v['version'], v['version'], v['date'], v['body'])
-with open(include, 'w', encoding='utf-8') as f:
-    f.write(raw(overview))
+
+def released(v):
+    return v['date'] != 'unreleased'
+
+
+def picker(current):
+    items = ''
+    for v in versions:
+        label = 'released ' + v['date'] if released(v) else 'not released yet'
+        attr = ' aria-current="page"' if v is current else ''
+        items += '<li><a href="/changelog/%s/"%s><span>%s</span><span class="version-picker-date">%s</span></a></li>' % (
+            v['version'], attr, html.escape(v['version']), html.escape(label))
+    return ('<details class="version-picker">'
+            '<summary>Other versions</summary>'
+            '<ul>' + items + '</ul></details>\n\n')
+
 
 os.makedirs(pages, exist_ok=True)
+newest = versions[0] if versions else None
 for i, v in enumerate(versions):
     newer = versions[i - 1]['version'] if i > 0 else None
     older = versions[i + 1]['version'] if i + 1 < len(versions) else None
-    released = v['date'] != 'unreleased'
     nav = '<nav class="version-nav" aria-label="Versions">'
     nav += '<a href="/changelog/%s/">&larr; %s</a>' % (older, older) if older else '<span></span>'
-    nav += '<a href="/changelog/">All versions</a>'
     nav += '<a href="/changelog/%s/">%s &rarr;</a>' % (newer, newer) if newer else '<span></span>'
     nav += '</nav>'
     page = '---\n'
     page += 'title: KeeAnywhere %s\n' % v['version']
-    page += 'description: %s\n' % ('Released on ' + v['date'] if released else 'Not released yet')
+    page += 'description: %s\n' % ('Released on ' + v['date'] if released(v) else 'Not released yet')
     page += 'permalink: /changelog/%s/\n' % v['version']
+    if v is newest:
+        page += 'redirect_from: /changelog/\n'
     page += '---\n'
+    page += picker(v)
     page += '<div class="changelog" markdown="1">\n' + raw(v['body']) + '</div>\n\n' + nav + '\n'
-    if released:
+    if released(v):
         page += ('\n<p class="page-meta">This version on <a class="external" target="_blank" rel="noopener noreferrer" '
-                 'href="%s/releases/tag/v%s">GitHub Releases</a>, with its files.</p>\n' % (repository, v['version']))
+                 'href="%s/releases/tag/v%s">GitHub Releases</a>, with its files. The whole changelog is also in the '
+                 '<a class="external" target="_blank" rel="noopener noreferrer" href="%s/blob/master/CHANGELOG.md">repository</a>.</p>\n'
+                 % (repository, v['version'], repository))
     with open(os.path.join(pages, v['version'] + '.md'), 'w', encoding='utf-8') as f:
         f.write(page)
 

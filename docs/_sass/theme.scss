@@ -854,23 +854,24 @@ img {
   list-style: none;
 }
 
+/* same pill style as the main menu: the current page is filled, nothing else */
 .toc-list a {
   display: block;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 0.9rem;
   color: var(--text);
-  border-radius: var(--radius);
+  border-radius: 999px;
 }
 
 .toc-list a:hover {
+  color: var(--heading);
   text-decoration: none;
-  background-color: var(--border);
+  background-color: var(--bg-soft);
 }
 
 .toc-list a.active {
-  color: var(--heading);
-  font-weight: 600;
+  color: var(--primary);
+  font-weight: 700;
   background-color: var(--bg-soft);
-  box-shadow: inset 3px 0 0 var(--heading);
 }
 
 /* Mobile: collapsible contents above the text */
@@ -910,10 +911,7 @@ img {
   }
 
   .toc {
-    padding: 0.75rem 0.5rem;
-    background-color: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    padding: 0.25rem 0;
   }
 
   .toc-title {
@@ -1325,6 +1323,98 @@ img {
 .main-content .changelog > h3 {
   margin-top: 1.25rem;
   font-size: 1.05rem;
+}
+
+/* "Other versions" on the changelog pages: a dropdown list (details), works without JavaScript */
+.version-picker {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 1.5rem;
+}
+
+.version-picker summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 1rem;
+  font-weight: 700;
+  color: var(--heading);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.version-picker summary::-webkit-details-marker {
+  display: none;
+}
+
+.version-picker summary::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.2rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.version-picker[open] summary::after {
+  margin-top: 0.2rem;
+  transform: rotate(225deg);
+}
+
+.version-picker summary:hover,
+.version-picker[open] summary {
+  border-color: var(--primary);
+}
+
+.main-content .version-picker ul {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  min-width: 17rem;
+  max-height: 22rem;
+  margin: 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+  list-style: none;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+  box-shadow: 0 12px 32px var(--shot-shadow);
+}
+
+.main-content .version-picker li {
+  margin: 0;
+}
+
+.version-picker a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  border-radius: 999px;
+}
+
+.version-picker a:hover {
+  text-decoration: none;
+  background-color: var(--bg-soft);
+}
+
+.version-picker a[aria-current="page"] {
+  color: var(--primary);
+  background-color: var(--bg-soft);
+}
+
+.version-picker-date {
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .version-nav {

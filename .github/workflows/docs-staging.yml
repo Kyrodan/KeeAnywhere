@@ -34,7 +34,7 @@ jobs:
           grep -E '^(url|staging):' docs/_config.yml
 
       - name: Changelog page (including the unreleased version)
-        run: python3 .github/scripts/changelog-for-website.py CHANGELOG.md docs/_includes/changelog.md docs/changelog --include-unreleased
+        run: python3 .github/scripts/changelog-for-website.py CHANGELOG.md docs/changelog --include-unreleased
 
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1

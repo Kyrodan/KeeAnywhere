@@ -196,8 +196,29 @@
     }, 2800);
   }
 
+  /* ---------- Dropdowns (details.version-picker): close on a click outside or Escape ---------- */
+  function initDropdowns() {
+    var pickers = document.querySelectorAll('details.version-picker');
+    if (!pickers.length) return;
+    document.addEventListener('click', function (e) {
+      Array.prototype.forEach.call(pickers, function (d) {
+        if (d.open && !d.contains(e.target)) d.open = false;
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      Array.prototype.forEach.call(pickers, function (d) {
+        if (d.open) {
+          d.open = false;
+          d.querySelector('summary').focus();
+        }
+      });
+    });
+  }
+
   initThemeToggle();
   initUrlCycle();
+  initDropdowns();
   initTabs();
   initCopyButtons();
 })();
