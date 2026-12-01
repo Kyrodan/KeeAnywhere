@@ -30,7 +30,7 @@ Keep working when the cloud is out of reach, and keep automatic backups locally 
 <div class="card" markdown="1">
 <span class="card-icon" aria-hidden="true">🐧</span>
 ### Windows and Linux
-Runs on Windows and - starting with version 2.4.0 - on Linux with Mono. See [Installation](install#linux).
+Runs on Windows and on Linux with Mono. See [Installation](install#linux).
 </div>
 
 <div class="card" markdown="1">

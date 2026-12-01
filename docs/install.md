@@ -8,7 +8,7 @@ redirect_from: /use/installation.html
 {% assign zip = release.assets | where_exp: "asset", "asset.name contains '.zip'" | first %}
 The latest version is **{{ release.tag_name }}** ([release page]({{ release.html_url }}), the SHA256 checksum is shown next to each file).
 
-# Choose your installation {#choose}
+# Choose your operating system {#choose}
 
 <div class="tabs tabs-platform" data-tabs data-tabs-label="Platform" markdown="1">
 
@@ -102,11 +102,23 @@ For custom KeePass builds. KeePass compiles the PLGX file itself at the next sta
 
 ## Linux {#linux-heading}
 
-Starting with version 2.4.0, KeeAnywhere runs on Linux with [Mono](https://www.mono-project.com/). Linux support is tested by the community - and by me with Mono in WSL (Ubuntu 24.04), as I can't test on other Linux systems myself. Please report problems in [#18](https://github.com/Kyrodan/KeeAnywhere/issues/18) or in a new issue (with your distribution, KeePass version and the variant you use).
-
-**You need:** Mono (e.g. the package `mono-complete`), KeePass 2.62 or newer and - for adding accounts - a web browser that can be opened via `xdg-open` (package `xdg-utils`; otherwise KeeAnywhere copies the authorization URL to the clipboard). Then choose your KeePass - use only one variant:
+KeeAnywhere runs on Linux with [Mono](https://www.mono-project.com/). **You need:** Mono (e.g. the package `mono-complete`), KeePass 2.62 or newer and - for adding accounts - a web browser that can be opened via `xdg-open` (package `xdg-utils`; otherwise KeeAnywhere copies the authorization URL to the clipboard). Then choose your KeePass - use only one variant:
 
 <div class="tabs tabs-channel" data-tabs data-tabs-label="Installation on Linux" markdown="1">
+
+<section class="tab-panel" id="linux-portable" data-tab-title="Portable KeePass" data-tab-badge="Recommended" markdown="1">
+
+### Official portable KeePass
+
+The ZIP file from [keepass.info](https://keepass.info/download.html), started with `mono KeePass.exe` - always the current KeePass, independent of your distribution.
+
+1. **Close KeePass.**
+2. **Download** the [ZIP file]({{ zip.browser_download_url }}) ({{ release.tag_name }}).
+3. **Unpack** it into the subfolder `Plugins/KeeAnywhere` of your KeePass folder.
+4. **Start KeePass** with `mono KeePass.exe` and [check the installation](#check).
+{: .steps}
+
+</section>
 
 <section class="tab-panel" id="linux-package" data-tab-title="KeePass of your distribution" markdown="1">
 
@@ -122,20 +134,6 @@ E.g. `keepass2`. Some distributions ship an older KeePass (e.g. Ubuntu 24.04: 2.
    sudo cp KeeAnywhere-*.plgx /usr/lib/keepass2/Plugins/
    ```
 4. **Start KeePass** - it compiles KeeAnywhere now, which takes a moment - and [check the installation](#check).
-{: .steps}
-
-</section>
-
-<section class="tab-panel" id="linux-portable" data-tab-title="Portable KeePass" markdown="1">
-
-### Official portable KeePass
-
-The ZIP file from [keepass.info](https://keepass.info/download.html), started with `mono KeePass.exe`.
-
-1. **Close KeePass.**
-2. **Download** the [ZIP file]({{ zip.browser_download_url }}) ({{ release.tag_name }}).
-3. **Unpack** it into the subfolder `Plugins/KeeAnywhere` of your KeePass folder.
-4. **Start KeePass** with `mono KeePass.exe` and [check the installation](#check).
 {: .steps}
 
 </section>
