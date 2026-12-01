@@ -160,14 +160,16 @@ namespace KeeAnywhere
             _donationDialogAlreadyShownInThisUpgradedSession = true;
         }
 
+        // Opens the changelog of the installed version (see ChangelogLink): after an update automatically
+        // (afterUpgrade), or by "What's new" in the settings.
         // Called during plugin initialization: must never throw, otherwise the plugin isn't loaded (#507)
-        public void ShowChangelog()
+        public void ShowChangelog(bool afterUpgrade)
         {
-            var version = this.GetVersionTag();
-            var url = string.Format("https://github.com/Kyrodan/KeeAnywhere/blob/{0}/CHANGELOG.md", version);
             try
             {
-                Process.Start(url);
+                var url = ChangelogLink.GetUrl(GetInformationalVersion(), afterUpgrade);
+                if (url != null)
+                    Process.Start(url);
             }
             catch (Exception)
             {
@@ -175,26 +177,10 @@ namespace KeeAnywhere
             }
         }
 
-        private string GetVersionTag()
+        private static string GetInformationalVersion()
         {
-            var tag = "master";
-            try
-            {
-                var assembly = Assembly.GetExecutingAssembly();
-                var versionAttribute = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>();
-
-                if (versionAttribute != null)
-                    tag = "v" + versionAttribute.InformationalVersion;
-
-                if (tag.EndsWith("unstable"))
-                    tag = "master";
-            }
-            catch
-            {
-                // ignored
-            }
-
-            return tag;
+            var versionAttribute = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>();
+            return versionAttribute != null ? versionAttribute.InformationalVersion : null;
         }
 
         public void ShowSettingsDialog()

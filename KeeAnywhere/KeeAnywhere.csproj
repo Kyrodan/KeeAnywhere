@@ -297,6 +297,7 @@
   <ItemGroup>
     <Compile Include="Backup\BackupProvider.cs" />
     <Compile Include="ApiKeys.cs" />
+    <Compile Include="ChangelogLink.cs" />
     <Compile Include="CloudPath.cs" />
     <Compile Include="ErrorMessageService.cs" />
     <Compile Include="Configuration\AccountConfiguration.cs" />
