@@ -21,7 +21,7 @@ KeePass plugins are installed in the `Plugins` folder next to `KeePass.exe` (e.g
 
 _Remarks:_ The ZIP file is the recommended distribution, as [recommended by KeePass](https://keepass.info/help/v2_dev/plg_index.html#plgx) for security reasons. The [PLGX file]({{ plgx.browser_download_url }}) is an alternative for custom KeePass builds (e.g. KeePass packages of Linux distributions): copy it into the `Plugins` folder - KeePass compiles it at the next start. Use only one of both, never both at the same time.
 
-All files of the latest version (including SHA256 checksums) can be found on the [release page]({{ site.github.latest_release.html_url }}).
+All files of the latest version can be found on the [release page]({{ site.github.latest_release.html_url }}) - the SHA256 checksum is shown next to each file.
 
 ### Verify a download {#verify}
 Starting with version 2.4.0, the release files (PLGX, ZIP and Chocolatey package) have a [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations): it proves that a file was built unmodified from this repository by its release workflow. To check a downloaded file, use the [GitHub CLI](https://cli.github.com/):

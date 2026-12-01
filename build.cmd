@@ -1,5 +1,5 @@
 @echo off
-set version=2.4.0-beta.2
+set version=2.4.0-unstable
 set zip="packages\7-Zip.CommandLine.18.1.0\tools\7za.exe"
 set msbuildcmd="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VsMSBuildCmd.bat"
 
@@ -17,6 +17,10 @@ rem restore NuGet packages (packages.config) via MSBuild
 msbuild KeeAnywhere.sln -t:restore -p:RestorePackagesConfig=true
 if %errorlevel% NEQ 0 goto error
 msbuild KeeAnywhere.sln /p:Configuration=Release /t:Clean,Build /fl /flp:logfile=build\build.log
+if %errorlevel% NEQ 0 goto error
+
+:test
+dotnet test KeeAnywhere.Tests\KeeAnywhere.Tests.csproj --configuration Release --no-build
 if %errorlevel% NEQ 0 goto error
 
 :package_plgx

@@ -45,6 +45,8 @@ defaults:
       path: ""
     values:
       layout: "default"
+      # link preview (Open Graph), created by branding/build-icons.ps1
+      image: /assets/images/social-preview.png
 
 # Build settings
 markdown: kramdown

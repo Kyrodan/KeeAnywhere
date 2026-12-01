@@ -133,10 +133,14 @@ namespace KeeAnywhere.Offline
 
         private async Task UpdateRemoteFromCache(string path)
         {
-            var cachedStream = File.OpenRead(this.CachedFilename);
-            await this.Save(cachedStream, path);
-            var localHash = GetLocalHash();
-            File.WriteAllText(this.BaseHashFilename, localHash);
+            // Upload a copy directly: this.Save would write the cache file that is read here (sharing violation)
+            // and swallow upload errors - the base hash must only be updated after a successful upload
+            using (var cachedStream = new MemoryStream(File.ReadAllBytes(this.CachedFilename)))
+            {
+                await this.BaseProvider.Save(cachedStream, path);
+            }
+
+            File.WriteAllText(this.BaseHashFilename, GetLocalHash());
         }
 
         private async Task UpdateCacheFromRemote(CacheFileInfo remoteInfo)

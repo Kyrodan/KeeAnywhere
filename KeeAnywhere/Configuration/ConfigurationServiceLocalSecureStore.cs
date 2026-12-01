@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using KeeAnywhere.Json;
@@ -22,12 +23,12 @@ namespace KeeAnywhere.Configuration
             if (!File.Exists(filename))
                 return;
 
-            var configString = File.ReadAllText(filename);
-
-            if (string.IsNullOrEmpty(configString)) return;
-
             try
             {
+                var configString = File.ReadAllText(filename);
+
+                if (string.IsNullOrEmpty(configString)) return;
+
                 var isEncryptionError = false;
 
                 var settings = new JsonSerializerSettings
@@ -49,22 +50,54 @@ namespace KeeAnywhere.Configuration
 
                 if (isEncryptionError)
                 {
+                    _isAccountsLoadFailed = true;
+
                     var openTroubleshooting = MessageService.AskYesNo(
                         "Unable to parse the plugin's account configuration for the KeeAnywhere plugin from local secure store:\n" +
-                        "Decryption of screts failed.\n\nWould you like to check Troubleshooting Documentation for that?",
+                        "Decryption of screts failed.\n\n" + GetAccountsNotSavedHint(filename) + "\n\nWould you like to check Troubleshooting Documentation for that?",
                         "KeeAnywhere Plugin:"
                     );
                     if (openTroubleshooting)
                     {
-                        Process.Start("https://keeanywhere.de/use/troubleshooting#could-not-read-account-configuration");
+                        try
+                        {
+                            Process.Start("https://keeanywhere.de/use/troubleshooting#could-not-read-account-configuration");
+                        }
+                        catch (Exception)
+                        {
+                            // e.g. no application is registered for https links (#507)
+                        }
                     }
                 }
             }
-            catch (JsonSerializationException)
+            catch (Exception) // e.g. invalid or truncated JSON, unknown account type, file not readable
             {
+                _isAccountsLoadFailed = true;
+
                 MessageService.ShowWarning(
                     "KeeAnywhere Plugin:",
-                    "Unable to parse the plugin's account configuration for the KeeAnywhere plugin from local secure store.");
+                    "Unable to parse the plugin's account configuration for the KeeAnywhere plugin from local secure store.",
+                    GetAccountsNotSavedHint(filename));
+            }
+        }
+
+        private static string GetAccountsNotSavedHint(string filename)
+        {
+            return AccountsNotSavedHint + "\n\nTo add the accounts again, rename or delete the file \"" + filename + "\" and restart KeePass.";
+        }
+
+        // After switching to "KeePass Configuration": the (encrypted) copy of the accounts isn't used anymore
+        private void DeleteAccountsFromLocalSecureStore()
+        {
+            var filename = Path.Combine(ConfigurationInfo.SettingsDirectory, ConfigurationFile_Accounts);
+            try
+            {
+                File.Delete(filename);
+                File.Delete(filename + ".tmp");
+            }
+            catch (Exception)
+            {
+                // Only cleanup (e.g. file locked) - the accounts have been saved to KeePass' configuration
             }
         }
 
@@ -82,7 +115,26 @@ namespace KeeAnywhere.Configuration
 
             var configString = JsonConvert.SerializeObject(this.Accounts, settings);
 
-            File.WriteAllText(filename, configString);
+            // Write to a temporary file first: an interrupted write (e.g. crash, disk full) must not leave a truncated account file
+            var tempFilename = filename + ".tmp";
+            File.WriteAllText(tempFilename, configString);
+
+            if (!File.Exists(filename))
+            {
+                File.Move(tempFilename, filename);
+                return;
+            }
+
+            try
+            {
+                File.Replace(tempFilename, filename, null);
+            }
+            catch (Exception)
+            {
+                // File.Replace is not supported everywhere (e.g. some network drives)
+                File.Copy(tempFilename, filename, true);
+                File.Delete(tempFilename);
+            }
         }
 
         // v1.5.0: #113 Adjust account storage location

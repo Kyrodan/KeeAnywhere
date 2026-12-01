@@ -147,7 +147,8 @@ namespace KeeAnywhere.StorageProviders.OneDrive
 
             if (parts.Length == 1)
             {
-                return api.Drives[defaultDriveId].Root.ItemWithPath(parts[0]);
+                // ItemWithPath keeps sequences like "%20" as they are: escape, or "a%20b.kdbx" would be "a b.kdbx"
+                return api.Drives[defaultDriveId].Root.ItemWithPath(Uri.EscapeDataString(parts[0]));
             }
 
             TopFolder top;

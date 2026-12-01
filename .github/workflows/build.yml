@@ -79,6 +79,12 @@ jobs:
         msbuild KeeAnywhere.sln /p:Configuration=Release /t:Clean,Build /fl /flp:logfile=build\build.log
         if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 
+    # Unit tests (KeeAnywhere.Tests - not part of the PLGX/ZIP)
+    - name: Run tests
+      run: |
+        dotnet test KeeAnywhere.Tests\KeeAnywhere.Tests.csproj --configuration Release --no-build --logger "console;verbosity=normal"
+        if ($LASTEXITCODE -ne 0) { throw "Tests failed." }
+
     - name: Package PLGX and ZIP
       run: |
         $version = "${{ steps.version.outputs.version }}"
@@ -103,20 +109,12 @@ jobs:
         choco pack build\chocolatey\keepass-plugin-keeanywhere.nuspec --version ${{ steps.version.outputs.version }} --outputdirectory build\dist
         if ($LASTEXITCODE -ne 0) { throw "choco pack failed." }
 
-    - name: Create checksums
-      run: |
-        $files = @(Get-ChildItem build\dist -File | Where-Object Name -ne 'SHA256SUMS.txt')
-        if ($files.Count -eq 0) { throw "No files in build\dist." }
-        $files |
-          ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
-          Set-Content build\dist\SHA256SUMS.txt -Encoding ascii
-        Get-Content build\dist\SHA256SUMS.txt
-
     - name: Upload artifact
       uses: actions/upload-artifact@v7
       with:
         name: ${{ steps.version.outputs.artifact }}
         path: build/dist
+        if-no-files-found: error
 
     - name: Upload build log
       if: failure()

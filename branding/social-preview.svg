@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <!-- Link preview (Open Graph) of the website, 1280x640 pixels. The logo is a copy of KeeAnywhere.svg. -->
+  <rect width="1280" height="640" fill="#F4F8FD"/>
+  <rect y="600" width="1280" height="40" fill="#3E9EF8"/>
+  <svg x="80" y="140" width="320" height="320" viewBox="0 0 512 512">
+    <circle cx="256" cy="256" r="226" fill="#64B1F9"/>
+    <circle cx="256" cy="256" r="207" fill="#3E9EF8"/>
+    <path d="M198,256 V196 a58,58 0 0 1 116,0 V256" fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="round"/>
+    <rect x="142" y="232" width="228" height="172" rx="38" fill="#FFFFFF"/>
+    <g transform="translate(163.2,262.8) scale(0.64)" fill="#FB8C00" stroke="#FB8C00" stroke-width="11">
+      <circle cx="70" cy="120" r="50"/>
+      <circle cx="140" cy="85" r="70"/>
+      <circle cx="215" cy="110" r="55"/>
+      <rect x="20" y="120" width="250" height="50" rx="25"/>
+    </g>
+  </svg>
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <text x="450" y="280" font-size="104" font-weight="700" fill="#16324F">KeeAnywhere</text>
+    <text x="454" y="352" font-size="40" fill="#3B4A5A">Open and save KeePass databases</text>
+    <text x="454" y="402" font-size="40" fill="#3B4A5A">directly in the cloud</text>
+    <text x="454" y="482" font-size="26" fill="#5B6B7C">Box · Dropbox · Google Drive · HiDrive · OneDrive · S3 · and more</text>
+    <text x="454" y="629" font-size="26" fill="#FFFFFF">keeanywhere.de</text>
+  </g>
+</svg>

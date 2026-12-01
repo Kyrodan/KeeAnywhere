@@ -8,7 +8,7 @@ In folder *build* you now see two subfolders:
 Note: NuGet packages are restored via MSBuild (`msbuild -t:restore -p:RestorePackagesConfig=true`) - no separate *nuget.exe* needed.
 
 # CI (GitHub Actions)
-*.github\workflows\build.yml* builds PLGX, ZIP, Chocolatey package and *SHA256SUMS.txt* (uploaded as workflow artifact):
+*.github\workflows\build.yml* builds PLGX, ZIP and Chocolatey package (uploaded as workflow artifact):
 
 * Every push and pull request on master (except changes in *docs*): build check with **dummy API keys** - artifact name ends with *-dummy-keys*, not for production use.
 * Tags *v\** (e.g. *v2.2.0*): release build with the **real API keys**. The tag must match AssemblyInformationalVersion in *AssemblyInfo.cs* (tag *v2.2.0* for version *2.2.0*), otherwise the build fails.
@@ -41,6 +41,11 @@ KeePass does not evaluate binding redirects of plugins. At runtime, version mism
 
 # Analyzers
 Some NuGet packages (e.g. AWSSDK.S3) add Roslyn analyzers (`<Analyzer Include="..\packages\...">`) to *KeeAnywhere.csproj* on install or update. They are build-time checks only and not needed. Remove them: the PLGX contains the csproj, and KeePass on Mono fails to load the plugin because of the referenced, missing analyzer files (#18). The target *EnsureNoAnalyzers* in *KeeAnywhere.csproj* fails the build (Visual Studio, *build.cmd* and CI) as long as analyzer items are present.
+
+# Unit tests
+*KeeAnywhere.Tests* (MSTest, .NET Framework 4.8) tests risky logic without KeePass, e.g. URLs of the file dialog and the names/folders of local backups. It is part of the solution, but not of the PLGX or ZIP file. *build.cmd* and the CI run the tests after the build and stop if a test fails.
+
+Run them after a build: `dotnet test KeeAnywhere.Tests\KeeAnywhere.Tests.csproj -c Release --no-build` (or in Visual Studio: Test Explorer).
 
 # Test
 Run *test-plgx.ps1 [-Cleanup] [-Reset] [-KeePassDir <path to portable KeePass>]*.
