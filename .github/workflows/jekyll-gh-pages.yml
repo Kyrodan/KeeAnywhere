@@ -32,7 +32,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Changelog page (released versions only)
-        run: python3 .github/scripts/changelog-for-website.py CHANGELOG.md docs/_includes/changelog.md
+        run: python3 .github/scripts/changelog-for-website.py CHANGELOG.md docs/_includes/changelog.md docs/changelog
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:

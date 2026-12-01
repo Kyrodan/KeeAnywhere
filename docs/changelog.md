@@ -1,6 +1,7 @@
 ---
 title: Changelog
 description: What's new in KeeAnywhere
+permalink: /changelog/
 ---
 <div class="changelog" markdown="1">
 {% include changelog.md %}

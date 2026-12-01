@@ -1248,6 +1248,16 @@ img {
   font-size: 1.05rem;
 }
 
+.version-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  font-weight: 600;
+  border-top: 1px solid var(--border);
+}
+
 /* ---------- Documentation pages ---------- */
 
 .page-meta {

@@ -1,3 +1,5 @@
 _site
 .sass-cache
 .jekyll-metadata
+# version pages, created when the website is built (.github/scripts/changelog-for-website.py)
+/changelog/
