@@ -77,6 +77,7 @@ The website [keeanywhere.de](https://keeanywhere.de) is the Jekyll site in *docs
 * No third-party resources: no external scripts, fonts, images or tracking. *docs/assets/js/site.js* (theme toggle, tabs, copy buttons) is optional - every page works without JavaScript.
 * Tabs (e.g. installation methods): `<div data-tabs>` with panels `<section class="tab-panel" id="..." data-tab-title="..." markdown="1">`. The id is the anchor (e.g. */install#linux*); without JavaScript the panels are shown one below the other.
 * Numbered steps: an ordered list followed by `{: .steps}`. Notes: `<div class="callout" markdown="1">` (`callout-warning` for warnings). Cards: `<div class="cards" markdown="1">` with `<div class="card" markdown="1">`.
+* Changelog page (*/changelog*): built from *CHANGELOG.md* by *.github\scripts\changelog-for-website.py* (issue numbers and user names linked). The website shows released versions only, staging also the unreleased one. *docs/_includes/changelog.md* is only a placeholder.
 * Mastodon: set `mastodon.url` and `mastodon.creator` in *docs/_config.yml* (see the comment there).
 * Link preview image and icons: created from *branding/* (see *branding/README.md*).
 

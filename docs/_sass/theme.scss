@@ -1228,6 +1228,26 @@ img {
   border-color: var(--link);
 }
 
+/* ---------- Changelog ---------- */
+
+.main-content .changelog > h2 {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  font-size: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.main-content .changelog > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.main-content .changelog > h3 {
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+}
+
 /* ---------- Documentation pages ---------- */
 
 .page-meta {

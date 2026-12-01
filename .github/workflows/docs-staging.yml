@@ -6,7 +6,7 @@ name: Website staging
 on:
   push:
     branches: ["docs-**"]
-    paths: ["docs/**", ".github/workflows/docs-staging.yml"]
+    paths: ["docs/**", "CHANGELOG.md", ".github/scripts/changelog-for-website.py", ".github/workflows/docs-staging.yml"]
   # Manually from the Actions tab, for any branch
   workflow_dispatch:
 
@@ -32,6 +32,9 @@ jobs:
         run: |
           sed -i -E "s|^url: .*|url: \"https://${STAGING_DOMAIN}\"|; s|^staging: false|staging: true|" docs/_config.yml
           grep -E '^(url|staging):' docs/_config.yml
+
+      - name: Changelog page (including the unreleased version)
+        run: python3 .github/scripts/changelog-for-website.py CHANGELOG.md docs/_includes/changelog.md --include-unreleased
 
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
