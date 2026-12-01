@@ -86,16 +86,29 @@ for i, v in enumerate(versions):
     with open(os.path.join(pages, v['version'] + '.md'), 'w', encoding='utf-8') as f:
         f.write(page)
 
-# Home page "New in x.y.z": the introduction of the newest version (the text before "### New/Fixed/Improved"),
-# or one line for releases without an introduction
+# Home page "New in x.y.z": the introduction (the text before "### New/Fixed/Improved") of the newest version
+# that has one - it stays until a later release brings its own introduction. A newer release without an
+# introduction (e.g. a bugfix release) gets one line above it.
+def intro_of(v):
+    return re.split(r'(?m)^### (?:New|Fixed|Improved)\s*$', v['body'])[0].strip()
+
+
+def when(v):
+    return 'released on ' + v['date'] if released(v) else 'not released yet'
+
+
 if newest:
-    intro = re.split(r'(?m)^### (?:New|Fixed|Improved)\s*$', newest['body'])[0].strip()
-    when = 'Released on ' + newest['date'] if released(newest) else 'Not released yet'
-    news = '<section class="release-news" markdown="1">\n\n## New in %s {#new}\n\n' % newest['version']
-    if intro:
-        news += raw(intro) + '\n'
+    # only introductions with their own heading (like 2.4.0) - older versions have plain notes there
+    featured = next((v for v in versions if intro_of(v).startswith('### ')), newest)
+    news = '<section class="release-news" markdown="1">\n\n'
+    if featured is not newest:
+        news += '<p class="release-latest">Latest version: <a href="/changelog/%s/">%s</a>, %s.</p>\n\n' % (
+            newest['version'], newest['version'], when(newest))
+    news += '## New in %s {#new}\n\n' % featured['version']
+    if intro_of(featured):
+        news += raw(intro_of(featured)) + '\n'
     news += '<p class="release-meta">%s. <a href="/changelog/%s/">All changes in %s</a></p>\n\n</section>\n' % (
-        when, newest['version'], newest['version'])
+        when(featured).capitalize(), featured['version'], featured['version'])
     os.makedirs(os.path.dirname(news_include), exist_ok=True)
     with open(news_include, 'w', encoding='utf-8') as f:
         f.write(news)

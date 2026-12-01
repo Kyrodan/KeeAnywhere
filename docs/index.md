@@ -45,12 +45,16 @@ Contributed and tested by the community - see [Contribute](contribute#community-
 
 </div>
 
-## Project status {#status}
-*Status as of November 2026 - latest release: [{{ site.github.latest_release.tag_name }}]({{ site.github.latest_release.html_url }}) ({{ site.github.latest_release.published_at | date: "%Y-%m-%d" }})*
+## About {#about}
 
-KeeAnywhere is actively maintained. I intend to keep the libraries up to date (especially for security fixes), adapt to API changes of the storage providers, fix bugs, implement smaller improvements, review pull requests and publish releases regularly.
+<div class="about" markdown="1">
+<img class="about-photo" src="assets/images/daniel-boelts.jpg" width="120" height="120" alt="Daniel Bölts">
+<div markdown="1">
+**Made by Daniel Bölts (Kyrodan).** I started KeeAnywhere in 2015 because I wanted my KeePass database in the cloud without a sync client. I develop it in my spare time: it's actively maintained, but there are no guaranteed response times or release dates. If I can't maintain KeeAnywhere anymore, I'll say so here.
 
-KeeAnywhere is developed in my spare time, so I can't make binding commitments - there are no guaranteed response times or release dates. If I can't maintain KeeAnywhere anymore, I'll say so here.
+More about me and my projects: <a class="external" target="_blank" rel="me noopener noreferrer" href="https://daniel-boelts.de">daniel-boelts.de</a> and [GitHub](https://github.com/Kyrodan).
+</div>
+</div>
 
 ## License {#license}
 The source code is licensed under the [MIT license](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE), the logo under [CC BY 4.0](https://github.com/Kyrodan/KeeAnywhere/blob/master/branding/README.md#license).

@@ -1420,9 +1420,42 @@ img {
   margin-bottom: 0.6rem;
 }
 
+.main-content .release-latest {
+  margin: 0 0 1rem;
+  font-weight: 700;
+}
+
 .main-content .release-meta {
   margin: 1rem 0 0;
   color: var(--text-muted);
+}
+
+/* ---------- Home: about ---------- */
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+  max-width: 48rem;
+}
+
+.about-photo {
+  flex: none;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+}
+
+.main-content .about p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+  .about {
+    flex-direction: row;
+    align-items: center;
+  }
 }
 
 /* ---------- Home: what it does ---------- */
