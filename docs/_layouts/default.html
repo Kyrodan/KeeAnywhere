@@ -53,7 +53,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="header-icon" href="{{ site.github.repository_url }}" aria-label="KeeAnywhere on GitHub" title="KeeAnywhere on GitHub">{% include icon.html name="github" %}</a>
+        <a class="header-icon header-github" href="{{ site.github.repository_url }}" aria-label="KeeAnywhere on GitHub" title="KeeAnywhere on GitHub">{% include icon.html name="github" %}</a>
         <button type="button" id="theme-toggle" class="header-icon theme-toggle" hidden>{% include icon.html name="auto" class="icon-auto" %}{% include icon.html name="sun" class="icon-light" %}{% include icon.html name="moon" class="icon-dark" %}</button>
         <a class="btn-install" href="{{ '/install' | relative_url }}">{% include icon.html name="download" %}<span class="btn-install-text">Install</span><span class="sr-only btn-install-sr"> KeeAnywhere</span></a>
 
@@ -74,7 +74,7 @@
       <div class="hero-text">
         <a class="version-pill" href="{{ release.html_url }}">
           <span class="version-tag">{{ release.tag_name }}</span>
-          <span>released {{ release.published_at | date: "%Y-%m-%d" }}</span>
+          <span class="version-date">released {{ release.published_at | date: "%Y-%m-%d" }}</span>
           <span class="version-more">What's new {% include icon.html name="arrow" %}</span>
         </a>
         <img class="hero-logo" src="{{ '/assets/images/KeeAnywhere.svg' | relative_url }}" width="64" height="64" alt="">

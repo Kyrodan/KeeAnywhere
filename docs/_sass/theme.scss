@@ -367,6 +367,11 @@ img {
     display: none;
   }
 
+  .header-github,
+  .version-date {
+    display: none;
+  }
+
   .btn-install {
     padding: 0 0.75rem;
   }
@@ -446,8 +451,16 @@ img {
   text-align: center;
 }
 
+/* grid items may shrink below their content width (small screens) */
+.hero-inner > * {
+  min-width: 0;
+}
+
 .version-pill {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1.25rem;
