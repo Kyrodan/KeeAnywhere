@@ -23,4 +23,4 @@ Supported providers (in alphabetical order):
 Run *build.cmd* and see output in folder *build*. For further details see [BUILD.md](BUILD.md).
 
 # License
-The source code is licensed under the [MIT license](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE).
+The source code is licensed under the [MIT license](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE). The logo is licensed under [CC BY 4.0](branding/README.md#license).
