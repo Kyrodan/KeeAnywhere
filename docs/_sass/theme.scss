@@ -152,6 +152,11 @@ img {
   height: auto;
 }
 
+/* anchors (e.g. /install#linux) end up below the sticky header, not behind it */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
 .container {
   width: 100%;
   max-width: var(--container);
