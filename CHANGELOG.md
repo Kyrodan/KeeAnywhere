@@ -1,33 +1,48 @@
 ## 2.4.0 (unreleased)
 
-**New recommended installation:** starting with this version, the ZIP file (DLL version) is the recommended way to install KeeAnywhere, as recommended by KeePass for security reasons. Switching is optional - the PLGX file is still available and keeps working (e.g. needed for KeePass packages of Linux distributions). How to switch from the PLGX file to the ZIP file is described in [Updating](https://keeanywhere.de/install#updating). Chocolatey: close KeePass before updating - the package switches to the DLL version automatically.
+**The biggest KeeAnywhere release so far:** more than twice as many changes as any release before - Linux support, new account types and options, many fixes from a code review, verifiable downloads and a rebranding with a new logo.
 
 **Linux support (\#18):** KeeAnywhere now runs on Linux with Mono - the ZIP file (DLL version) with the official portable KeePass, and the PLGX file with the KeePass packages of Linux distributions. Box is available on Linux again. Many thanks to everyone who reported, analyzed and tested in \#18 over the years - especially @vossim (analysis and \#434), @tburba and @Idah00 (testing).
 
+**Code review (\#532):** the code of KeeAnywhere was reviewed for bugs and security issues, and 31 of the 32 findings were fixed (the remaining one only affects users of versions before 1.3.0). Among them were cases of data loss - accounts lost after a read error of the account configuration, changes saved offline never uploaded, an interrupted save overwriting a newer version - and a missing check of the authorization response (Box, HiDrive). Unit tests now check parts of the logic with every build.
+
+**Verifiable downloads (\#511):** all release files are built by GitHub Actions directly from the source code of this repository and have a build provenance attestation. Releases are immutable - their files can't be changed after publishing. How to verify a download is described in [Installation](https://keeanywhere.de/install#verify).
+
+**New recommended installation:** starting with this version, the ZIP file (DLL version) is the recommended way to install KeeAnywhere, as recommended by KeePass for security reasons. Switching is optional - the PLGX file is still available and keeps working (e.g. needed for KeePass packages of Linux distributions). How to switch from the PLGX file to the ZIP file is described in [Updating](https://keeanywhere.de/install#updating). Chocolatey: close KeePass before updating - the package switches to the DLL version automatically.
+
 ### New
 
-- \#512 Distribution: the ZIP file (DLL version) is the recommended way to install KeeAnywhere now, as recommended by KeePass (see note above); the Chocolatey package installs the DLL version and removes the PLGX file of older versions
-- \#391 OneDrive (restricted): new account type with access to the app folder `Apps/KeeAnywhere` only
-- \#525 Settings: S3, Azure and Google Cloud Storage accounts can be edited (e.g. to change keys or settings); an account can be saved although the connection test failed (after a confirmation)
-- \#248 S3: optional fixed bucket (or bucket and folder) - the permission `s3:ListAllMyBuckets` isn't needed then
 - \#174 File dialog: opens the last used folder of the account
-- \#426 Settings: the shortcut of "Open from Cloud Drive" (default `Ctrl+Alt+O`) can be changed, removed or reset to default - e.g. if it blocks typing characters with `AltGr+O` (Polish keyboard layout)
+- \#248 S3: optional fixed bucket (or bucket and folder) - the permission `s3:ListAllMyBuckets` isn't needed then
 - \#324 HiDrive: the file dialog starts at the HiDrive root, so Common folders (`public`) can be opened; existing database paths keep working
-- \#511 Release: the release files have a build provenance attestation to verify a download, and releases are immutable - files and tag can't be changed after publishing (see [Installation](https://keeanywhere.de/install))
+- \#391 OneDrive (restricted): new account type with access to the app folder `Apps/KeeAnywhere` only
+- \#426 Settings: the shortcut of "Open from Cloud Drive" (default `Ctrl+Alt+O`) can be changed, removed or reset to default - e.g. if it blocks typing characters with `AltGr+O` (Polish keyboard layout)
+- \#511 Release: verifiable release files and immutable releases (see note above)
+- \#512 Distribution: the ZIP file (DLL version) is the recommended way to install KeeAnywhere now, as recommended by KeePass (see note above); the Chocolatey package installs the DLL version and removes the PLGX file of older versions
+- \#525 Settings: S3, Azure and Google Cloud Storage accounts can be edited (e.g. to change keys or settings); an account can be saved although the connection test failed (after a confirmation)
 
 ### Fixed
 
-- \#507 KeeAnywhere could not be loaded after an update if no application is registered for https links ("Application not found") - the changelog is only shown if possible now; when adding an account, the URL to open manually is shown if the browser cannot be opened
 - \#18 Linux: the PLGX referenced build-time analyzer files of the AWS SDK that are not shipped - KeePass on Mono could fail to load the plugin ("Attempted to perform an unauthorized operation")
 - \#18 Linux: the PLGX couldn't be compiled with Mono ("Operation is not valid due to the current state of the object"), e.g. with the KeePass packages of Linux distributions - one PLGX works on Windows and Linux now
 - \#18 Linux: OneDrive didn't work with Mono (Windows-only HTTP stack) - OneDrive uses the same HTTP stack as the other providers now
 - \#18 Linux: the buttons of the account list in the settings were cut off
-- \#529 Chocolatey: installing without administrator rights (e.g. with UniGetUI) reported success although nothing was copied to KeePass in *Program Files* - the installation fails with an error message now
-- Chocolatey: KeePass not registered as installed program was not found via `PATH`
+- \#507 KeeAnywhere could not be loaded after an update if no application is registered for https links ("Application not found") - the changelog is only shown if possible now; when adding an account, the URL to open manually is shown if the browser cannot be opened
 - \#510 The build tool PlgxTool.exe is no longer contained in the ZIP and PLGX files
-- S3: saving into a folder that exists only as key prefix (without folder object, e.g. files uploaded with the AWS CLI) failed with "404 Not Found"
-- \#532 Offline cache: after "Clear Offline Cache", saving and opening databases failed until KeePass was restarted
+- \#529 Chocolatey: installing without administrator rights (e.g. with UniGetUI) reported success although nothing was copied to KeePass in *Program Files* - the installation fails with an error message now
+- \#532 Accounts: if the account configuration couldn't be read (e.g. an unknown account type, or secrets that can't be decrypted on another computer), it was overwritten on exit with an empty list or with accounts without secrets - all accounts were lost. It isn't saved in this case anymore; a broken or truncated account file no longer prevents KeeAnywhere from starting, and the file is written safely
+- \#532 Offline cache: changes saved while the cloud was unreachable were never uploaded when the database was opened online again
+- \#532 Saving: after a timeout set with the connection property `Timeout`, KeePass reported an error but the upload continued in the background - when saving again, the older version could overwrite the newer one. Saving waits for the upload now (still at most 5 minutes per request); `Timeout` applies to opening only
+- \#532 Backup: local backups of databases with the same name in different cloud folders (e.g. `Work/Passwords.kdbx` and `Home/Passwords.kdbx`) overwrote each other - the local backup folder contains the cloud folders now. Older backups stay in the account's folder
 - \#532 File dialog: double-clicking an existing file in "Save to Cloud Drive" overwrote it without confirmation
+- \#532 File dialog: a `%` in a file name opened another file (e.g. `Pass%20words.kdbx` opened `Pass words.kdbx`)
+- \#532 OneDrive: files in the root folder with a name like `a%20b.kdbx` could not be opened
+- \#532 Box, HiDrive: the authorization response wasn't checked to belong to the request (missing `state`) - another local program could have made KeeAnywhere add a foreign account
+- \#532 Accounts: after switching the account storage location, the accounts stayed in the previous location (unencrypted in `KeePass.config.xml` or encrypted in `KeeAnywhere.Accounts.json`) - they are removed now
+- \#532 Proxy: Google Drive and Google Cloud Storage ignored the proxy settings of KeePass; changed proxy settings applied to OneDrive only after restarting KeePass
+- \#532 Opening a database: the download of some providers (e.g. Dropbox, S3, Box) wasn't covered by the timeout and could block KeePass
+- \#532 OneDrive, HiDrive: requests timed out after 100 seconds instead of 5 minutes - big databases on slow connections failed (see \#139)
+- \#532 Offline cache: after "Clear Offline Cache", saving and opening databases failed until KeePass was restarted
 - \#532 File dialog: changing the file filter while loading, clicking OK after a failed folder listing, two files with the same name (Google Drive) or selecting a provider heading in the account list caused an unhandled exception
 - \#532 Settings: errors while adding, editing or checking an account (e.g. no network connection) caused an unhandled exception ("Quit" closed KeePass); after a failed "Check" the settings stayed disabled. Google Drive, OneDrive: such errors left the authorization wait dialog open
 - \#532 Settings: the groups of the account list multiplied with every change
@@ -35,35 +50,26 @@
 - \#532 Google Drive: files or folders with an apostrophe in the name (e.g. `Bob's.kdbx`) couldn't be opened or saved; shortcuts could break the folder listing
 - \#532 S3: accounts of S3 compatible services added with 2.0 or 2.1 failed with "The given key was not present in the dictionary"
 - \#532 S3, Azure, Google Cloud Storage: adding an existing account again or re-authorizing it lost the new settings (e.g. S3 session token, region or endpoint)
-- \#532 File dialog: a `%` in a file name opened another file (e.g. `Pass%20words.kdbx` opened `Pass words.kdbx`)
 - \#532 Azure: the account dialog was shown in a background thread (e.g. pasting the access key could fail, the dialog wasn't modal to the settings)
-- \#532 OneDrive, HiDrive: requests timed out after 100 seconds instead of 5 minutes - big databases on slow connections failed (see \#139)
+- Chocolatey: KeePass not registered as installed program was not found via `PATH`
+- S3: saving into a folder that exists only as key prefix (without folder object, e.g. files uploaded with the AWS CLI) failed with "404 Not Found"
 - HiDrive: the account had to be authorized again about every 60 days - the refresh token HiDrive renews shortly before it expires is stored now
-- \#532 Accounts: if the account configuration couldn't be read (e.g. an unknown account type, or secrets that can't be decrypted on another computer), it was overwritten on exit with an empty list or with accounts without secrets - all accounts were lost. It isn't saved in this case anymore; a broken or truncated account file no longer prevents KeeAnywhere from starting, and the file is written safely
-- \#532 Accounts: after switching the account storage location, the accounts stayed in the previous location (unencrypted in `KeePass.config.xml` or encrypted in `KeeAnywhere.Accounts.json`) - they are removed now
-- \#532 Offline cache: changes saved while the cloud was unreachable were never uploaded when the database was opened online again
-- \#532 Box, HiDrive: the authorization response wasn't checked to belong to the request (missing `state`) - another local program could have made KeeAnywhere add a foreign account
-- \#532 Opening a database: the download of some providers (e.g. Dropbox, S3, Box) wasn't covered by the timeout and could block KeePass
-- \#532 Saving: after a timeout set with the connection property `Timeout`, KeePass reported an error but the upload continued in the background - when saving again, the older version could overwrite the newer one. Saving waits for the upload now (still at most 5 minutes per request); `Timeout` applies to opening only
-- \#532 Backup: local backups of databases with the same name in different cloud folders (e.g. `Work/Passwords.kdbx` and `Home/Passwords.kdbx`) overwrote each other - the local backup folder contains the cloud folders now. Older backups stay in the account's folder
-- \#532 Proxy: Google Drive and Google Cloud Storage ignored the proxy settings of KeePass; changed proxy settings applied to OneDrive only after restarting KeePass
-- \#532 OneDrive: files in the root folder with a name like `a%20b.kdbx` could not be opened
 - Google Cloud Storage: the dialog to select the key file could appear behind the account dialog
 
 ### Improved
 
+- \#18 Linux: if the web browser can't be opened when adding an account, the authorization URL is copied to the clipboard (Windows: "Copy URL" button as before)
+- \#18 Linux: Box is available on Linux again (it was hidden since its authorization used the integrated browser)
+- \#106 Error messages explain how to re-authorize an account if its authorization is no longer valid (e.g. expired or revoked token), and if an Azure access key or SAS token is wrong or expired
 - \#508 OneDrive: opening and saving is faster - the path resolution is cached per account
+- \#513 Chocolatey: the package icon is loaded from keeanywhere.de (the RawGit CDN was discontinued)
+- \#514 Rebranding: new KeeAnywhere logo, a padlock with a cloud - an own design instead of the previous logo based on a third-party OneDrive icon; window icons are sharp with display scaling
 - \#532 Box: opening and saving is faster - connections are reused instead of opening a new connection for every request
 - \#532 S3: the session token is stored encrypted like the secret key (account storage location "Local User Secure Store"). _Note:_ after downgrading to an older version, the session token has to be entered again
 - \#532 Smaller download: 24 unused libraries were removed from the ZIP and PLGX files
 - \#532 Development: unit tests (e.g. URLs of the file dialog, local backup folders) run with every build (CI and `build.cmd`)
-- \#106 Error messages explain how to re-authorize an account if its authorization is no longer valid (e.g. expired or revoked token), and if an Azure access key or SAS token is wrong or expired
 - Storage providers: current logos of Google Drive, OneDrive, Box and HiDrive; the icons are displayed sharp and with smooth edges in the account lists; the providers are sorted alphabetically and the account list shows the readable provider name
-- \#514 New KeeAnywhere logo: a padlock with a cloud, an own design instead of the previous logo based on a third-party OneDrive icon; window icons are sharp with display scaling
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
-- \#513 Chocolatey: the package icon is loaded from keeanywhere.de (the RawGit CDN was discontinued)
-- \#18 Linux: if the web browser can't be opened when adding an account, the authorization URL is copied to the clipboard (Windows: "Copy URL" button as before)
-- \#18 Linux: Box is available on Linux again (it was hidden since its authorization used the integrated browser)
 - Release: the file `SHA256SUMS.txt` is no longer attached - the release page shows the SHA256 checksum next to each file
 
 
