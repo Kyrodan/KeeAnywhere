@@ -5,8 +5,6 @@ description: Open and save your KeePass databases directly in the cloud
 
 <p class="lead">KeeAnywhere is a <a href="https://keepass.info">KeePass Password Safe</a> plugin that provides access to cloud storage providers. The main goal is to offer a simple UI while integrating deeply into KeePass - for novices, experienced and power users.</p>
 
-![KeeAnywhere in Action](assets/images/KeeAnywhere_Teaser.png){: .hero-screenshot}
-
 # Why KeeAnywhere {#features}
 
 <div class="cards" markdown="1">

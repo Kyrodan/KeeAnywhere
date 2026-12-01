@@ -48,15 +48,17 @@
         <span>{{ site.title }}</span>
       </a>
 
-      <div class="header-actions">
-        <nav class="nav-desktop" aria-label="Main">
-          {% include mainmenu.html %}
-        </nav>
+      <nav class="nav-desktop" aria-label="Main">
+        {% include mainmenu.html %}
+      </nav>
 
-        <button type="button" id="theme-toggle" class="theme-toggle" hidden></button>
+      <div class="header-actions">
+        <a class="header-icon" href="{{ site.github.repository_url }}" aria-label="KeeAnywhere on GitHub" title="KeeAnywhere on GitHub">{% include icon.html name="github" %}</a>
+        <button type="button" id="theme-toggle" class="header-icon theme-toggle" hidden>{% include icon.html name="auto" class="icon-auto" %}{% include icon.html name="sun" class="icon-light" %}{% include icon.html name="moon" class="icon-dark" %}</button>
+        <a class="btn-install" href="{{ '/install' | relative_url }}">{% include icon.html name="download" %}<span class="btn-install-text">Install</span><span class="sr-only btn-install-sr"> KeeAnywhere</span></a>
 
         <details class="nav-mobile">
-          <summary>Menu</summary>
+          <summary aria-label="Menu"></summary>
           <nav aria-label="Main">
             {% include mainmenu.html %}
           </nav>
@@ -65,27 +67,42 @@
     </div>
   </header>
 
-  <div class="page-banner{% if page.url == '/' %} page-banner-home{% endif %}">
+  {% if page.url == '/' %}
+  {% assign release = site.github.latest_release %}
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <a class="version-pill" href="{{ release.html_url }}">
+          <span class="version-tag">{{ release.tag_name }}</span>
+          <span>released {{ release.published_at | date: "%Y-%m-%d" }}</span>
+          <span class="version-more">What's new {% include icon.html name="arrow" %}</span>
+        </a>
+        <img class="hero-logo" src="{{ '/assets/images/KeeAnywhere.svg' | relative_url }}" width="64" height="64" alt="">
+        <h1 class="hero-title">{{ page.title }}</h1>
+        <p class="hero-tagline">{{ page.description }}</p>
+        <div class="hero-buttons">
+          <!-- the ZIP file has to be unpacked into a subfolder - the install page explains it and links the files -->
+          <a href="{{ '/install' | relative_url }}" class="btn btn-primary">{% include icon.html name="download" %}Install {{ release.tag_name }}</a>
+          <a href="{{ '/use/start' | relative_url }}" class="btn btn-secondary">{% include icon.html name="book" %}Documentation</a>
+        </div>
+        <p class="hero-note">Free and open source &middot; Windows and Linux &middot; Dropbox, Google Drive, OneDrive and more</p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <img class="hero-shot" src="{{ '/assets/images/KeeAnywhere_Teaser.png' | relative_url }}" width="1014" height="822" alt="KeePass with the KeeAnywhere menu entry &quot;Open from Cloud Drive&quot; and the file dialog of KeeAnywhere">
+      </div>
+    </div>
+  </section>
+  {% else %}
+  <div class="page-banner">
     <div class="container">
-      {% if page.url == '/' %}
-      <img class="banner-logo" src="{{ '/assets/images/KeeAnywhere.svg' | relative_url }}" width="96" height="96" alt="">
-      {% endif %}
       <h1 class="project-name">{{ page.title }}</h1>
       {% if page.description %}
       <p class="project-tagline">{{ page.description }}</p>
       {% endif %}
-
-      {% if page.url == '/' %}
-      <div class="banner-buttons">
-        <!-- the ZIP file has to be unpacked into a subfolder - the install page explains it and links the files -->
-        <a href="{{ '/install' | relative_url }}" class="btn btn-primary">Install {{ site.github.latest_release.tag_name }}</a>
-        <a href="{{ '/use/start' | relative_url }}" class="btn">Documentation</a>
-        <a href="{{ site.github.repository_url }}" class="btn" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-      </div>
-      <p class="banner-note">Free and open source - for Windows and Linux</p>
-      {% endif %}
     </div>
   </div>
+  {% endif %}
 
   <main id="content" class="container main-content">
     {% comment %} External links (absolute http/https) in page content open in a new tab, marked with an icon (CSS: a.external). {% endcomment %}
