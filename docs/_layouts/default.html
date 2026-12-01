@@ -72,11 +72,6 @@
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text">
-        <a class="version-pill" href="{{ '/changelog/' | append: release.tag_name | remove_first: 'v' | append: '/' | relative_url }}">
-          <span class="version-tag">{{ release.tag_name }}</span>
-          <span class="version-date">released {{ release.published_at | date: "%Y-%m-%d" }}</span>
-          <span class="version-more">What's new</span>
-        </a>
         <h1 class="hero-title">{{ page.hero_title }}</h1>
         <!-- the most characteristic thing of KeeAnywhere: a database is just a URL of the cloud storage -->
         <p class="url-field">

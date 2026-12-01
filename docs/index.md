@@ -7,6 +7,8 @@ hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, 
 
 <p class="lead">KeeAnywhere is a <a href="https://keepass.info">KeePass Password Safe</a> plugin that provides access to cloud storage providers. The main goal is to offer a simple UI while integrating deeply into KeePass - for novices, experienced and power users.</p>
 
+{% include latest-release.md %}
+
 ## What it does {#features}
 
 <ul class="feature-list">

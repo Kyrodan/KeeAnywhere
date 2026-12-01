@@ -415,8 +415,7 @@ img {
     display: none;
   }
 
-  .header-github,
-  .version-date {
+  .header-github {
     display: none;
   }
 
@@ -502,41 +501,6 @@ img {
 /* grid items may shrink below their content width (small screens) */
 .hero-inner > * {
   min-width: 0;
-}
-
-.version-pill {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 100%;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-  padding: 0.3rem 0.4rem 0.3rem 0.4rem;
-  font-size: 0.875rem;
-  color: var(--text);
-  background-color: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
-
-.version-pill:hover {
-  color: var(--text);
-  text-decoration: none;
-  border-color: var(--primary);
-}
-
-.version-pill .version-tag {
-  padding: 0.1rem 0.6rem;
-  font-weight: 700;
-  color: var(--on-primary);
-  background-color: var(--primary);
-  border-radius: 999px;
-}
-
-.version-pill .version-more {
-  padding-right: 0.5rem;
-  color: var(--link);
 }
 
 .hero-logo {
@@ -1425,6 +1389,38 @@ img {
   padding-top: 1rem;
   font-weight: 600;
   border-top: 1px solid var(--border);
+}
+
+/* ---------- Home: new in the latest version ---------- */
+
+.release-news {
+  margin: 2rem 0 2.5rem;
+  padding: 1.5rem 1.75rem;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 0.35rem solid #fb8c00;
+  border-radius: calc(var(--radius) * 2);
+}
+
+.main-content .release-news > h2 {
+  margin-top: 0;
+}
+
+.main-content .release-news h3 {
+  margin-top: 0.5rem;
+}
+
+.main-content .release-news ul {
+  padding-left: 1.25rem;
+}
+
+.main-content .release-news li {
+  margin-bottom: 0.6rem;
+}
+
+.main-content .release-meta {
+  margin: 1rem 0 0;
+  color: var(--text-muted);
 }
 
 /* ---------- Home: what it does ---------- */

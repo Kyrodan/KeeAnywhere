@@ -4,6 +4,7 @@
 #   of the installed version
 # - sections "## x.y.z (unreleased)" only with --include-unreleased (staging)
 # - links issue numbers (\#123) and GitHub user names (@name)
+# - docs/_includes/latest-release.md: "New in x.y.z" for the home page
 # Usage: python3 changelog-for-website.py CHANGELOG.md docs/changelog [--include-unreleased]
 import html
 import os
@@ -11,6 +12,8 @@ import re
 import sys
 
 source, pages = sys.argv[1], sys.argv[2]
+# the home page includes the news of the newest version from docs/_includes
+news_include = os.path.join(os.path.dirname(os.path.normpath(pages)), '_includes', 'latest-release.md')
 include_unreleased = '--include-unreleased' in sys.argv[3:]
 repository = 'https://github.com/Kyrodan/KeeAnywhere'
 
@@ -80,5 +83,19 @@ for i, v in enumerate(versions):
                  % (repository, v['version'], repository))
     with open(os.path.join(pages, v['version'] + '.md'), 'w', encoding='utf-8') as f:
         f.write(page)
+
+# Home page "New in x.y.z": the introduction of the newest version (the text before "### New/Fixed/Improved"),
+# or one line for releases without an introduction
+if newest:
+    intro = re.split(r'(?m)^### (?:New|Fixed|Improved)\s*$', newest['body'])[0].strip()
+    when = 'Released on ' + newest['date'] if released(newest) else 'Not released yet'
+    news = '<section class="release-news" markdown="1">\n\n## New in %s {#new}\n\n' % newest['version']
+    if intro:
+        news += raw(intro) + '\n'
+    news += '<p class="release-meta">%s. <a href="/changelog/%s/">All changes in %s</a></p>\n\n</section>\n' % (
+        when, newest['version'], newest['version'])
+    os.makedirs(os.path.dirname(news_include), exist_ok=True)
+    with open(news_include, 'w', encoding='utf-8') as f:
+        f.write(news)
 
 print('%d versions' % len(versions))
