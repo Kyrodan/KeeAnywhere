@@ -21,7 +21,7 @@ namespace KeeAnywhere.StorageProviders.GoogleCloudPlatform
 
         private StorageClient GetClient(AccountConfiguration account)
         {
-            return CreateClient(GoogleCredential.FromJson(account.Secret));
+            return CreateClient(CredentialFactory.FromJson<ServiceAccountCredential>(account.Secret).ToGoogleCredential());
         }
 
         // StorageClient.Create ignores the proxy settings of KeePass: use the HttpClientFactory of Google Drive, which
