@@ -1,5 +1,6 @@
 ---
-title: Known noteworthy issues
+title: Known issues
+description: Limitations you should know about
 ---
 There are some known issues:
 * Linux: some of KeePass' own message boxes may show buttons without text under Mono (the text is there, e.g. it can be copied with Ctrl+C). This is a Mono issue, not caused by KeeAnywhere.

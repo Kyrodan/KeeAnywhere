@@ -7,6 +7,42 @@
  * Breakpoint for desktop layout: 48rem (768px).
  */
 
+/* ---------- Font ---------- */
+
+/* Atkinson Hyperlegible (Braille Institute, SIL Open Font License, see assets/fonts) - designed for legibility,
+   hosted on this site: no third-party resources */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-700-italic.woff2") format("woff2");
+}
+
 /* ---------- Design tokens ---------- */
 
 /* Colors derived from the logo: blue #3E9EF8, orange #FB8C00 */
@@ -111,7 +147,8 @@ html {
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size-adjust: from-font;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--text);
@@ -512,7 +549,7 @@ img {
 .hero-title {
   margin: 0;
   font-size: 2.3rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--heading);
@@ -660,7 +697,7 @@ img {
 .project-name {
   margin: 0;
   font-size: 1.8rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--heading);
@@ -706,11 +743,11 @@ img {
 }
 
 .main-content h2 {
-  font-size: 1.3rem;
+  font-size: 1.5rem;
 }
 
 .main-content h3 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 
 .main-content > :first-child,
@@ -881,10 +918,8 @@ img {
 
   .toc-title {
     padding: 0 0.75rem 0.5rem;
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
     color: var(--text-muted);
   }
 
@@ -923,10 +958,8 @@ img {
 
 .footer-col h2 {
   margin: 0 0 0.5rem;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--text);
 }
 
@@ -1175,14 +1208,13 @@ img {
   border-color: var(--primary);
 }
 
+/* "Recommended": the orange of the logo marks the recommended way */
 .tab-badge {
-  padding: 0.05rem 0.45rem;
-  font-size: 0.7rem;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #1d5c2e;
-  background-color: #d6f2dc;
+  color: #5a2e00;
+  background-color: #ffd9a8;
   border-radius: 999px;
 }
 
@@ -1303,6 +1335,119 @@ img {
   padding-top: 1rem;
   font-weight: 600;
   border-top: 1px solid var(--border);
+}
+
+/* ---------- Home: what it does ---------- */
+
+.main-content .feature-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 2.5rem;
+  margin: 1.25rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list li {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+}
+
+.feature-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.35rem;
+  color: var(--primary);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.main-content .feature-list h3 {
+  margin: 0.2rem 0 0.3rem;
+}
+
+.main-content .feature-list p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.provider-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 2.5rem;
+}
+
+.main-content .provider-columns h3 {
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .main-content .feature-list,
+  .provider-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Documentation: readable line length, table of contents ---------- */
+
+.docs-content > p,
+.docs-content > ul,
+.docs-content > ol,
+.docs-content > .callout,
+.docs-content > blockquote {
+  max-width: 44rem;
+}
+
+.page-toc {
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.25rem;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+}
+
+.main-content .page-toc p {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+
+.main-content .page-toc ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.main-content .page-toc li {
+  margin-bottom: 0.15rem;
+}
+
+.main-content .page-toc ul ul {
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- Donate ---------- */
+
+.donate-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.main-content .donate-option h3 {
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .donate-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ---------- Documentation pages ---------- */

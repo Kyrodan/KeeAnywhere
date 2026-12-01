@@ -1,8 +1,7 @@
 ---
 title: Documentation
+description: Everything you need to use KeeAnywhere
 ---
-Everything you need to use KeeAnywhere - from the first account to automatic backups.
-
 <div class="cards cards-3" markdown="1">
 
 <div class="card" markdown="1">

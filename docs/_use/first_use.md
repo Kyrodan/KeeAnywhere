@@ -1,11 +1,14 @@
 ---
 title: First use
+description: Add an account and open your first database
 ---
-# Add Account
-The first time you use the plugin you will be asked to add your cloud account. Go to `Tools - KeeAnywhere Settings...`. In this dialog click on `Add...` and choose your cloud provider from the drop-down list. Follow the instructions on the screen until the creation dialog closes automatically. A new Account should now have been created in the accounts list.
+After [installing KeeAnywhere](/install), connect your cloud storage once - then open and save databases like local files.
 
-# Open Database from Cloud Drive
-After adding your first account, you can choose your Database from your cloud storage: click on `File - Open from Cloud Drive...`. In this dialog browse through your cloud drives and select your database to open. 
+1. **Add an account:** go to `Tools - KeeAnywhere Settings...`, click `Add...` and choose your cloud storage. Sign in when the browser opens and allow access. The new account then appears in the list.
+2. **Open a database:** click `File - Open - Open from Cloud Drive...`, choose the account, browse to your database and click `OK`.
+3. **Save as usual:** KeePass saves the database directly to your cloud storage. To store a new or local database in the cloud, use `File - Save As - Save to Cloud Drive...`.
+{: .steps}
 
-# Using a Proxy
-KeeAnywhere supports KeePass's Proxy settings. Go to `Tools - Options...`, select `Advanced` tab and click on `Proxy...` in the lower right corner. Here you can set your proxy settings which are also used by KeeAnywhere.
+KeePass remembers the database in its list of recently used files, so next time it's just `File - Open Recent`.
+
+Behind a proxy? See [Using a proxy](advanced_topics#using-a-proxy). Questions per cloud storage: [FAQ](faq).
