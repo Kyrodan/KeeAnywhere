@@ -1,14 +1,23 @@
 ## 2.4.0 (unreleased)
 
-**The biggest KeeAnywhere release so far:** more than twice as many changes as any release before - Linux support, new account types and options, many fixes from a code review, verifiable downloads and a rebranding with a new logo.
+### Modernized. More compatible. Better maintained.
 
-**Linux support (\#18):** KeeAnywhere now runs on Linux with Mono - the ZIP file (DLL version) with the official portable KeePass, and the PLGX file with the KeePass packages of Linux distributions. Box is available on Linux again. Many thanks to everyone who reported, analyzed and tested in \#18 over the years - especially @vossim (analysis and \#434), @tburba and @Idah00 (testing).
+The biggest KeeAnywhere release ever - more than twice as many changes as any release before.
 
-**Code review (\#532):** the code of KeeAnywhere was reviewed for bugs and security issues, and 31 of the 32 findings were fixed (the remaining one only affects users of versions before 1.3.0). Among them were cases of data loss - accounts lost after a read error of the account configuration, changes saved offline never uploaded, an interrupted save overwriting a newer version - and a missing check of the authorization response (Box, HiDrive). Unit tests now check parts of the logic with every build.
+- 🐧 **Linux support**\
+  The most requested feature since 2016 has finally arrived: KeeAnywhere now runs on Linux with Mono, with the official portable KeePass as well as with the KeePass packages of Linux distributions. Many thanks to everyone who reported, analyzed and tested over the years - especially @vossim, @tburba and @Idah00.
 
-**Verifiable downloads (\#511):** all release files are built by GitHub Actions directly from the source code of this repository and have a build provenance attestation. Releases are immutable - their files can't be changed after publishing. How to verify a download is described in [Installation](https://keeanywhere.de/install#verify).
+- 🛡️ **Reliability and security**\
+  A thorough code review (\#532) fixed 31 of 32 findings, including several cases of data loss. Unit tests now check the logic with every build, and 24 unused libraries are gone.
 
-**New recommended installation:** starting with this version, the ZIP file (DLL version) is the recommended way to install KeeAnywhere, as recommended by KeePass for security reasons. Switching is optional - the PLGX file is still available and keeps working (e.g. needed for KeePass packages of Linux distributions). How to switch from the PLGX file to the ZIP file is described in [Updating](https://keeanywhere.de/install#updating). Chocolatey: close KeePass before updating - the package switches to the DLL version automatically.
+- 🔏 **Release integrity**\
+  Every release file is built by GitHub Actions directly from the source code and comes with a build provenance attestation - and releases are immutable. [How to verify a download](https://keeanywhere.de/install#verify)
+
+- 🎨 **Rebranding**\
+  A fresh logo of its own: a padlock with a cloud.
+
+- 📦 **New recommended installation**\
+  The ZIP file (DLL version) is now the recommended way to install KeeAnywhere, as recommended by KeePass. The PLGX file keeps working - [Updating](https://keeanywhere.de/install#updating) shows how to switch. Chocolatey switches automatically (close KeePass before updating).
 
 ### New
 
