@@ -1410,8 +1410,10 @@ img {
   margin-top: 0.5rem;
 }
 
+/* the symbols of the CHANGELOG introduction are the markers */
 .main-content .release-news ul {
-  padding-left: 1.25rem;
+  padding-left: 0;
+  list-style: none;
 }
 
 .main-content .release-news li {

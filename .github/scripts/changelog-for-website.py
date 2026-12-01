@@ -19,6 +19,8 @@ repository = 'https://github.com/Kyrodan/KeeAnywhere'
 
 
 def links(text):
+    # links to this website are internal: relative, same tab, and on staging they stay on staging
+    text = text.replace('](https://keeanywhere.de/', '](/')
     # line break with a backslash at the end of a line (GitHub) is two spaces in kramdown
     text = re.sub(r'\\\n', '  \n', text)
     text = re.sub(r'\\#(\d+)', r'[#\1](' + repository + r'/issues/\1)', text)
