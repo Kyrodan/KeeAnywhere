@@ -46,6 +46,7 @@
 - \#532 Saving: after a timeout set with the connection property `Timeout`, KeePass reported an error but the upload continued in the background - when saving again, the older version could overwrite the newer one. Saving waits for the upload now (still at most 5 minutes per request); `Timeout` applies to opening only
 - \#532 Backup: local backups of databases with the same name in different cloud folders (e.g. `Work/Passwords.kdbx` and `Home/Passwords.kdbx`) overwrote each other - the local backup folder contains the cloud folders now. Older backups stay in the account's folder
 - \#532 Proxy: Google Drive and Google Cloud Storage ignored the proxy settings of KeePass; changed proxy settings applied to OneDrive only after restarting KeePass
+- \#532 OneDrive: files in the root folder with a name like `a%20b.kdbx` could not be opened
 - Google Cloud Storage: the dialog to select the key file could appear behind the account dialog
 
 ### Improved
