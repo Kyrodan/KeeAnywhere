@@ -265,7 +265,7 @@ namespace KeeAnywhere.Forms
 
         private void OnWhatsNew(object sender, EventArgs e)
         {
-            m_uiService.ShowChangelog();
+            m_uiService.ShowChangelog(false);
         }
 
         private void OnReportBug(object sender, EventArgs e)
