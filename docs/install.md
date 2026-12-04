@@ -183,9 +183,9 @@ If KeePass reports an error or KeeAnywhere is missing, see [Troubleshooting](/us
 
 # Verify a download {#verify}
 {% if before_240 %}
-<div class="callout" markdown="1">
-**Available starting with version 2.4.0, which isn't released yet.** The files of the current version {{ release.tag_name }} can't be verified this way.
-</div>
+<div class="coming-soon" markdown="1">
+<p class="coming-soon-label"><strong>Coming in 2.4.0</strong> <span>Downloads can be verified starting with the next version.</span> <a href="/changelog/2.4.0/">What's coming in 2.4.0</a></p>
+<div class="coming-soon-content" inert markdown="1">
 {% endif %}
 Starting with version 2.4.0, the release files (PLGX, ZIP and Chocolatey package) have a [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations): it proves that a file was built unmodified from this repository by its release workflow. To check a downloaded file, use the [GitHub CLI](https://cli.github.com/):
 
@@ -200,3 +200,7 @@ gh release verify-asset v2.4.0 KeeAnywhere-2.4.0.zip --repo Kyrodan/KeeAnywhere
 ```
 
 _Remarks:_ The first check proves how the file was built (by the release workflow from the source code of this repository), the second that it wasn't replaced after it was published. Neither proves that the code is free of bugs.
+{% if before_240 %}
+</div>
+</div>
+{% endif %}
