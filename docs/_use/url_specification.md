@@ -1,34 +1,31 @@
 ---
-title: URL Specification
+title: URL specification
+description: How KeeAnywhere URLs are built
 ---
-KeeAnywhere URL's follow this specification:
+Every database in your cloud storage has a URL. You see it in the file dialog of KeeAnywhere, and you can use it everywhere KeePass accepts a URL - e.g. `File - Open - Open URL...`, synchronization, triggers or the command line.
 
-`{provider}:///{accountname}/{path_to_database}` 
+```
+{provider}:///{account name}/{path to the database}
+```
 
-Valid values for `{provider}` are:
-* azureblob
-* azurefile
-* s3
-* box
-* dropbox
-* dropbox-r
-* gdrive
-* gdrive-r
-* gs
-* hidrive
-* onedrive
-* onedrive-r
+* `{account name}` is the name of the account in `Tools - KeeAnywhere Settings`.
+* `{path to the database}` is the path of the database within the account, with `/` between folders.
 
-The `{accountname}` is the name of the account you can see in `KeeAnywhere Settings` account list.
+| Cloud storage | Provider | Example |
+|---|---|---|
+| Azure Blob Storage | `azureblob` | `azureblob:///My Azure/container/Passwords.kdbx` |
+| Azure File Storage | `azurefile` | `azurefile:///My Azure/share/Passwords.kdbx` |
+| Box | `box` | `box:///Work/KeePass/Passwords.kdbx` |
+| Dropbox | `dropbox` | `dropbox:///Private/KeePass/Passwords.kdbx` |
+| Dropbox (restricted) | `dropbox-r` | `dropbox-r:///Private/Passwords.kdbx` |
+| Google Cloud Storage | `gs` | `gs:///My Project/bucket/Passwords.kdbx` |
+| Google Drive | `gdrive` | `gdrive:///Me/KeePass/Passwords.kdbx` |
+| Google Drive (restricted) | `gdrive-r` | `gdrive-r:///Me/Passwords.kdbx` |
+| HiDrive | `hidrive` | `hidrive:///Family/users/me/Passwords.kdbx` |
+| OneDrive | `onedrive` | `onedrive:///Account/KeePass/Passwords.kdbx` |
+| OneDrive (restricted) | `onedrive-r` | `onedrive-r:///Account/Passwords.kdbx` |
+| S3 Object Storage | `s3` | `s3:///Work/my-bucket/Passwords.kdbx` |
 
-The `{path_to_database}` specifies the relative path to your database within your account. It follows regular path syntax.
-
-*Remarks:*
-* For S3 Object Storage the first path part is the bucket name. You can see all buckets, but you can only access the buckets within the region you selected during account creation.
-* For Dropbox Restricted, the path is relative to the Apps/KeeAnywhere folder.  If your database file is located in Dropbox/Apps/KeeAnywhere/mydb.kdbx, your URL would be `dropbox-r:///{accountname}/mydb.kdbx`
-* For OneDrive Restricted, the path is relative to the Apps/KeeAnywhere folder as well: `onedrive-r:///{accountname}/mydb.kdbx`
-
-
-
-
-
+_Remarks:_
+* S3 Object Storage: the first part of the path is the bucket. You can see all buckets, but only access the buckets within the region you selected when adding the account.
+* Dropbox (restricted) and OneDrive (restricted): the path is relative to the folder `Apps/KeeAnywhere`. A database in `Dropbox/Apps/KeeAnywhere/mydb.kdbx` has the URL `dropbox-r:///{account name}/mydb.kdbx`.

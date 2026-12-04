@@ -1,0 +1,49 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <a class="brand-footer" href="{{ '/' | relative_url }}">
+          <img src="{{ '/assets/images/KeeAnywhere.svg' | relative_url }}" width="28" height="28" alt="">
+          <span>{{ site.title }}</span>
+        </a>
+        <p>{{ site.description }}</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Use">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="{{ '/install' | relative_url }}">Install</a></li>
+          <li><a href="{{ '/use/start' | relative_url }}">Documentation</a></li>
+          <li><a href="{{ '/use/faq' | relative_url }}">FAQ</a></li>
+          <li><a href="{{ '/changelog/' | relative_url }}">Changelog</a></li>
+          <li><a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.repository_url }}/security/policy">Security policy</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Get involved">
+        <h2>Get involved</h2>
+        <ul>
+          <li><a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.repository_url }}">GitHub</a></li>
+          <li><a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.issues_url }}/new/choose">Report a bug</a></li>
+          <li><a href="{{ '/contribute' | relative_url }}">Contribute</a></li>
+          <li><a href="{{ '/donate' | relative_url }}">Donate</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Legal">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="{{ '/privacy' | relative_url }}">Privacy</a></li>
+          <li><a href="{{ '/terms' | relative_url }}">Terms of Use</a></li>
+          <li><a class="external" target="_blank" rel="noopener noreferrer" href="https://daniel-boelts.de/imprint">Imprint</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Made by <a class="external" target="_blank" rel="noopener noreferrer me" href="https://daniel-boelts.de">Daniel Bölts</a> (Kyrodan{% if site.mastodon.url %}, <a class="external" target="_blank" rel="noopener noreferrer me" href="{{ site.mastodon.url }}">on Mastodon</a>{% endif %}). This is a private non-commercial web site without cookies, tracking or external resources. It is provided for information purposes only.</span>
+      <span>The source code is licensed under the <a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.repository_url }}/blob/master/LICENSE">MIT license</a>, the logo under <a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.repository_url }}/blob/master/branding/README.md#license">CC BY 4.0</a>.</span>
+      <span>All product names and trademarks are the property of their respective owners. See <a href="{{ '/terms#trademarks' | relative_url }}">Terms of Use</a>.</span>
+    </div>
+  </div>
+</footer>

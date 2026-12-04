@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="docs">
-  <aside class="docs-sidebar" aria-label="Usage guide">
+  <aside class="docs-sidebar" aria-label="Documentation">
     <nav class="toc">
       <div class="toc-title">Contents</div>
       {% include usetoc.html %}
@@ -16,5 +16,7 @@ layout: default
     </details>
 
     {{ content }}
+
+    <p class="page-meta">Something wrong or outdated? <a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.repository_url }}/edit/master/docs/{{ page.path }}">Edit this page on GitHub</a>. Problem with KeeAnywhere? <a class="external" target="_blank" rel="noopener noreferrer" href="{{ site.github.issues_url }}/new/choose">Report a bug</a></p>
   </div>
 </div>

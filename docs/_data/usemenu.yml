@@ -1,14 +1,14 @@
-- title: Start
+- title: Overview
   url: /use/start
-- title: First Use
+- title: First use
   url: /use/first_use
-- title: Advanced Topics
+- title: Advanced topics
   url: /use/advanced_topics
 - title: FAQ
   url: /use/faq
 - title: Troubleshooting
   url: /use/troubleshooting
-- title: Known Issues
+- title: Known issues
   url: /use/known_issues
-- title: URL Specification
+- title: URL specification
   url: /use/url_specification

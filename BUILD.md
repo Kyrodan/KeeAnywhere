@@ -71,6 +71,25 @@ It builds KeeAnywhere, starts the KeePass from *lib* with Mono in WSL (windows s
 * *-Cleanup* wipes the KeePass PluginCache in WSL (*~/.local/share/KeePass/PluginCache*), *-Reset* deletes *~/keeanywhere-test* first.
 * If the web browser can't be opened in WSL (no *xdg-utils*), KeeAnywhere copies the authorization URL to the clipboard - paste it into a browser on Windows.
 
+# Website
+The website [keeanywhere.de](https://keeanywhere.de) is the Jekyll site in *docs/*. *.github\workflows\jekyll-gh-pages.yml* publishes it on every push to master that changes *docs/*, and *website-after-release.yml* rebuilds it when a release is published (the Install button and the install page show the latest release). Documentation for an unreleased version can be merged before its release if it says "starting with version x.y.z" or is shown only until the release (see *docs/install.md*: `before_240`).
+
+* No third-party resources: no external scripts, fonts, images or tracking. *docs/assets/js/site.js* (theme toggle, tabs, copy buttons) is optional - every page works without JavaScript.
+* Tabs (e.g. installation methods): `<div data-tabs>` with panels `<section class="tab-panel" id="..." data-tab-title="..." markdown="1">`. The id is the anchor (e.g. */install#linux*); without JavaScript the panels are shown one below the other.
+* Numbered steps: an ordered list followed by `{: .steps}`. Notes: `<div class="callout" markdown="1">` (`callout-warning` for warnings). Cards: `<div class="cards" markdown="1">` with `<div class="card" markdown="1">`.
+* Changelog: one page per version (e.g. */changelog/2.4.0/*) with "Other versions" and previous/next, created from *CHANGELOG.md* by *.github\scripts\changelog-for-website.py* when the website is built (issue numbers and user names linked). */changelog/* redirects to the newest released version. An unreleased version (*## x.y.z (unreleased)*) gets a page "Not released yet". The home page shows "New in x.y.z" (unreleased: "Coming in x.y.z") with the introduction of the newest version that has one (*docs/_includes/latest-release.md*, a placeholder in the repository); KeeAnywhere opens the page of the installed version after an update.
+* Mastodon: set `mastodon.url` and `mastodon.creator` in *docs/_config.yml* (see the comment there).
+* Link preview image and icons: created from *branding/* (see *branding/README.md*).
+
+## Staging (staging.keeanywhere.de)
+*.github\workflows\docs-staging.yml* builds the website of a branch with staging settings (note on every page, `noindex`, *robots.txt* disallows everything) and publishes it to [staging.keeanywhere.de](https://staging.keeanywhere.de). It runs on every push to a branch *docs-...* that changes *docs/*, or manually (Actions - Website staging - Run workflow - choose the branch). Without the secret it only builds the website, which checks that Jekyll can build it.
+
+One-time setup:
+1. Create the public repository *Kyrodan/keeanywhere-staging* (with a README, so it isn't empty).
+2. DNS of keeanywhere.de: `staging` as CNAME to `kyrodan.github.io`.
+3. Create an SSH key pair without passphrase (e.g. `ssh-keygen -t ed25519 -N "" -f staging_key`). Add the public key in *keeanywhere-staging* as deploy key with write access (Settings - Deploy keys), save the private key in this repository as secret **STAGING_DEPLOY_KEY** and delete the local files.
+4. Run the workflow once, then in *keeanywhere-staging*: Settings - Pages - Deploy from a branch: *gh-pages* / root, custom domain *staging.keeanywhere.de*, Enforce HTTPS (as soon as the certificate is there).
+
 # Prepare new release
 Each released version is tagged with a version tag: this tag follows [Semantic Versioning](http://semver.org/).
 When preparing for a new release the last steps is to change the version informations (e.g. 0.1.0-alpha):

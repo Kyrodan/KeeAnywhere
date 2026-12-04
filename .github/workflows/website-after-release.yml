@@ -1,0 +1,21 @@
+# Rebuilds the website (keeanywhere.de) when a release is published: the Install button, the install page and
+# the "isn't released yet" hints use the latest release (site.github.latest_release), which is read only when
+# the website is built. Pre-releases don't change the latest release.
+name: Website after release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  actions: write
+
+jobs:
+  rebuild:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build and deploy the website from the default branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run jekyll-gh-pages.yml --repo "${{ github.repository }}" --ref "${{ github.event.repository.default_branch }}"

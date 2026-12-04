@@ -2,11 +2,13 @@
 title: Terms of Use
 description: The terms for using KeeAnywhere
 ---
-*Last updated: 2026-11-27*
+*Last updated: 2026-12-01*
 
 ## License
 
 KeeAnywhere is free and open source software, released under the [MIT License](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE). You can use it free of any costs or license fees. In case of doubt, the MIT License applies.
+
+The KeeAnywhere logo is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://github.com/Kyrodan/KeeAnywhere/blob/master/branding/README.md#license). You may use it to refer to KeeAnywhere, but not for forks or other products in a way that could make them look like KeeAnywhere or as endorsed by KeeAnywhere.
 
 ## No Warranty
 

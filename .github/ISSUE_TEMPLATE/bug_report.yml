@@ -93,7 +93,7 @@ body:
     id: os-version
     attributes:
       label: Operating system
-      placeholder: e.g. Windows 11 24H2
+      placeholder: e.g. Windows 11 24H2, or Ubuntu 24.04 with Mono 6.12 (PLGX file)
     validations:
       required: true
 

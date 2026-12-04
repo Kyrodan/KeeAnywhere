@@ -23,6 +23,17 @@ url: "https://keeanywhere.de" # the base hostname & protocol for your site, e.g.
 github_username:  kyrodan
 repository: Kyrodan/KeeAnywhere
 
+# Mastodon (optional, empty = off):
+# - url: profile URL, linked with rel="me" - Mastodon then verifies the website link in the profile
+# - creator: handle like @name@instance - Mastodon shows it as author of shared links (the domain
+#   keeanywhere.de must also be allowed in the profile settings under "Author attribution")
+mastodon:
+  url: https://mastodon.social/@kyrodan
+  creator: "@kyrodan@mastodon.social"
+
+# true only in the staging build (staging.keeanywhere.de, see BUILD.md): noindex and a visible note
+staging: false
+
 collections:
   use:
     output: true
@@ -40,7 +51,7 @@ defaults:
       type: "use"
     values:
       layout: "usage"
-      description: Usage Guide
+      description: Documentation
   - scope:
       path: ""
     values:
@@ -50,10 +61,17 @@ defaults:
 
 # Build settings
 markdown: kramdown
+kramdown:
+  # "On this page" lists sections and their subsections
+  toc_levels: "2..3"
 plugins:
 #  - jekyll-feed
   - jekyll-sitemap
   - jekyll-redirect-from
+
+# Folders starting with a dot are skipped by default: security.txt (RFC 9116)
+include:
+- .well-known
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
@@ -67,3 +85,4 @@ exclude:
 - vendor/gems/
 - vendor/ruby/
 - CNAME
+- CLAUDE.md
