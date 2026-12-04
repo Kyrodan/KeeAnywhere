@@ -51,6 +51,6 @@ hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, 
 <div markdown="1">
 **Made by Daniel Bölts (Kyrodan).** I started KeeAnywhere in 2015 because I wanted my KeePass database in the cloud without a sync client. I develop it in my spare time: it's actively maintained, but there are no guaranteed response times or release dates. If I can't maintain KeeAnywhere anymore, I'll say so here.
 
-More about me and my projects: <a class="external" target="_blank" rel="me noopener noreferrer" href="https://daniel-boelts.de">daniel-boelts.de</a> and [GitHub](https://github.com/Kyrodan).
+More about me and my projects: <a class="external" target="_blank" rel="me noopener noreferrer" href="https://daniel-boelts.de">daniel-boelts.de</a>{% if site.mastodon.url %}, [GitHub](https://github.com/Kyrodan) and <a class="external" target="_blank" rel="me noopener noreferrer" href="{{ site.mastodon.url }}">Mastodon</a>{% else %} and [GitHub](https://github.com/Kyrodan){% endif %}.
 </div>
 </div>
