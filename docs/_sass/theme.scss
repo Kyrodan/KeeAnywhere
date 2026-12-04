@@ -1244,6 +1244,52 @@ img {
   margin-bottom: 0;
 }
 
+/* ---------- Coming soon: content of an unreleased version, blurred (install page, Linux) ---------- */
+
+.coming-soon {
+  position: relative;
+}
+
+.coming-soon-content {
+  filter: blur(5px);
+  opacity: 0.6;
+  user-select: none;
+  pointer-events: none;
+}
+
+.main-content .coming-soon-label {
+  position: absolute;
+  z-index: 1;
+  top: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+  box-shadow: 0 0.5rem 2rem var(--shot-shadow);
+}
+
+.coming-soon-label strong {
+  display: inline-block;
+  padding: 0.15rem 0.8rem;
+  color: var(--on-primary);
+  background-color: var(--primary);
+  border-radius: 999px;
+}
+
+.coming-soon-label span {
+  color: var(--text-muted);
+}
+
 /* ---------- Copy buttons (see site.js) ---------- */
 
 .has-copy {

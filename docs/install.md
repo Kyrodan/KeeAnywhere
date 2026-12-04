@@ -106,13 +106,12 @@ For custom KeePass builds. KeePass compiles the PLGX file itself at the next sta
 <section class="tab-panel" id="linux" data-tab-title="Linux" data-platform="linux" markdown="1">
 
 ## Linux {#linux-heading}
-
-KeeAnywhere runs on Linux with [Mono](https://www.mono-project.com/). **You need:** Mono (e.g. the package `mono-complete`), KeePass 2.62 or newer and - for adding accounts - a web browser that can be opened via `xdg-open` (package `xdg-utils`; otherwise KeeAnywhere copies the authorization URL to the clipboard). Then choose your KeePass - use only one variant:
 {% if before_240 %}
-<div class="callout callout-warning" markdown="1">
-**Linux is supported starting with version 2.4.0, which isn't released yet.** The current version {{ release.tag_name }} runs on Windows only. See what's [coming in 2.4.0](/changelog/2.4.0/).
-</div>
+<div class="coming-soon" markdown="1">
+<p class="coming-soon-label"><strong>Coming in 2.4.0</strong> <span>Linux is supported starting with the next version.</span> <a href="/changelog/2.4.0/">What's coming in 2.4.0</a></p>
+<div class="coming-soon-content" inert markdown="1">
 {% endif %}
+KeeAnywhere runs on Linux with [Mono](https://www.mono-project.com/). **You need:** Mono (e.g. the package `mono-complete`), KeePass 2.62 or newer and - for adding accounts - a web browser that can be opened via `xdg-open` (package `xdg-utils`; otherwise KeeAnywhere copies the authorization URL to the clipboard). Then choose your KeePass - use only one variant:
 
 <div class="tabs tabs-channel" data-tabs data-tabs-label="Installation on Linux" markdown="1">
 
@@ -151,6 +150,10 @@ E.g. `keepass2`. Some distributions ship an older KeePass (e.g. Ubuntu 24.04: 2.
 </div>
 
 KeePass' plugin cache on Linux is the folder `~/.local/share/KeePass/PluginCache`.
+{% if before_240 %}
+</div>
+</div>
+{% endif %}
 
 </section>
 
