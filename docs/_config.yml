@@ -28,8 +28,8 @@ repository: Kyrodan/KeeAnywhere
 # - creator: handle like @name@instance - Mastodon shows it as author of shared links (the domain
 #   keeanywhere.de must also be allowed in the profile settings under "Author attribution")
 mastodon:
-  url:
-  creator:
+  url: https://mastodon.social/@kyrodan
+  creator: "@kyrodan@mastodon.social"
 
 # true only in the staging build (staging.keeanywhere.de, see BUILD.md): noindex and a visible note
 staging: false
