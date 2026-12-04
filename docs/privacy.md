@@ -2,7 +2,14 @@
 title: Privacy Statement
 description: Your privacy is respected!
 ---
-*Last updated: 2026-11-28*
+*Last updated: 2026-12-04*
+
+This statement has two parts:
+
+* [The KeeAnywhere Plugin](#plugin) - the plugin in your KeePass, and how it handles your cloud storage data.
+* [This Website](#website) - the website keeanywhere.de you are reading.
+
+# The KeeAnywhere Plugin {#plugin}
 
 ## Data Usage, Advertisements, Costs
 KeeAnywhere and me - the author - respects your privacy. I do not collect, store, transmit or use any of your data. KeeAnywhere is free from advertisements. You can use KeeAnywhere free of any costs or license fees.
@@ -85,3 +92,37 @@ Google user data is handled as described in [Your Data in Cloud Storage](#your-d
 ### Limited Use
 
 KeeAnywhere's use and transfer of information received from Google APIs to any other app will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+
+# This Website {#website}
+
+This part covers the website keeanywhere.de. For the plugin see [The KeeAnywhere Plugin](#plugin).
+
+## Controller
+
+Daniel Bölts - the contact details are in the [imprint](https://daniel-boelts.de/imprint). Please use them for questions and requests about your data.
+
+## Hosting and Server Logs
+
+This website is hosted on [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection), a service of GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. When you open a page, your browser connects to GitHub's servers. According to GitHub, the IP address of every visitor is logged and stored for security purposes. I have no access to these logs and receive no statistics about visitors.
+
+GitHub may process this data in the USA. GitHub is certified under the EU-U.S. Data Privacy Framework. Details: [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+The legal basis is Art. 6 (1) (f) GDPR: my legitimate interest in providing this website securely and reliably.
+
+## No Cookies, No Tracking
+
+This website uses no cookies, no analytics or tracking, no advertisements and no embedded content of third parties. All files, including the font, are delivered from keeanywhere.de itself.
+
+## Stored in Your Browser
+
+If you choose light or dark mode with the theme toggle, your choice is stored in your browser (`localStorage`, entry `theme`) so the next page uses it as well. It is never transmitted. To remove it, switch back to automatic or delete the site data of keeanywhere.de in your browser. This storage is strictly necessary for the function you requested (Section 25 (2) no. 2 TDDDG).
+
+## Links to Other Websites
+
+Links to other websites (e.g. GitHub, keepass.info or your cloud provider) are marked with an arrow and open in a new tab. Once you follow such a link, the privacy policy of that website applies.
+
+## Your Rights
+
+Under the GDPR you have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20), and the right to object to processing based on legitimate interests (Art. 21). You also have the right to lodge a complaint with a supervisory authority (Art. 77), e.g. in the EU member state where you live.
+
+I don't store any personal data of visitors of this website myself. The server logs are kept by GitHub - you can also contact GitHub directly as described in its privacy statement.

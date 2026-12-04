@@ -69,6 +69,10 @@ plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
 
+# Folders starting with a dot are skipped by default: security.txt (RFC 9116)
+include:
+- .well-known
+
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
 # to override the default setting.
