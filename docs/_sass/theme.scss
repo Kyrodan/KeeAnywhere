@@ -644,7 +644,8 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .hero-shot {
+  .hero-shot,
+  .coming-soon-content {
     transition: none;
   }
 }
@@ -1252,6 +1253,7 @@ img {
 
 .coming-soon-content {
   filter: blur(5px);
+  transition: filter 0.3s, opacity 0.3s;
   opacity: 0.6;
   user-select: none;
   pointer-events: none;
@@ -1288,6 +1290,42 @@ img {
 
 .coming-soon-label span {
   color: var(--text-muted);
+}
+
+.coming-soon-reveal {
+  min-height: 2.2rem;
+  margin-top: 0.5rem;
+  padding: 0.3rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* after "Show preview" (site.js): content readable, the label is a note above it */
+.coming-soon.is-revealed .coming-soon-content {
+  filter: none;
+  opacity: 1;
+  user-select: auto;
+  pointer-events: auto;
+}
+
+.main-content .coming-soon.is-revealed .coming-soon-label {
+  position: static;
+  transform: none;
+  width: auto;
+  max-width: none;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  text-align: left;
+  background-color: var(--bg-soft);
+  box-shadow: none;
+}
+
+.coming-soon-content:focus {
+  outline: none;
 }
 
 /* ---------- Copy buttons (see site.js) ---------- */

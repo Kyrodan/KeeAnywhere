@@ -4,6 +4,7 @@
  * - theme toggle (automatic -> light -> dark), stored only in this browser (localStorage)
  * - tabs for sections marked with data-tabs (e.g. the installation methods), linked with the URL hash
  * - "Copy" buttons for code blocks
+ * - "Show preview" for sections of an unreleased version (.coming-soon), which are blurred otherwise
  */
 (function () {
   'use strict';
@@ -179,6 +180,29 @@
     });
   }
 
+  /* ---------- Coming soon: "Show preview" removes the blur, the label stays as a note above ---------- */
+  function initComingSoon() {
+    var sections = document.querySelectorAll('.coming-soon');
+    Array.prototype.forEach.call(sections, function (section) {
+      var label = section.querySelector('.coming-soon-label');
+      var content = section.querySelector('.coming-soon-content');
+      if (!label || !content) return;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-secondary coming-soon-reveal';
+      button.textContent = 'Show preview';
+      button.addEventListener('click', function () {
+        content.removeAttribute('inert');
+        section.classList.add('is-revealed');
+        button.remove();
+        // keyboard users continue in the content (the button is gone)
+        content.setAttribute('tabindex', '-1');
+        content.focus({ preventScroll: true });
+      });
+      label.appendChild(button);
+    });
+  }
+
   /* ---------- Example URL in the hero: shows other providers (the only automatic motion on the site) ---------- */
   function initUrlCycle() {
     var el = document.querySelector('[data-url-cycle]');
@@ -221,4 +245,5 @@
   initDropdowns();
   initTabs();
   initCopyButtons();
+  initComingSoon();
 })();
