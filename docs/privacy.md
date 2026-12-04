@@ -10,6 +10,7 @@ This statement has two parts:
 * [This Website](#website) - the website keeanywhere.de you are reading.
 
 # The KeeAnywhere Plugin {#plugin}
+{: .part}
 
 ## Data Usage, Advertisements, Costs
 KeeAnywhere and me - the author - respects your privacy. I do not collect, store, transmit or use any of your data. KeeAnywhere is free from advertisements. You can use KeeAnywhere free of any costs or license fees.
@@ -94,6 +95,7 @@ Google user data is handled as described in [Your Data in Cloud Storage](#your-d
 KeeAnywhere's use and transfer of information received from Google APIs to any other app will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
 # This Website {#website}
+{: .part}
 
 This part covers the website keeanywhere.de. For the plugin see [The KeeAnywhere Plugin](#plugin).
 

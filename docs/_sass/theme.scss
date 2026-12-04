@@ -715,6 +715,14 @@ img {
   font-size: 1.15rem;
 }
 
+/* main part of a page with several parts (e.g. privacy: plugin / website): {: .part} */
+.main-content h1.part {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  font-size: 2rem;
+  border-top: 2px solid var(--border);
+}
+
 .main-content > :first-child,
 .docs-content > :first-child,
 .docs-content > .toc-mobile + * {
