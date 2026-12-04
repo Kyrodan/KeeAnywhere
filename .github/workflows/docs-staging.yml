@@ -33,8 +33,8 @@ jobs:
           sed -i -E "s|^url: .*|url: \"https://${STAGING_DOMAIN}\"|; s|^staging: false|staging: true|" docs/_config.yml
           grep -E '^(url|staging):' docs/_config.yml
 
-      - name: Changelog page (including the unreleased version)
-        run: python3 .github/scripts/changelog-for-website.py CHANGELOG.md docs/changelog --include-unreleased
+      - name: Changelog page
+        run: python3 .github/scripts/changelog-for-website.py CHANGELOG.md docs/changelog
 
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1

@@ -6,6 +6,11 @@ redirect_from: /use/installation.html
 {% assign release = site.github.latest_release %}
 {% assign plgx = release.assets | where_exp: "asset", "asset.name contains '.plgx'" | first %}
 {% assign zip = release.assets | where_exp: "asset", "asset.name contains '.zip'" | first %}
+{% comment %} Until 2.4.0 is released, Linux and the verification are announced only (hints disappear automatically) {% endcomment %}
+{% assign version = release.tag_name | remove_first: "v" | split: "." %}
+{% assign major = version[0] | plus: 0 %}
+{% assign minor = version[1] | plus: 0 %}
+{% if major < 2 or major == 2 and minor < 4 %}{% assign before_240 = true %}{% endif %}
 The latest version is **{{ release.tag_name }}** ([release page]({{ release.html_url }}), the SHA256 checksum is shown next to each file).
 
 # Choose your operating system {#choose}
@@ -103,6 +108,11 @@ For custom KeePass builds. KeePass compiles the PLGX file itself at the next sta
 ## Linux {#linux-heading}
 
 KeeAnywhere runs on Linux with [Mono](https://www.mono-project.com/). **You need:** Mono (e.g. the package `mono-complete`), KeePass 2.62 or newer and - for adding accounts - a web browser that can be opened via `xdg-open` (package `xdg-utils`; otherwise KeeAnywhere copies the authorization URL to the clipboard). Then choose your KeePass - use only one variant:
+{% if before_240 %}
+<div class="callout callout-warning" markdown="1">
+**Linux is supported starting with version 2.4.0, which isn't released yet.** The current version {{ release.tag_name }} runs on Windows only. See what's [coming in 2.4.0](/changelog/2.4.0/).
+</div>
+{% endif %}
 
 <div class="tabs tabs-channel" data-tabs data-tabs-label="Installation on Linux" markdown="1">
 
@@ -169,6 +179,11 @@ If KeePass reports an error or KeeAnywhere is missing, see [Troubleshooting](/us
 </div>
 
 # Verify a download {#verify}
+{% if before_240 %}
+<div class="callout" markdown="1">
+**Available starting with version 2.4.0, which isn't released yet.** The files of the current version {{ release.tag_name }} can't be verified this way.
+</div>
+{% endif %}
 Starting with version 2.4.0, the release files (PLGX, ZIP and Chocolatey package) have a [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations): it proves that a file was built unmodified from this repository by its release workflow. To check a downloaded file, use the [GitHub CLI](https://cli.github.com/):
 
 ```
