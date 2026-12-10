@@ -7,20 +7,20 @@ description: Everything you need to use KeeAnywhere
 <div class="card" markdown="1">
 ### Get started
 * [Installation](/install)
-* [First Use](first_use) - add an account, open a database
+* [First use](first_use) - add an account, open a database
 </div>
 
 <div class="card" markdown="1">
 ### Guides
-* [Advanced Topics](advanced_topics) - account storage, offline cache, backups, opening automatically
-* [URL Specification](url_specification)
+* [Advanced topics](advanced_topics) - account storage, offline cache, backups, opening automatically
+* [URL specification](url_specification)
 </div>
 
 <div class="card" markdown="1">
 ### Help
 * [FAQ](faq)
 * [Troubleshooting](troubleshooting)
-* [Known Issues](known_issues)
+* [Known issues](known_issues)
 * [Report a bug](/contribute#reporting-bugs)
 </div>
 

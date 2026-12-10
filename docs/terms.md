@@ -1,5 +1,5 @@
 ---
-title: Terms of Use
+title: Terms of use
 description: The terms for using KeeAnywhere
 ---
 *Last updated: 2026-12-01*
@@ -22,7 +22,7 @@ KeeAnywhere accesses your cloud storage on your behalf. The terms of use of your
 
 ## Privacy
 
-How KeeAnywhere handles your data is described in the [Privacy Statement](privacy).
+How KeeAnywhere handles your data is described in the [Privacy statement](privacy).
 
 ## Trademarks
 

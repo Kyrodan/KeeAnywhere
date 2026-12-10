@@ -33,7 +33,7 @@ Internally [System.Security.Cryptography.ProtectedData](https://docs.microsoft.c
 
 
 ## Proxy settings not working
-Typical symptom: adding an account in the browser works, but every access from KeePass fails with an error like `Unable to connect to the remote server`. Then your browser uses a proxy, but KeePass doesn't: set the proxy in KeePass (`Tools - Options - Advanced - Proxy...`, see [Advanced Topics](advanced_topics)) - KeeAnywhere uses these settings.
+Typical symptom: adding an account in the browser works, but every access from KeePass fails with an error like `Unable to connect to the remote server`. Then your browser uses a proxy, but KeePass doesn't: set the proxy in KeePass (`Tools - Options - Advanced - Proxy...`, see [Advanced topics](advanced_topics)) - KeeAnywhere uses these settings.
 
 For registering an account, KeeAnywhere uses system's default browser for authorization. So you have to manage its proxy settings, too.
 

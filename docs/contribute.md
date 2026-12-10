@@ -21,7 +21,7 @@ Comments that don't follow these rules may be hidden or deleted, and discussions
 
 ## Reporting bugs
 Before creating a new issue:
-* Please check the [FAQ](use/faq), [Known Issues](use/known_issues) and [Troubleshooting](use/troubleshooting).
+* Please check the [FAQ](use/faq), [Known issues](use/known_issues) and [Troubleshooting](use/troubleshooting).
 * Search the [existing issues]({{ site.github.issues_url }}) - maybe your problem is already known.
 * Make sure you are using the [latest version]({{ site.github.latest_release.html_url }}).
 

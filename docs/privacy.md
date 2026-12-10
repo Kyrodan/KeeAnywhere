@@ -1,6 +1,6 @@
 ---
-title: Privacy Statement
-description: Your privacy is respected!
+title: Privacy statement
+description: What the KeeAnywhere plugin and this website do with your data
 ---
 *Last updated: 2026-12-04*
 

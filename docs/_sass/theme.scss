@@ -207,7 +207,7 @@ img {
   top: 0.5rem;
   z-index: 100;
   padding: 0.5rem 1rem;
-  color: #ffffff;
+  color: var(--on-primary);
   background: var(--primary);
   border-radius: var(--radius);
 }
@@ -1356,6 +1356,12 @@ img {
   cursor: pointer;
 }
 
+/* room for the copy button, so it doesn't cover the end of the code */
+.main-content .has-copy pre,
+.main-content pre.has-copy {
+  padding-right: 4.5rem;
+}
+
 .copy-btn:hover {
   color: var(--text);
   border-color: var(--link);
@@ -1661,14 +1667,23 @@ img {
   }
 }
 
-/* ---------- Documentation: readable line length, table of contents ---------- */
+/* ---------- Readable line length (all pages), table of contents ---------- */
 
-.docs-content > p,
-.docs-content > ul,
-.docs-content > ol,
-.docs-content > .callout,
-.docs-content > blockquote {
+.main-content p,
+.main-content ul,
+.main-content ol,
+.main-content blockquote,
+.main-content .callout,
+.main-content .tabs,
+.main-content .release-news,
+.main-content .version-nav {
   max-width: 44rem;
+}
+
+/* layout lists on the home page use the full width */
+.main-content .feature-list,
+.main-content .provider-chips {
+  max-width: none;
 }
 
 .page-toc {

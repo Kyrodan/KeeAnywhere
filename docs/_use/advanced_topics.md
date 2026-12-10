@@ -22,7 +22,7 @@ With `Local User Secure Store` the accounts belong to the current **user**: if s
 ## Open database by URL
 All accessible databases can be opened by its special URL. This URL can be determined e.g. via `Open from Cloud Drive...` dialog. It can be used widely in KeePass for e.g. Synchronisation, Triggers, Open URL, etc. You do not need to provide Username and Password if possible - just leave these fields blank.
 
-Details of this URL scheme can be found in the [URL Specification](url_specification).
+Details of this URL scheme can be found in the [URL specification](url_specification).
 
 ## Opening databases automatically (KeeAutoExec, triggers, command line) {#open-automatically}
 When KeePass opens a URL automatically, it may show the `Open URL` dialog or ask for server credentials, although KeeAnywhere doesn't need any (this behavior is part of KeePass, not of KeeAnywhere). Depending on how the database is opened:
