@@ -10,6 +10,11 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Monthly rebuild: renews the Expires date of security.txt (build date + 180 days) in quiet times.
+  # GitHub disables scheduled workflows after 60 days without repository activity (re-enable in the Actions tab).
+  schedule:
+    - cron: "0 4 1 * *"
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read

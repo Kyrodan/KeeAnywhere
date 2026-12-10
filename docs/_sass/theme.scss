@@ -1,5 +1,4 @@
 @import "normalize";
-@import "rouge-github";
 
 /*
  * KeeAnywhere theme
@@ -506,13 +505,6 @@ img {
   min-width: 0;
 }
 
-.hero-logo {
-  display: block;
-  width: 4rem;
-  height: 4rem;
-  margin: 0 auto 0.75rem;
-}
-
 .hero-title {
   margin: 0;
   font-size: 2.3rem;
@@ -622,10 +614,6 @@ img {
 
   .hero-text {
     text-align: left;
-  }
-
-  .hero-logo {
-    margin: 0 0 1rem;
   }
 
   .hero-title {
@@ -983,35 +971,9 @@ img {
 
 /* ---------- Home ---------- */
 
-.banner-logo {
-  display: block;
-  width: 4.5rem;
-  height: 4.5rem;
-  margin: 0 auto 1rem;
-}
-
-.banner-note {
-  margin: 1rem 0 0;
-  font-size: 0.9rem;
-  opacity: 0.8;
-}
-
 .main-content .lead {
   font-size: 1.15rem;
   color: var(--text);
-}
-
-.main-content .hero-screenshot {
-  display: block;
-  margin: 1.5rem auto 0;
-  border-radius: var(--radius);
-}
-
-@media (min-width: 48rem) {
-  .banner-logo {
-    width: 6rem;
-    height: 6rem;
-  }
 }
 
 /* ---------- Cards ---------- */
@@ -1039,16 +1001,8 @@ img {
   margin-bottom: 0;
 }
 
-.card-icon {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: 1.6rem;
-  line-height: 1;
-}
-
 @media (min-width: 40rem) {
-  .cards,
-  .cards-2 {
+  .cards {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -1057,10 +1011,6 @@ img {
   .cards,
   .cards-3 {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .cards-2 {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -1084,32 +1034,8 @@ img {
   background-color: var(--primary-hover);
 }
 
-.main-content a.button-secondary {
-  color: var(--link);
-  background-color: transparent;
-  border: 1px solid var(--link);
-}
-
-.main-content a.button-secondary:hover {
-  color: var(--link-hover);
-  background-color: var(--bg-soft);
-}
-
 .main-content a.button.external::after {
   content: none;
-}
-
-.cta {
-  margin: 2rem 0;
-  padding: 1.25rem;
-  text-align: center;
-  background-color: var(--bg-soft);
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 2);
-}
-
-.cta p {
-  margin: 0;
 }
 
 /* ---------- Numbered steps ---------- */

@@ -35,9 +35,13 @@ def raw(text):
 text = open(source, encoding='utf-8').read().replace('\r\n', '\n')
 versions = []
 for section in re.split(r'(?m)^(?=## )', text):
-    m = re.match(r'## (\S+) \(([^)]*)\)\n', section)
-    if not m:
+    if not section.startswith('## '):
         continue
+    # a heading that doesn't match would silently drop the version page the plugin links to: fail the build
+    m = re.match(r'## (\S+) \((\d{4}-\d{2}-\d{2}|unreleased)\)\n', section)
+    if not m:
+        sys.exit('Unexpected heading in %s (expected "## x.y.z (YYYY-MM-DD)" or "(unreleased)"): %s'
+                 % (source, section.splitlines()[0]))
     versions.append({'version': m.group(1), 'date': m.group(2), 'body': links(section[m.end():])})
 
 
