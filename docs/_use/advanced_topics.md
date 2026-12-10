@@ -10,17 +10,17 @@ On this page
 </nav>
 
 ## Which account storage location should I choose?
-KeeAnywhere has several options where to store account details. These details **do not** contain your password. But it contains an user specific authorization key (secret) that is created when you allow KeeAnywhere to access your cloud storage. 
+KeeAnywhere offers several locations to store your account details. They **don't** contain your password, but a user-specific authorization token (secret) that is created when you allow KeeAnywhere to access your cloud storage.
 
 Options:
-* `Local User Secure Store` (_default_) stores account details in `%APPDATA%\KeePass\KeeAnywhere.Accounts.json` (Linux: `~/.config/KeePass/KeeAnywhere.Accounts.json`). All secrets are encrypted and can only be accessed by the currently logged in user (like in `Windows Credential Manager` but without limitations in length).
-* `KeePass Configuration` stores account details in `KeePass.config.xml` file. This option is dedicated to "portable solutions" (= without the need to install KeeAnywhere on your computer). If you connect KeeAnywhere to a cloud provider, a token (a kind of secret) is issued by the cloud provider which - in conjunction with a secret App-ID is used to access your cloud storage. This secret is **not** your password. But: **All tokens are stored in clear text (unencrypted). Keep this in mind if you share your `KeePass.config.xml`.** This is a trade-off-decision between simple usability and lower security.
-* `Windows Credential Manager` (_deprecated_, Windows only) stores account details in the credential manager of your current computer. Secrets are encrypted and can only be accessed by the currently logged in user. This option is deprecated since Version 1.3.0 and cannot be used anymore: It has limitations in the length of stored secrets which gets exceeded by some providers.
+* `Local User Secure Store` (_default_) stores account details in `%APPDATA%\KeePass\KeeAnywhere.Accounts.json` (Linux: `~/.config/KeePass/KeeAnywhere.Accounts.json`). All secrets are encrypted and can only be accessed by the currently logged in user (like the Windows Credential Manager, but without its length limit).
+* `KeePass Configuration` stores account details in the file `KeePass.config.xml`. This option is meant for portable installations (KeePass and KeeAnywhere without installation, e.g. on a USB stick). The tokens are **not** your password, but: **all tokens are stored in clear text (unencrypted). Keep this in mind if you share your `KeePass.config.xml`.** This is a trade-off between simple usability and lower security.
+* `Windows Credential Manager` (_deprecated_, Windows only) stores account details in the credential manager of your current computer. Secrets are encrypted and can only be accessed by the currently logged in user. This option is deprecated since version 1.3.0 and can't be selected anymore: some providers exceed its length limit for secrets.
 
 With `Local User Secure Store` the accounts belong to the current **user**: if several users (or computers) use the same KeePass installation, each of them has to add the account in KeeAnywhere on their own. For a shared (portable) installation you can use `KeePass Configuration` instead - keep in mind that the tokens are stored unencrypted then.
 
 ## Open database by URL
-All accessible databases can be opened by its special URL. This URL can be determined e.g. via `Open from Cloud Drive...` dialog. It can be used widely in KeePass for e.g. Synchronisation, Triggers, Open URL, etc. You do not need to provide Username and Password if possible - just leave these fields blank.
+Every database can be opened by its URL. You see the URL e.g. in the `Open from Cloud Drive...` dialog. It can be used everywhere in KeePass, e.g. for synchronization, triggers or `Open URL`. If KeePass asks for a user name and password, just leave these fields blank.
 
 Details of this URL scheme can be found in the [URL specification](url_specification).
 
@@ -34,19 +34,12 @@ When KeePass opens a URL automatically, it may show the `Open URL` dialog or ask
 On Linux use `keepass2` (KeePass package of your distribution) or `mono KeePass.exe` (portable KeePass) instead of `KeePass.exe`.
 
 ## Rename an account
-Steps to rename an account:
+1. Go to `Tools - KeeAnywhere Settings...`.
+2. Select the account with a single click.
+3. Click the selected account again (like in Windows Explorer) - not too fast, otherwise it's a double-click. The account name becomes editable.
+4. Type the new name and press `Enter` to save (`Esc` cancels).
 
-1. go to `Tools - KeeAnywhere Settings...`
-
-2. select an account by single-click
-
-3. single-click this selected account again (like in Windows Explorer). Do not be too fast - it will not be recognized as double-click.
-
-4. The account name changes to an input field
-
-5. Type your changes
-
-6. Press <Enter> to save changes; Press <Esc> to cancel changes.
+The account name is part of the [URL](url_specification) of your databases: after renaming, open them again via `Open from Cloud Drive...` - recent files, triggers or synchronization settings with the old name don't work anymore.
 
 ## Edit an account {#edit-account}
 Starting with version 2.4.0 accounts of `S3 Object Storage`, `Azure Blob Storage`, `Azure File Storage` and `Google Cloud Storage` can be edited, e.g. to change keys, endpoint, region or bucket: go to `Tools - KeeAnywhere Settings...`, select the account and click `Edit...` (or double-click the account). Change the settings and click `OK` - the connection is tested before saving. If the test fails (e.g. because the service is temporarily unreachable), KeeAnywhere asks whether to save the account anyway.
@@ -57,7 +50,7 @@ Starting with version 2.4.0 accounts of `S3 Object Storage`, `Azure Blob Storage
 * Accounts that are authorized by signing in to the provider (Box, Dropbox, Google Drive, HiDrive, OneDrive) can't be edited - use `Check` to renew the authorization.
 
 ## Using a proxy
-KeeAnywhere supports KeePass's Proxy settings. Go to `Tools - Options...`, select `Advanced` tab and click on `Proxy...` in the lower right corner. Here you can set your proxy settings which are also used by KeeAnywhere.
+KeeAnywhere uses KeePass' proxy settings: go to `Tools - Options...`, select the tab `Advanced` and click `Proxy...` in the lower right corner.
 
 ## How KeeAnywhere accesses your cloud storage {#how-it-works}
 * **When:** KeeAnywhere only accesses your cloud storage when KeePass asks for it - when you open, save or synchronize a database (also via URL, triggers or other plugins) and when you browse in the `Open from Cloud Drive...` dialog. Nothing happens in the background.
@@ -65,14 +58,13 @@ KeeAnywhere supports KeePass's Proxy settings. Go to `Tools - Options...`, selec
 * **Opening:** The complete database file is downloaded.
 * **Saving:** Before saving, KeePass checks whether the database in the cloud has been changed in the meantime (e.g. on another computer) and offers to synchronize (merge) both versions. Then the complete database file is uploaded and replaces the file in the cloud - so a versioning of your provider keeps the previous versions. Afterwards KeePass reads the file again to verify it.
 * **Merging** of two versions only happens via KeePass' synchronization (see [Synchronization](#synchronization)), never automatically by KeeAnywhere.
-* **Offline Cache** and **Automatic Backup** (if enabled) add further steps when opening and saving - see [Offline Caching](#offline-caching) and [Automatic Backup](#automatic-backup).
+* **Offline Cache** and **Automatic Backup** (if enabled) add further steps when opening and saving - see [Offline caching](#offline-caching) and [Automatic backup](#automatic-backup).
 
 ## Synchronization
-If you like to synchronize two databases in different locations, you can synchronize these two databases. This works with KeePass built-in functions and is described in details [here](https://keepass.info/help/v2/sync.html)
+To synchronize two databases in different locations (e.g. a local one and one in your cloud storage), use KeePass' built-in synchronization - see [Synchronization in the KeePass help](https://keepass.info/help/v2/sync.html).
 
 ## Automatic backup
-KeeAnywhere offers a simple automatic backup. Activate this feature in KeeAnywhere settings.
-You decide, whether you want a backup in your cloud drive (online) and/or locally stored on your database (offline).
+KeeAnywhere can back up your databases automatically - enable it in the KeeAnywhere settings. You decide whether backups are stored in your cloud storage (online), on your computer (local) or both.
 
 Backups are created **each time you save** the database:
 
@@ -80,12 +72,12 @@ Backups are created **each time you save** the database:
 * **Local backup:** the saved database is copied to the local backup folder - the previous copy is renamed to a backup file. The backup folder contains one subfolder per account, and below it the folders of your cloud storage (e.g. backups of `Work/Passwords.kdbx` are stored in `<account>/Work`). Databases in the root folder of the account are backed up directly in the account's subfolder.
   _Note:_ up to version 2.3.0, backups of all databases of an account were stored directly in the account's subfolder - databases with the same name in different cloud folders shared (and rotated) their backups. These older backups are not removed automatically; delete them manually if you don't need them anymore.
 
-Backups automatically get rotated: only the given number of copies is kept.
+Backups are rotated automatically: only the configured number of copies is kept.
 
-The name of your backup files are auto-generated and cannot be changed: they are derived from your database filename ({yourdatabasename}_Backup_{timestamp}.kdbx - other files saved beside the database keep their extension).
+The names of the backup files are generated from the database file name and can't be changed: `{database name}_Backup_{timestamp}.kdbx` (other files saved beside the database keep their extension).
 
 ## Offline caching
-If you frequently work offline, now you can activate offline caching. Activate this feature in KeeAnywhere settings. If you now open a database from a cloud drive which is not available (because you are disconnected), the cached database is opened for you. You can even do changes and save it! This completely works transparent for you: you don't have to care of anything. 
+If you often work offline, enable offline caching in the KeeAnywhere settings. When your cloud storage isn't reachable (e.g. without an internet connection), KeePass opens the cached copy of the database - you can even change and save it. Everything else happens automatically.
 
 How it works:
 

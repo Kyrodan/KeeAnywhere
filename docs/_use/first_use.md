@@ -11,4 +11,4 @@ After [installing KeeAnywhere](/install), connect your cloud storage once - then
 
 KeePass remembers the database in its list of recently used files, so next time it's just `File - Open Recent`.
 
-Behind a proxy? See [Using a proxy](advanced_topics#using-a-proxy). Questions per cloud storage: [FAQ](faq).
+Behind a proxy? See [Using a proxy](advanced_topics#using-a-proxy). Questions about a specific cloud storage: [FAQ](faq).

@@ -174,7 +174,7 @@ If KeePass reports an error or KeeAnywhere is missing, see [Troubleshooting](/us
 * **Chocolatey/Scoop:** close KeePass and update the package as usual. Starting with version 2.4.0 the Chocolatey package installs the ZIP file (DLL version) into `Plugins\KeeAnywhere` and removes the PLGX file of older versions automatically.
 
 <div class="callout callout-warning" markdown="1">
-**Used the ZIP file of an older version somewhere else than in `Plugins\KeeAnywhere`?** (e.g. as workaround for KeeAnywhere 2.1.0 with KeePass 2.62) Remove **all** of its files before installing the new version - otherwise old libraries may be loaded and KeeAnywhere cannot be loaded anymore (see [Troubleshooting](/use/troubleshooting#plugin-cannot-be-loaded-after-an-update)):
+**Used the ZIP file of an older version somewhere other than in `Plugins\KeeAnywhere`?** (e.g. as a workaround for KeeAnywhere 2.1.0 with KeePass 2.62) Remove **all** of its files before installing the new version - otherwise old libraries may be loaded and KeeAnywhere cannot be loaded anymore (see [Troubleshooting](/use/troubleshooting#plugin-cannot-be-loaded-after-an-update)):
 1. Close KeePass.
 2. Remove all files of the old version (`KeeAnywhere.dll` and about 60 other DLL files like `Microsoft.Graph.dll`, `Box.V2.dll`, `Dropbox.Api.dll`, `Google.Apis*.dll`, ...). Check the `Plugins` folder **including all subfolders** and the KeePass program folder itself (the folder containing `KeePass.exe`) - only KeePass' own files should be there.
 3. Delete the KeePass plugin cache: the folder `%LOCALAPPDATA%\KeePass\PluginCache` (Linux: `~/.local/share/KeePass/PluginCache`).

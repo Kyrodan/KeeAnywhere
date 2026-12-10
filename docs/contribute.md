@@ -2,7 +2,7 @@
 title: Contribute
 description: Report bugs, suggest features, write code or improve this documentation
 ---
-Everyone is invited to contribute - every help is welcome. Choose what fits you:
+Everyone is invited to contribute - any help is welcome. Choose what fits you:
 
 * **[Report a bug](#reporting-bugs)** - especially for [community-driven providers](#community-driven-providers), which I don't test myself.
 * **[Suggest a feature]({{ site.github.issues_url }}/new/choose)** - please check the [out of scope features](#out-of-scope-features) first.
@@ -59,7 +59,7 @@ You can use your self-hosted storage anyway:
 * with KeeAnywhere's `S3 Object Storage` provider (up to version 2.3: `Amazon S3`) and an S3 compatible server (e.g. MinIO, Garage, SeaweedFS, Ceph) - see the [FAQ](use/faq#s3-compatible).
 
 ## Source code contribution
-Source code contribution is welcome. Please keep in mind that this project has a vision and that your contribution should fit to it. It would be best to talk about new ideas first by creating a new issue.
+Source code contribution is welcome. Please keep in mind that this project has a vision and that your contribution should fit it. Please discuss new ideas in an issue first.
 
 ### General rules
 1. Take a look at the list of [out of scope features](#out-of-scope-features).
@@ -94,9 +94,9 @@ I don't implement new storage providers myself anymore - but they are welcome as
 
 Please use the official SDK as first choice. All dependencies should be NuGet packages from the official NuGet.org site.
 
-Keep in mind that simplicity for the user is the highest goal. So avoid complicated dialogs, the need to write documentation etc.
+Keep in mind that simplicity for the user is the highest goal. So avoid complicated dialogs and anything that needs documentation to be understood.
 
-If an app registration is required (like for OAuth2 authentication), please keep in mind that I need the possibility to get an app key by myself. Providers for which I have to pay for traffic, a developer account or something like this are not acceptable (this project is developed in my spare time).
+If an app registration is required (like for OAuth2 authentication), please keep in mind that I need to be able to get an app key myself. Providers for which I have to pay for traffic, a developer account or something like this are not acceptable (this project is developed in my spare time).
 
 **Never** commit production keys/secrets. Use your own development keys in your local `ApiKeys.cs` (not under version control) - the production keys are kept secret by me.
 
@@ -108,4 +108,4 @@ KeeAnywhere distinguishes between two kinds of storage providers (see the list o
 If a community-driven provider stops working and nobody fixes it, it may be removed in a future version.
 
 ## Documentation
-This website is generated with Jekyll from the [`docs` folder]({{ site.github.repository_url }}/tree/master/docs) of the repository. Corrections and improvements are welcome as pull request, too.
+This website is generated with Jekyll from the [`docs` folder]({{ site.github.repository_url }}/tree/master/docs) of the repository. Corrections and improvements are welcome as pull requests, too.

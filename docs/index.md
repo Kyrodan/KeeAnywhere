@@ -5,7 +5,7 @@ hero_title: Your KeePass database, in your cloud.
 hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, Google Drive, OneDrive and more - by URL, without a sync client.
 ---
 
-<p class="lead">KeeAnywhere is a <a href="https://keepass.info">KeePass Password Safe</a> plugin that provides access to cloud storage providers. The main goal is to offer a simple UI while integrating deeply into KeePass - for novices, experienced and power users.</p>
+<p class="lead">KeeAnywhere is a <a href="https://keepass.info">KeePass Password Safe</a> plugin that provides access to cloud storage providers. The main goal is a simple user interface with deep KeePass integration - for beginners and power users alike.</p>
 
 {% include latest-release.md %}
 
@@ -17,7 +17,7 @@ hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, 
 <li><span class="feature-icon">{% include icon.html name="archive" %}</span><div><h3>Offline cache and backups</h3><p>Keep working when the cloud is out of reach, and keep automatic backups locally or in the cloud. See <a href="use/advanced_topics#offline-caching">Advanced topics</a>.</p></div></li>
 <li><span class="feature-icon">{% include icon.html name="monitor" %}</span><div><h3>Windows and Linux</h3><p>Runs on Windows and on Linux with Mono. See <a href="install#linux">Installation</a>.</p></div></li>
 <li><span class="feature-icon">{% include icon.html name="shield" %}</span><div><h3>Verifiable releases</h3><p>Built by GitHub Actions directly from the source code, with build provenance attestations and immutable releases. See <a href="install#verify">Verify a download</a>.</p></div></li>
-<li><span class="feature-icon">{% include icon.html name="code" %}</span><div><h3>Free and open source</h3><p>MIT licensed, no tracking, no account at the author needed. Your data stays between you and your cloud. See <a href="privacy">Privacy</a>.</p></div></li>
+<li><span class="feature-icon">{% include icon.html name="code" %}</span><div><h3>Free and open source</h3><p>MIT licensed, no tracking, no KeeAnywhere account needed. Your data stays between you and your cloud. See <a href="privacy">Privacy</a>.</p></div></li>
 </ul>
 
 ## Supported cloud storage {#providers}
