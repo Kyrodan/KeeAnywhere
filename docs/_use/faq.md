@@ -11,18 +11,15 @@ On this page
 
 ## KeeAnywhere general
 
-### What is KeeAnywhere **not**?
-KeeAnywhere is **not** another synchronization plugin. KeePass itself provides many ways of synchronization so this topic is out of scope. In my opinion the user does not want synchronization in first place: the user wants simple access to his databases in the cloud. Offline access to your databases and backups are supported, though - see [Offline Caching](advanced_topics#offline-caching) and [Automatic Backup](advanced_topics#automatic-backup). How KeeAnywhere accesses your cloud storage is explained in [Advanced Topics](advanced_topics#how-it-works). The vision is to create THE ULTIMATE CLOUD PLUGIN for KeePass.
-
-### Why another plugin?
-Many so called "sync-plugins" encapsulate the access to cloud drives under the hood: you have to keep a local copy your database and configure a synchronization relationship. While this is at first glance a simple solution it lacks advanced features (especially because of the missing possibility to access a database via a URL). Additionally most of these plugins provide a user interface for picking a database from the cloud drive. So the simple approach leads to the need to read documentation at first.
-
-On the other side there is KeeCloud which offers URL-Style database paths. While also missing a database picker user interface this plugin integrates well in KeePass' core functions. But to configure this plugin a technical knowledge is assumed. Therefore this plugin is hardly usable for not so experienced users and lacks full multi-account support.
+### What is KeeAnywhere **not**? {#what-is-keeanywhere-not}
+KeeAnywhere is **not** a synchronization plugin: it doesn't keep a local copy of your database in sync with the cloud. It opens and saves the database directly in your cloud storage - by URL, like any other file in KeePass. For offline access and backups see [Offline caching](advanced_topics#offline-caching) and [Automatic backup](advanced_topics#automatic-backup); how KeeAnywhere accesses your cloud storage is explained in [Advanced topics](advanced_topics#how-it-works).
 
 ### Why not use the native client's folders directly in KeePass without a plugin?
 Modern cloud drives are more than just a simple file storage. Many of them provide file versioning and backups. The way KeePass standalone handles file integrity compromises these goals: it is creating a temporary file, deleting the original (production) and renaming the temporary file to the new production file. This is called "transacted file writes" and can be configured in options. While this is a very good behavior for any kind of non-versioning file systems, it is suboptimal for modern cloud drives.
 
 Additionally most of the cloud provider's native clients do not support multiple accounts.
+
+Other password managers prefer the sync client way: KeePassXC, for example, has no built-in integration of cloud storage providers and recommends storing the database in the folder of your sync client ([KeePassXC FAQ](https://keepassxc.org/docs/#faq-cloudsync)). KeeAnywhere takes the opposite approach: KeePass reads and writes the database directly in the cloud, without a sync client.
 
 ### Does KeeAnywhere work with portable KeePass (without installation)?
 Yes! Starting with version 1.5.0 KeeAnywhere can be used portable. All settings are stored beside KeePass.exe. On Linux the settings are always stored in `~/.config/KeePass`.
@@ -51,7 +48,7 @@ Everyone is invited to [contribute](/contribute) - every help is welcome.
 ### Under which license is KeeAnywhere licensed?
 The source code is licensed under the [MIT license](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE). The compiled binaries can be used free of charge without any warranty.
 
-## Amazon AWS S3
+## S3 Object Storage {#amazon-aws-s3}
 
 ### How do I connect S3 compatible storage (MinIO, Garage, ...)? {#s3-compatible}
 Use the provider `S3 Object Storage` (up to version 2.3: `Amazon S3`) - it works with public S3 compatible services as well as with self-hosted S3 servers (e.g. MinIO, Garage, SeaweedFS, Ceph):

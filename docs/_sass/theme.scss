@@ -65,6 +65,7 @@
   --glow-blue: rgba(62, 158, 248, 0.35);
   --glow-orange: rgba(251, 140, 0, 0.22);
   --shot-shadow: rgba(15, 53, 86, 0.22);
+  --shot-brightness: 1;
   --code-bg: #f3f6fa;
   --code-text: #1e2a36;
   --radius: 0.5rem;
@@ -104,6 +105,7 @@
   --glow-blue: rgba(62, 158, 248, 0.32);
   --glow-orange: rgba(251, 140, 0, 0.18);
   --shot-shadow: rgba(0, 0, 0, 0.55);
+  --shot-brightness: 0.85;
   --code-bg: #111d2b;
   --code-text: #dbe5ef;
 }
@@ -128,6 +130,7 @@
     --glow-blue: rgba(62, 158, 248, 0.32);
     --glow-orange: rgba(251, 140, 0, 0.18);
     --shot-shadow: rgba(0, 0, 0, 0.55);
+    --shot-brightness: 0.85;
     --code-bg: #111d2b;
     --code-text: #dbe5ef;
   }
@@ -603,7 +606,8 @@ img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 24px 40px var(--shot-shadow));
+  /* dimmed in dark mode, the white screenshot would glare */
+  filter: brightness(var(--shot-brightness)) drop-shadow(0 24px 40px var(--shot-shadow));
 }
 
 @media (min-width: 60rem) {
