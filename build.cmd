@@ -13,6 +13,10 @@ del /s /f /q build\*
 if not exist build\dist mkdir build\dist
 
 :build
+rem the C# Dev Kit of VS Code injects its MSBuild targets into its terminals; they need .NET 10 and break this MSBuild
+set CustomAfterMicrosoftCommonTargets=
+set CustomAfterMicrosoftCommonCrossTargetingTargets=
+
 rem restore NuGet packages (packages.config) via MSBuild
 msbuild KeeAnywhere.sln -t:restore -p:RestorePackagesConfig=true
 if %errorlevel% NEQ 0 goto error
