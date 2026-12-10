@@ -101,7 +101,7 @@ This part covers the website keeanywhere.de. For the plugin see [A. The KeeAnywh
 
 ## B.1 Controller {#controller}
 
-Daniel Bölts - the contact details are in the [imprint](https://daniel-boelts.de/imprint). Please use them for questions and requests about your data.
+Daniel Bölts - the contact details are in the [imprint](https://daniel-boelts.de/en/imprint/). Please use them for questions and requests about your data.
 
 ## B.2 Hosting and server logs {#hosting-and-server-logs}
 
