@@ -1698,25 +1698,6 @@ img {
   font-size: 0.95rem;
 }
 
-/* ---------- Donate ---------- */
-
-.donate-options {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0 2.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.main-content .donate-option h3 {
-  margin-top: 1rem;
-}
-
-@media (min-width: 48rem) {
-  .donate-options {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 /* ---------- Documentation pages ---------- */
 
 .page-meta {
