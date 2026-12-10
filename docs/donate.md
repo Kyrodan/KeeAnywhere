@@ -11,7 +11,7 @@ If KeeAnywhere saves you time, a donation is a nice way to say thank you. It's a
 All ways to support my work - GitHub Sponsors, Liberapay, PayPal and bank transfer, one-time or recurring - are on my personal website.
 
 <!-- class before href: the layout marks links starting with '<a href="http' as external (second class attribute) -->
-<p><a class="button" href="https://daniel-boelts.de/support/">Support my work</a></p>
+<p><a class="button" href="https://daniel-boelts.de/en/support/">Support my work</a></p>
 
 ## Other ways to help {#help}
 
