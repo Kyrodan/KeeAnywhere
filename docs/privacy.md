@@ -1,8 +1,22 @@
 ---
-title: Privacy policy
+title: Privacy policy for KeeAnywhere
 description: What the KeeAnywhere plugin and this website do with your data
 ---
 *Last updated: 2026-12-10*
+
+## Controller and contact {#contact}
+
+Responsible for the KeeAnywhere plugin and this website:
+
+Daniel Bölts  
+Cornelius Burg 8a  
+56743 Mendig  
+Germany  
+E-mail: [hello@daniel-boelts.de](mailto:hello@daniel-boelts.de)
+
+Please contact me for questions and requests about your data.
+
+## What this privacy policy covers {#scope}
 
 This privacy policy has two parts:
 
@@ -13,7 +27,7 @@ This privacy policy has two parts:
 {: .part}
 
 ## A.1 Overview {#data-usage-advertisements-costs}
-KeeAnywhere is a plugin for the desktop password manager KeePass Password Safe on Windows and Linux, developed by Daniel Bölts. The contact details are in the [imprint](https://daniel-boelts.de/en/imprint/) - please use them for questions and requests about your data.
+KeeAnywhere is a plugin for the desktop password manager KeePass Password Safe on Windows and Linux, developed by Daniel Bölts (see [Controller and contact](#contact)).
 
 KeeAnywhere runs entirely on your computer, as part of KeePass. To provide its features, it accesses data of the cloud storage accounts you add: your account ID and name, the names and properties of your files and folders (such as size and modification date), and the content of the files you open, save or back up. The following sections describe in detail which data is accessed and how it is used, stored, protected and shared.
 
@@ -40,24 +54,7 @@ KeeAnywhere runs entirely on your computer. Your files are transferred directly 
 - If you enable the offline cache or local backups, copies of your files are stored on your computer only.
 - No data is stored anywhere else.
 
-### A.3.3 Data sharing {#data-sharing}
-
-Your data is not shared with, transferred to or sold to the author of KeeAnywhere or any third party. The author has no access to your cloud accounts, your files, your access tokens or your access keys.
-
-### A.3.4 Revoking access {#revoking-access}
-
-Removing an account in the KeeAnywhere settings deletes the stored access token or access keys from your computer. Additionally, you can revoke KeeAnywhere's access at any time at your cloud provider:
-
-| Provider | Where to revoke access |
-|---|---|
-| Box | Box web interface: *Account Settings - Apps* |
-| Dropbox | [Connected apps](https://www.dropbox.com/account/connected_apps) |
-| Google Drive | [Third-party apps & services](https://myaccount.google.com/connections) |
-| HiDrive | HiDrive web interface: account settings |
-| OneDrive | Personal account: [Apps and services](https://account.live.com/consent/Manage), work or school account: [My Apps](https://myapps.microsoft.com) |
-| S3 Object Storage, Azure, Google Cloud Storage | Delete or rotate the access key or SAS token in the provider's console |
-
-### A.3.5 Data protection and retention {#data-protection-and-retention}
+### A.3.3 Data protection and retention {#data-protection-and-retention}
 
 Protection:
 
@@ -71,6 +68,23 @@ Retention and deletion:
 - The offline cache is kept until you clear it in the KeeAnywhere settings (*Clear Offline Cache*, also offered when you turn the offline cache off).
 - Backups are rotated: only the configured number of copies per database is kept. Delete backups you don't need anymore manually.
 - Uninstalling KeeAnywhere doesn't delete these files: remove your accounts and clear the offline cache before.
+
+### A.3.4 Data sharing {#data-sharing}
+
+Your data is not shared with, transferred to or sold to the author of KeeAnywhere or any third party. The author has no access to your cloud accounts, your files, your access tokens or your access keys.
+
+### A.3.5 Revoking access {#revoking-access}
+
+Removing an account in the KeeAnywhere settings deletes the stored access token or access keys from your computer. Additionally, you can revoke KeeAnywhere's access at any time at your cloud provider:
+
+| Provider | Where to revoke access |
+|---|---|
+| Box | Box web interface: *Account Settings - Apps* |
+| Dropbox | [Connected apps](https://www.dropbox.com/account/connected_apps) |
+| Google Drive | [Third-party apps & services](https://myaccount.google.com/connections) |
+| HiDrive | HiDrive web interface: account settings |
+| OneDrive | Personal account: [Apps and services](https://account.live.com/consent/Manage), work or school account: [My Apps](https://myapps.microsoft.com) |
+| S3 Object Storage, Azure, Google Cloud Storage | Delete or rotate the access key or SAS token in the provider's console |
 
 ## A.4 Permissions per provider {#permissions-per-provider}
 
@@ -128,7 +142,7 @@ This part covers the website keeanywhere.de. For the plugin see [A. The KeeAnywh
 
 ## B.1 Controller {#controller}
 
-Daniel Bölts - the contact details are in the [imprint](https://daniel-boelts.de/en/imprint/). Please use them for questions and requests about your data.
+Daniel Bölts - see [Controller and contact](#contact).
 
 ## B.2 Hosting and server logs {#hosting-and-server-logs}
 
