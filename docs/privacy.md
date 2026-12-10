@@ -53,6 +53,21 @@ Removing an account in the KeeAnywhere settings deletes the stored access token 
 | OneDrive | Personal account: [Apps and services](https://account.live.com/consent/Manage), work or school account: [My Apps](https://myapps.microsoft.com) |
 | S3 Object Storage, Azure, Google Cloud Storage | Delete or rotate the access key or SAS token in the provider's console |
 
+### A.3.5 Data protection and retention {#data-protection-and-retention}
+
+Protection:
+
+- KeeAnywhere connects to the API of your cloud provider over encrypted connections (HTTPS); for S3 compatible services and Azure, over the endpoint you configure.
+- With the account storage location `Local User Secure Store` (default), access tokens and access keys are encrypted so that only your user account on your computer can read them - see [Granting access](#granting-access).
+- Your KeePass databases are encrypted by KeePass itself - in your cloud storage, in the offline cache and in backups.
+
+Retention and deletion:
+
+- Access tokens and access keys are kept until you remove the account in the KeeAnywhere settings. Revoking the access at your provider makes them invalid.
+- The offline cache is kept until you clear it in the KeeAnywhere settings (*Clear Offline Cache*, also offered when you turn the offline cache off).
+- Backups are rotated: only the configured number of copies per database is kept. Delete backups you don't need anymore manually.
+- Uninstalling KeeAnywhere doesn't delete these files: remove your accounts and clear the offline cache before.
+
 ## A.4 Permissions per provider {#permissions-per-provider}
 
 KeeAnywhere requests only the permissions needed to browse your storage and to open and save your files.
@@ -88,11 +103,17 @@ Google user data is handled as described in [Your data in cloud storage](#your-d
 - It is used only to select, open and save the files in your Google Drive you choose, and to create backup copies of your databases if you enable this feature. It is not used for advertising, profiling or any other purpose.
 - It is transferred directly between your computer and Google and stored only on your computer (access token, offline cache, local backups) - there is no server of KeeAnywhere or its author in between.
 - It is not shared with, transferred to or sold to the author of KeeAnywhere or any third party.
+- It is protected, kept and deleted as described in [Data protection and retention](#data-protection-and-retention): transferred over HTTPS, the access token encrypted on your computer (with `Local User Secure Store`) and deleted when you remove the account.
+- It is not used to develop, improve or train artificial intelligence (AI) or machine learning (ML) models.
 - You can revoke the access at any time under [Third-party apps & services](https://myaccount.google.com/connections).
 
 ### A.5.3 Limited Use {#limited-use}
 
 KeeAnywhere's use and transfer of information received from Google APIs to any other app will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+
+## A.6 Changes to this statement {#changes}
+
+If a new version of KeeAnywhere changes how it accesses, uses, stores or shares your data, I'll update this statement and describe the change in the changelog, which KeeAnywhere shows after an update.
 
 # B. This website {#website}
 {: .part}
