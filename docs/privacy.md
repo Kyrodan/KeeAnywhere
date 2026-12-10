@@ -44,7 +44,7 @@ This section applies to all storage providers.
 
 ### A.3.1 Data usage {#data-usage}
 
-Your data is used only to provide KeeAnywhere's features you use: selecting, opening and saving files in your cloud storage, and creating backup copies of your databases (in your cloud storage next to the database, or on your computer) if you enable this feature. KeeAnywhere only reads or writes a file when you open, save or select it - it does not scan, analyze or index your cloud storage. Your data is not used for advertising, profiling or any other purpose.
+Your data is used only to provide KeeAnywhere's features you use: selecting, opening and saving files in your cloud storage, and creating backup copies of your databases (in your cloud storage next to the database, or on your computer) if you enable this feature. KeeAnywhere only reads or writes a file when you open, save or select it - it does not scan, analyze or index your cloud storage. Your data is not used for advertising, profiling or any other purpose, and not to develop, improve or train artificial intelligence (AI) or machine learning (ML) models.
 
 ### A.3.2 Data storage {#data-storage}
 
