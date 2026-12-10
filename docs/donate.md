@@ -1,42 +1,22 @@
 ---
-title: Donate 
-description: Your contribution to support KeeAnywhere 
+title: Donate
+description: KeeAnywhere is free - your support keeps it going
 ---
-If you like KeeAnywhere, why not spend me a beer? Or just drop me line and say "Thank you, I like your work"? 
-This is something you might do if we meet in real life. In anonymous internet where everything is for free,
-it got uncommon to appreciate someones work in such a simple way. 
+KeeAnywhere is free and open source, and it stays that way. It's developed in my spare time: following the API changes of the cloud storage providers, updating libraries for security fixes, testing the providers before a release and answering issues.
 
-I do not want to earn money with KeeAnywhere. And I continue to provide KeeAnywhere for free.
-But it would give me a great pleasure to welcome your tribute.
+If KeeAnywhere saves you time, a donation is a nice way to say thank you. It's a thank-you, not a purchase - it doesn't buy features or support.
 
-Here are some ways how you could donate - if your preferred option is not included, please drop me a line.
+## Ways to donate {#ways}
 
-## PayPal
+All ways to support my work - GitHub Sponsors, Liberapay, PayPal and bank transfer, one-time or recurring - are on my personal website.
 
-In Euro: 
+<!-- class before href: the layout marks links starting with '<a href="http' as external (second class attribute) -->
+<p><a class="button" href="https://daniel-boelts.de/en/support/">Support my work</a></p>
 
-[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=F2S2EV2NSBYA6 "PayPal - The safer, easier way to pay online!")
+## Other ways to help {#help}
 
-In US$:
-
-[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GN2SL699CUXQ2 "PayPal - The safer, easier way to pay online!")
-
-
-## Amazon Gift Card 
-
-Please send Gift Cards only for [Amazon Germany](https://amazon.de) - I don't buy from other Amazon locations.
-Gift Cards can be found [here](https://www.amazon.de/Amazon-Gutschein-per-E-Mail-Amazon/dp/B0054PDOV8/ref=sr_1_1?s=gift-cards&ie=UTF8&qid=1471852645&sr=1-1).
-You can switch to english language in the upper toolbar. Please fill in my E-Mail-Address `daniel@boelts.de` in field "An" (= "To").
-
-
-## Bitcoin
-
-Send me Bitcoins to Address `1G3ybP13mRdJhMX6wySWMH4JYEErNXfwMm`
-
-![Bitcoin QR Code](assets/images/bitcoin-qr.png)
-
-## Bank Transfer 
-E-Mail me at [daniel@boelts.de](mailto:daniel@boelts.de) for my IBAN and BIC.
-
-
-
+Not every thank-you needs money:
+* Star [KeeAnywhere on GitHub]({{ site.github.repository_url }}) and tell others about it.
+* Report bugs and test new versions - see [Contribute](contribute).
+* A short "thank you" in an issue is very welcome, too.
+* Follow [me on GitHub](https://github.com/Kyrodan).

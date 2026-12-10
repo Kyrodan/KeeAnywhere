@@ -1,46 +1,56 @@
 ---
 title: KeeAnywhere
-description: A cloud storage provider plugin for KeePass Password Safe
+description: Open and save your KeePass databases directly in the cloud
+hero_title: Your KeePass database, in your cloud.
+hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, Google Drive, OneDrive and more - by URL, without a sync client.
 ---
 
-KeeAnywhere is a [KeePass Password Safe](https://keepass.info) plugin that provides access to cloud storage providers (cloud drives). The main goal is to offer a simple UI while integrating deeply into KeePass. This covers all kind of users: novices, experienced and power users.
+<p class="lead">KeeAnywhere is a <a href="https://keepass.info">KeePass Password Safe</a> plugin that provides access to cloud storage providers. The main goal is a simple user interface with deep KeePass integration - for beginners and power users alike.</p>
 
-![KeeAnywhere in Action](assets/images/KeeAnywhere_Teaser.png)
+{% include latest-release.md %}
 
-# Project Status
-*Status as of November 2026 - latest release: [{{ site.github.latest_release.tag_name }}]({{ site.github.latest_release.html_url }}) ({{ site.github.latest_release.published_at | date: "%Y-%m-%d" }})*
+## What it does {#features}
 
-KeeAnywhere is actively maintained. I intend to keep the libraries up to date (especially for security fixes), adapt to API changes of the storage providers, fix bugs, implement smaller improvements, review pull requests and publish releases regularly.
+<ul class="feature-list">
+<li><span class="feature-icon">{% include icon.html name="cloud" %}</span><div><h3>Many clouds, many accounts</h3><p>Dropbox, Google Drive, OneDrive, Box, HiDrive, S3 and more - with as many accounts per provider as you like. No sync client needed.</p></div></li>
+<li><span class="feature-icon">{% include icon.html name="link" %}</span><div><h3>Deep KeePass integration</h3><p>Open and save by URL, recent files, synchronization, triggers and scripting just work - no technical entries in your database.</p></div></li>
+<li><span class="feature-icon">{% include icon.html name="archive" %}</span><div><h3>Offline cache and backups</h3><p>Keep working when the cloud is out of reach, and keep automatic backups locally or in the cloud. See <a href="use/advanced_topics#offline-caching">Advanced topics</a>.</p></div></li>
+<li><span class="feature-icon">{% include icon.html name="monitor" %}</span><div><h3>Windows and Linux</h3><p>Runs on Windows and on Linux with Mono. See <a href="install#linux">Installation</a>.</p></div></li>
+<li><span class="feature-icon">{% include icon.html name="shield" %}</span><div><h3>Verifiable releases</h3><p>Built by GitHub Actions directly from the source code, with build provenance attestations and immutable releases. See <a href="install#verify">Verify a download</a>.</p></div></li>
+<li><span class="feature-icon">{% include icon.html name="code" %}</span><div><h3>Free and open source</h3><p>MIT licensed, no tracking, no KeeAnywhere account needed. Your data stays between you and your cloud. See <a href="privacy">Privacy</a>.</p></div></li>
+</ul>
 
-KeeAnywhere is developed in my spare time, so I can't make binding commitments - there are no guaranteed response times or release dates. If I can't maintain KeeAnywhere anymore, I'll say so here.
+## Supported cloud storage {#providers}
 
-# Supported providers (in alphabetical order)
-**Maintained** - maintained and tested by me:
-* Amazon AWS S3
-* Box
-* Dropbox
-* Google Drive
-* HiDrive
-* OneDrive
+<p class="provider-group">Maintained and tested by me</p>
 
-**Community-driven** - contributed and tested by the community, see [Contribute](contribute#community-driven-providers):
-* Amazon S3 compatible services (e.g. MinIO and other self-hosted S3 servers)
-* Azure (Blob and File storage)
-* Google Cloud Storage
+<ul class="provider-chips provider-chips-maintained">
+<li><span>Amazon AWS S3</span><code>s3:///</code></li>
+<li><span>Box</span><code>box:///</code></li>
+<li><span>Dropbox</span><code>dropbox:///</code></li>
+<li><span>Google Drive</span><code>gdrive:///</code></li>
+<li><span>HiDrive</span><code>hidrive:///</code></li>
+<li><span>OneDrive</span><code>onedrive:///</code></li>
+</ul>
 
-# Key features
-* Support for multiple cloud storage providers
-* Support for multiple accounts for each cloud storage provider
-* Open/Save databases with a feature rich user interface
-* Easy and intuitive configuration
-* Access to cloud stored databases via URL ("Open from URL"/"Save to URL")
-* Full support of recent files list
-* Deep integration into KeePass' core functions (synchronization, triggers, scripting, etc.)
-* No need for technical configuration entries in a database
-* No need to have cloud storage provider's native client be installed
-* Proxy support
-* Simple Automatic Backup
-* Offline Caching
+<p class="provider-group">Contributed and tested by the community - see <a href="contribute#community-driven-providers">Contribute</a>. S3 compatible services are e.g. MinIO and other self-hosted S3 servers.</p>
 
-# License
-The source code is licensed under the [MIT license](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE).
+<ul class="provider-chips provider-chips-community">
+<li><span>S3 compatible services</span><code>s3:///</code></li>
+<li><span>Azure Blob Storage</span><code>azureblob:///</code></li>
+<li><span>Azure File Storage</span><code>azurefile:///</code></li>
+<li><span>Google Cloud Storage</span><code>gs:///</code></li>
+</ul>
+
+<p class="provider-more">Every provider is reached by a URL like these - see the <a href="use/url_specification">URL specification</a>.</p>
+
+## About {#about}
+
+<div class="about" markdown="1">
+<img class="about-photo" src="assets/images/daniel-boelts.jpg" width="120" height="120" alt="Daniel Bölts">
+<div markdown="1">
+**Made by Daniel Bölts (Kyrodan).** I started KeeAnywhere in 2015 because I wanted my KeePass database in the cloud without a sync client. I develop it in my spare time: it's actively maintained, but there are no guaranteed response times or release dates. If I can't maintain KeeAnywhere anymore, I'll say so here.
+
+More about me and my projects: <a class="external" target="_blank" rel="me noopener noreferrer" href="https://daniel-boelts.de">daniel-boelts.de</a>{% if site.mastodon.url %}, [GitHub](https://github.com/Kyrodan) and <a class="external" target="_blank" rel="me noopener noreferrer" href="{{ site.mastodon.url }}">Mastodon</a>{% else %} and [GitHub](https://github.com/Kyrodan){% endif %}.
+</div>
+</div>

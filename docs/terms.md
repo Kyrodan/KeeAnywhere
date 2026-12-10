@@ -1,26 +1,28 @@
 ---
-title: Terms of Use
+title: Terms of use
 description: The terms for using KeeAnywhere
 ---
-*Last updated: 2026-11-27*
+*Last updated: 2026-12-10*
 
 ## License
 
-KeeAnywhere is free and open source software, released under the [MIT License](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE). You can use it free of any costs or license fees. In case of doubt, the MIT License applies.
+KeeAnywhere is free and open source software, released under the [MIT License](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE). You can use it free of charge, without any license fees. In case of doubt, the MIT License applies.
 
-## No Warranty
+The KeeAnywhere logo is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://github.com/Kyrodan/KeeAnywhere/blob/master/branding/README.md#license). You may use it to refer to KeeAnywhere, but not for forks or other products in a way that could make them look like KeeAnywhere or as endorsed by KeeAnywhere.
+
+## No warranty
 
 KeeAnywhere is provided "as is", without warranty of any kind (see the MIT License for details). You use it at your own risk.
 
-Your KeePass databases contain important data: please keep backups of them. KeeAnywhere can create backups automatically, see [Automatic Backup](use/advanced_topics#automatic-backup).
+Your KeePass databases contain important data: please keep backups of them. KeeAnywhere can create backups automatically, see [Automatic backup](use/advanced_topics#automatic-backup).
 
-## Cloud Storage Providers
+## Cloud storage providers
 
 KeeAnywhere accesses your cloud storage on your behalf. The terms of use of your cloud storage provider apply to this access. The availability of the providers and changes to their services are outside of the control of KeeAnywhere - a provider may change or restrict its service at any time.
 
 ## Privacy
 
-How KeeAnywhere handles your data is described in the [Privacy Statement](privacy).
+How KeeAnywhere handles your data is described in the [Privacy statement](privacy).
 
 ## Trademarks
 

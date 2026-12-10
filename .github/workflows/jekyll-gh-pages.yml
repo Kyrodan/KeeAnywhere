@@ -5,10 +5,15 @@ on:
   # Runs on pushes targeting the default branch
   push:
     branches: ["master"]
-    paths: [ "docs/**" ]
+    paths: [ "docs/**", "CHANGELOG.md", ".github/scripts/changelog-for-website.py" ]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+
+  # Monthly rebuild: renews the Expires date of security.txt (build date + 180 days) in quiet times.
+  # GitHub disables scheduled workflows after 60 days without repository activity (re-enable in the Actions tab).
+  schedule:
+    - cron: "0 4 1 * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -31,6 +36,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Changelog page
+        run: python3 .github/scripts/changelog-for-website.py CHANGELOG.md docs/changelog
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:

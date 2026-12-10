@@ -1,25 +1,30 @@
 ---
-title: Frequently Asked Questions
+title: Frequently asked questions
+description: Answers to common questions, sorted by cloud storage provider
 ---
-# KeeAnywhere General
+<nav class="page-toc" aria-label="On this page" markdown="1">
+On this page
 
-## What is KeeAnywhere **not**?
-KeeAnywhere is **not** another synchronization plugin. KeePass itself provides many ways of synchronization so this topic is out of scope. In my opinion the user does not want synchronization in first place: the user wants simple access to his databases in the cloud. Offline access to your databases and backups are supported, though - see [Offline Caching](advanced_topics#offline-caching) and [Automatic Backup](advanced_topics#automatic-backup). How KeeAnywhere accesses your cloud storage is explained in [Advanced Topics](advanced_topics#how-it-works). The vision is to create THE ULTIMATE CLOUD PLUGIN for KeePass.
+* TOC
+{:toc}
+</nav>
 
-## Why another plugin?
-Many so called "sync-plugins" encapsulate the access to cloud drives under the hood: you have to keep a local copy your database and configure a synchronization relationship. While this is at first glance a simple solution it lacks advanced features (especially because of the missing possibility to access a database via a URL). Additionally most of these plugins provide a user interface for picking a database from the cloud drive. So the simple approach leads to the need to read documentation at first.
+## KeeAnywhere general
 
-On the other side there is KeeCloud which offers URL-Style database paths. While also missing a database picker user interface this plugin integrates well in KeePass' core functions. But to configure this plugin a technical knowledge is assumed. Therefore this plugin is hardly usable for not so experienced users and lacks full multi-account support.
+### What is KeeAnywhere **not**? {#what-is-keeanywhere-not}
+KeeAnywhere is **not** a synchronization plugin: it doesn't keep a local copy of your database in sync with the cloud. It opens and saves the database directly in your cloud storage - by URL, like any other file in KeePass. For offline access and backups see [Offline caching](advanced_topics#offline-caching) and [Automatic backup](advanced_topics#automatic-backup); how KeeAnywhere accesses your cloud storage is explained in [Advanced topics](advanced_topics#how-it-works).
 
-## Why not use the native client's folders directly in KeePass without a plugin?
-Modern cloud drives are more than just a simple file storage. Many of them provide file versioning and backups. The way KeePass standalone handles file integrity compromises these goals: it is creating a temporary file, deleting the original (production) and renaming the temporary file to the new production file. This is called "transacted file writes" and can be configured in options. While this is a very good behavior for any kind of non-versioning file systems, it is suboptimal for modern cloud drives.
+### Why not use the native client's folders directly in KeePass without a plugin?
+Modern cloud drives are more than simple file storage: many of them keep previous versions of your files. The way KeePass saves a local file works against this: it writes a temporary file, deletes the original and renames the temporary file ("transacted file writes", configurable in the KeePass options). This is a very good approach for file systems without versioning, but suboptimal for cloud drives.
 
-Additionally most of the cloud provider's native clients do not support multiple accounts.
+Additionally most native clients of the cloud providers don't support multiple accounts.
 
-## Does KeeAnywhere work with portable KeePass (without installation)?
-Yes! Starting with version 1.5.0 KeeAnywhere can be used portable. All settings are stored beside KeePass.exe.
+Other password managers prefer the sync client way: KeePassXC, for example, has no built-in integration of cloud storage providers and recommends storing the database in the folder of your sync client ([KeePassXC FAQ](https://keepassxc.org/docs/#faq-cloudsync)). KeeAnywhere takes the opposite approach: KeePass reads and writes the database directly in the cloud, without a sync client.
 
-## What happens if the connection is interrupted while opening or saving? {#timeout}
+### Does KeeAnywhere work with portable KeePass (without installation)?
+Yes, starting with version 1.5.0. The settings are stored in KeePass' configuration file beside `KeePass.exe`. Your accounts are stored per user by default - to keep them with the portable KeePass, choose the account storage location `KeePass Configuration` (see [Advanced topics](advanced_topics#which-account-storage-location-should-i-choose)). On Linux the settings are always stored in `~/.config/KeePass`.
+
+### What happens if the connection is interrupted while opening or saving? {#timeout}
 KeePass waits while a database is opened or saved. If the connection to the cloud storage is interrupted, KeeAnywhere cancels the request after **5 minutes** and shows an error message (before version 2.3.0 KeePass could wait forever for some storage providers).
 
 * With the Offline Cache enabled (`Tools - KeeAnywhere Settings - General`), the database is saved locally anyway and uploaded with the next successful save.
@@ -29,23 +34,23 @@ If you want KeePass to give up **opening** earlier, you can set a shorter timeou
 
 Saving always waits until the upload is finished or cancelled after 5 minutes - the `Timeout` property doesn't apply there. Otherwise an upload could continue in the background after the error message, and if you save again, the older version could overwrite the newer one.
 
-## The shortcut Ctrl+Alt+O opens KeeAnywhere instead of typing a character {#shortcut}
+### The shortcut Ctrl+Alt+O opens KeeAnywhere instead of typing a character {#shortcut}
 On some keyboard layouts `AltGr` is the same as `Ctrl+Alt` - e.g. `AltGr+O` for `ó` on Polish keyboards then opens `Open from Cloud Drive...`. Starting with version 2.4.0 you can change or remove the shortcut in `Tools - KeeAnywhere Settings - General - Keyboard Shortcut` (`Reset to default` restores `Ctrl+Alt+O`).
 
-## Can you implement private cloud providers (Nextcloud, ownCloud, homelab, etc.)?
+### Can you implement private cloud providers (Nextcloud, ownCloud, homelab, etc.)?
 No, I won't: KeeAnywhere supports public cloud storage providers only (see [Contribute](/contribute#public-cloud-providers-only)). But you can use your self-hosted storage anyway:
 * Most of these solutions support WebDAV, which is natively supported by KeePass. Okay, I know, the file picker is missing then ;-)
 * With an S3 compatible server (e.g. MinIO) you can use KeeAnywhere's `S3 Object Storage` provider (up to version 2.3: `Amazon S3`) - including the file picker. See [How do I connect S3 compatible storage](#s3-compatible) below.
 
-## How can I contribute?
-Everyone is invited to [contribute](/contribute) - every help is welcome.
+### How can I contribute?
+Everyone is invited to [contribute](/contribute) - any help is welcome.
 
-## Under which license is KeeAnywhere licensed?
+### Under which license is KeeAnywhere licensed?
 The source code is licensed under the [MIT license](https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE). The compiled binaries can be used free of charge without any warranty.
 
-# Amazon AWS S3
+## S3 Object Storage {#amazon-aws-s3}
 
-## How do I connect S3 compatible storage (MinIO, Garage, ...)? {#s3-compatible}
+### How do I connect S3 compatible storage (MinIO, Garage, ...)? {#s3-compatible}
 Use the provider `S3 Object Storage` (up to version 2.3: `Amazon S3`) - it works with public S3 compatible services as well as with self-hosted S3 servers (e.g. MinIO, Garage, SeaweedFS, Ceph):
 1. Go to `Tools - KeeAnywhere Settings...`, click `Add...` and choose `S3 Object Storage` (up to version 2.3: `Amazon S3`).
 2. Enter `Access key` and `Secret key` of your S3 user.
@@ -55,10 +60,10 @@ Use the provider `S3 Object Storage` (up to version 2.3: `Amazon S3`) - it works
 
 _Remarks:_
 * KeeAnywhere uses path-style requests (`https://server/bucket/file`), so no DNS setup for buckets is required.
-* With HTTPS the server certificate must be trusted by Windows. If your server uses a self-signed certificate or your own CA, import the (CA) certificate into the Windows certificate store - otherwise the connection fails.
+* With HTTPS the server certificate must be trusted by Windows. If your server uses a self-signed certificate or your own CA, import the (CA) certificate into the Windows certificate store - otherwise the connection fails. On Linux, Mono uses its own certificate store: add the (CA) certificate to your system and import it with `cert-sync` (on Debian/Ubuntu the package `ca-certificates-mono` does this automatically).
 
-## How to restrict access (not giving S3FullAccess Policy) with IAM Provider?
-Here is a working sample - see details in [#187](https://github.com/Kyrodan/KeeAnywhere/issues/187):
+### How do I restrict access with an IAM policy (instead of AmazonS3FullAccess)?
+Here is a working example - see details in [#187](https://github.com/Kyrodan/KeeAnywhere/issues/187):
 ```
 { 
     "Version": "2012-10-17", 
@@ -83,9 +88,9 @@ Here is a working sample - see details in [#187](https://github.com/Kyrodan/KeeA
 
 Starting with version 2.4.0 you can omit `s3:ListAllMyBuckets`: enter the bucket (e.g. `my-bucket-name`) or a folder in it (e.g. `my-bucket-name/keepass`) in the field `Bucket (optional)` when adding the account. KeeAnywhere then only shows this bucket or folder and doesn't list the other buckets. `s3:ListBucket` (on the bucket) and `s3:GetObject`, `s3:PutObject` and `s3:DeleteObject` (on its objects, `s3:DeleteObject` for the backup rotation) are enough then.
 
-# Azure
+## Azure
 
-## How can I use a SAS token instead of the account key for Azure Blob storage? {#azure-sas}
+### How can I use a SAS token instead of the account key for Azure Blob storage? {#azure-sas}
 The account key grants full access to the complete storage account. With a SAS token (Shared Access Signature) access can be restricted to a single container, with limited permissions and an expiry date:
 1. Create a SAS token for your container (e.g. in the Azure Portal: `Storage account - Containers - <your container> - Shared access tokens`, preferably based on a stored access policy so it can be revoked). Required permissions: Read, Add, Create, Write, Delete and List.
 2. In KeeAnywhere go to `Tools - KeeAnywhere Settings...`, click `Add...` and choose `Azure Blob Storage`.
@@ -96,9 +101,9 @@ _Remarks:_
 * When the SAS token has expired, create a new one and edit the account (`Edit...` in `Tools - KeeAnywhere Settings`, starting with version 2.4.0) or add it again with the same storage account and container - only the token is updated then.
 * SAS tokens are supported for Azure Blob storage only (not for Azure File storage).
 
-# Google Drive
+## Google Drive
 
-## What is the difference between `Google Drive` and `Google Drive (restricted)`?
+### What is the difference between `Google Drive` and `Google Drive (restricted)`?
 `Google Drive` has full access to your complete Google Drive.
 `Google Drive (restricted)` can only access files that were created (or opened) with KeeAnywhere. Files you uploaded with the browser or another app are **not visible** in KeeAnywhere - this is by design of Google's restricted access mode (`drive.file` scope), not a bug.
 
@@ -107,39 +112,38 @@ To use an existing database with `Google Drive (restricted)`:
 2. Use `File - Save As - Save to Cloud Drive...` and select your `Google Drive (restricted)` account.
 3. From now on open this new file with `File - Open - Open from Cloud Drive...`.
 
-## Google shows "This app is blocked" when adding an account
-Google currently blocks the full access mode (`Google Drive`) for KeeAnywhere for many users, because Google requires an app verification for full access that hasn't been completed yet - see [#438](https://github.com/Kyrodan/KeeAnywhere/issues/438) for details and the current state. Please use `Google Drive (restricted)` instead - see the question above how to use an existing database with it.
+### Google shows "This app is blocked" when adding an account
+Google currently blocks the full access mode (`Google Drive`) for KeeAnywhere for many users, because Google requires an app verification for full access that hasn't been completed yet - see [#438](https://github.com/Kyrodan/KeeAnywhere/issues/438) for details and the current state. Please use `Google Drive (restricted)` instead - see the question above for how to use an existing database with it.
 
-## Error 403: Request had insufficient authentication scopes
+### Error 403: Request had insufficient authentication scopes
 On Google's consent page each permission has its own checkbox. If the checkbox for the access to Google Drive (e.g. "See, edit, create, and delete only the specific Google Drive files you use with this app") is not enabled, the account can be added, but every access fails with this error.
 
 Solution: remove the account in `Tools - KeeAnywhere Settings`, add it again and enable the checkbox for Google Drive access. Starting with version 2.3.0 KeeAnywhere detects this when adding the account.
 
-# Dropbox
+## Dropbox
 
-## What is the difference between `Dropbox` and `Dropbox-Restricted`?
-From KeeAnywhere's perspective Dropbox can be accessed in two modes: `Full Access` and `App`.
-`Full Access` means, that KeeAnywhere can read and write to your complete Dropbox (even other Appfolders).
-`App` means, that KeeAnywhere can only read and write from and to its own Appfolder within your Dropbox. With this option the access is restricted to its own data only and does not affect other data stored in your Dropbox.
+### What is the difference between `Dropbox` and `Dropbox (restricted)`?
+`Dropbox` has access to your complete Dropbox (including the app folders of other apps).
+`Dropbox (restricted)` can only read and write its own app folder `Apps/KeeAnywhere` - the rest of your Dropbox is not accessible for KeeAnywhere.
 
-*Remarks:* If you use another client (e.g. KeePass2Android on your smartphone) that also uses the restricted `App` mode, KeeAnywhere cannot read its data in restricted mode - you have to use an (unrestricted) Dropbox account in at least one of these Apps.
+*Remarks:* If another app (e.g. Keepass2Android on your smartphone) also uses its own restricted app folder, the two apps can't access each other's files - use the unrestricted `Dropbox` in at least one of them.
 
-# HiDrive
+## HiDrive
 
-## How do I open a database in a "Common" folder? {#hidrive-common}
+### How do I open a database in a "Common" folder? {#hidrive-common}
 Starting with version 2.4.0 the file dialog starts at the root of your HiDrive: your personal folder is `users/<your user name>`, the common folders are in `public`. Folders you can only read are listed as well, so you can navigate to them.
 
 Databases opened with an older version (paths relative to your personal folder) keep working.
 
-# OneDrive
+## OneDrive
 
-## What is the difference between `OneDrive` and `OneDrive (restricted)`? {#onedrive-restricted}
+### What is the difference between `OneDrive` and `OneDrive (restricted)`? {#onedrive-restricted}
 `OneDrive` has access to all files of your OneDrive (including shared folders added to *My files*).
 `OneDrive (restricted)` (available starting with version 2.4.0) has access to its own app folder `Apps/KeeAnywhere` only - the rest of your OneDrive is not accessible for KeeAnywhere. The folder is created when you add the account; move your database into it to use it.
 
-OneDrive doesn't allow to grant access to a folder of your choice - the app folder is the only option. Shared folders can't be used with `OneDrive (restricted)`.
+OneDrive doesn't allow granting access to a folder of your choice - the app folder is the only option. Shared folders can't be used with `OneDrive (restricted)`.
 
-## How do I open a database someone shared with me? {#onedrive-shared}
+### How do I open a database someone shared with me? {#onedrive-shared}
 KeeAnywhere shows the content of *My files* in your OneDrive. Items that only appear in the *Shared* view of OneDrive aren't visible - Microsoft has deprecated the interface behind this view, so KeeAnywhere doesn't offer it.
 
 To use a shared database, add the shared **folder** to your own OneDrive:

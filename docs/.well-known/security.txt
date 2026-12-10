@@ -1,0 +1,12 @@
+---
+layout: null
+sitemap: false
+permalink: /.well-known/security.txt
+---
+# Security contact for KeeAnywhere - the KeePass plugin and this website (RFC 9116).
+# Please report vulnerabilities privately via GitHub, not as public issues.
+Contact: https://github.com/Kyrodan/KeeAnywhere/security/advisories/new
+Expires: {{ site.time | date: "%s" | plus: 15552000 | date: "%Y-%m-%dT%H:%M:%S%:z" }}
+Preferred-Languages: en, de
+Canonical: {{ site.url }}/.well-known/security.txt
+Policy: https://github.com/Kyrodan/KeeAnywhere/security/policy
