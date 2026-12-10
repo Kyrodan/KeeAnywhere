@@ -5,7 +5,7 @@ hero_title: KeeAnywhere - your KeePass database, in your cloud.
 hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, Google Drive, OneDrive and more - by URL, without a sync client.
 ---
 
-<p class="lead">KeeAnywhere is a <a href="https://keepass.info">KeePass Password Safe</a> plugin that provides access to cloud storage providers. The main goal is a simple user interface with deep KeePass integration - for beginners and power users alike.</p>
+<p class="lead">KeeAnywhere is a free plugin for the password manager <a href="https://keepass.info">KeePass Password Safe</a>. It lets you keep your KeePass database in your cloud storage - for example Google Drive, Dropbox or OneDrive - and open and save it directly from KeePass on your computer, without a sync client. The main goal is a simple user interface with deep KeePass integration - for beginners and power users alike.</p>
 
 {% include latest-release.md %}
 
@@ -19,18 +19,6 @@ hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, 
 <li><span class="feature-icon">{% include icon.html name="shield" %}</span><div><h3>Verifiable releases</h3><p>Built by GitHub Actions directly from the source code, with build provenance attestations and immutable releases. See <a href="install#verify">Verify a download</a>.</p></div></li>
 <li><span class="feature-icon">{% include icon.html name="code" %}</span><div><h3>Free and open source</h3><p>MIT licensed, no tracking, no KeeAnywhere account needed. Your data stays between you and your cloud. See <a href="privacy">Privacy</a>.</p></div></li>
 </ul>
-
-## Why KeeAnywhere needs access to your cloud storage {#your-data}
-
-KeeAnywhere lets you keep your KeePass database in your cloud storage and open and save it directly from KeePass on your computer. For this purpose, KeeAnywhere asks for access to your cloud storage account - for example your Google Drive, Dropbox or OneDrive - when you add the account. It uses this access only to:
-
-* browse your folders and files, so you can select a database - also files created by other apps, such as a KeePass app on your phone,
-* open and save the databases you choose,
-* create backup copies of your databases on your computer or in your cloud storage, if you turn this on.
-
-Your account name is only used to name the account in the KeeAnywhere settings.
-
-KeeAnywhere runs entirely on your computer: files are transferred directly between your computer and your cloud storage, and access tokens, offline cache and local backups are stored only on your computer. There is no KeeAnywhere server - I never see your data, and it is not shared with anyone or used for any other purpose, such as advertising or training AI models. You can revoke the access at any time, for example in your Google Account. Details are in the [privacy policy](privacy), including how KeeAnywhere handles [Google user data](privacy#google-user-data).
 
 ## Supported cloud storage {#providers}
 
@@ -55,6 +43,18 @@ KeeAnywhere runs entirely on your computer: files are transferred directly betwe
 </ul>
 
 <p class="provider-more">Every provider is reached by a URL like these - see the <a href="use/url_specification">URL specification</a>.</p>
+
+## Why KeeAnywhere needs access to your cloud storage {#your-data}
+
+To open and save your databases, KeeAnywhere asks for access to your cloud storage account - for example your Google Drive - when you add the account. It uses this access only to:
+
+* browse your folders and files, so you can select a database - also files created by other apps, such as a KeePass app on your phone,
+* open and save the databases you choose,
+* create backup copies of your databases on your computer or in your cloud storage, if you turn this on.
+
+Your account name is only used to name the account in the KeeAnywhere settings.
+
+KeeAnywhere runs entirely on your computer: files are transferred directly between your computer and your cloud storage, and access tokens, offline cache and local backups are stored only on your computer. There is no KeeAnywhere server - I never see your data, and it is not shared with anyone or used for any other purpose, such as advertising or training AI models. You can revoke the access at any time, for example in your Google Account. Details are in the [privacy policy](privacy), including how KeeAnywhere handles [Google user data](privacy#google-user-data).
 
 ## About {#about}
 
