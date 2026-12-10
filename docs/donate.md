@@ -19,3 +19,4 @@ Not every thank-you needs money:
 * Star [KeeAnywhere on GitHub]({{ site.github.repository_url }}) and tell others about it.
 * Report bugs and test new versions - see [Contribute](contribute).
 * A short "thank you" in an issue is very welcome, too.
+* Follow [me on GitHub](https://github.com/Kyrodan).
