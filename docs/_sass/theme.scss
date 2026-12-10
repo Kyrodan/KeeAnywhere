@@ -167,6 +167,18 @@ a:hover {
   text-decoration: underline;
 }
 
+/* links within running text are underlined, not recognizable by color alone (WCAG 1.4.1);
+   navigation lists and buttons stay without */
+.main-content :is(p, li, td, blockquote) a,
+.footer-bottom a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.main-content :is(.toc-list, .page-toc, .version-picker) a {
+  text-decoration: none;
+}
+
 /* External links: open in a new tab (see default.html), marked with an arrow.
    The second content declaration adds alternative text for screen readers;
    browsers without support keep the first one. Buttons never get this class. */
@@ -1018,6 +1030,7 @@ img {
 
 .main-content a.button {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   min-height: 2.5rem;
   margin: 0.25rem 0.5rem 0.25rem 0;

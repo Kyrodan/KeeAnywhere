@@ -200,3 +200,7 @@ CLAUDE.md
 
 # Local backups of KeePass started from lib\ (default backup folder next to KeePass.exe)
 /lib/KeeAnywhereBackups/
+
+# Local MCP servers for Claude Code (personal setup)
+.mcp.json
+.playwright-mcp/

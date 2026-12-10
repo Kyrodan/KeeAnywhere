@@ -47,10 +47,10 @@ hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, 
 ## About {#about}
 
 <div class="about" markdown="1">
-<img class="about-photo" src="assets/images/daniel-boelts.jpg" width="120" height="120" alt="Daniel Bölts">
+<img class="about-photo" src="assets/images/daniel-boelts.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Daniel Bölts">
 <div markdown="1">
 **Made by Daniel Bölts (Kyrodan).** I started KeeAnywhere in 2015 because I wanted my KeePass database in the cloud without a sync client. I develop it in my spare time: it's actively maintained, but there are no guaranteed response times or release dates. If I can't maintain KeeAnywhere anymore, I'll say so here.
 
-More about me and my projects: <a class="external" target="_blank" rel="me noopener noreferrer" href="https://daniel-boelts.de">daniel-boelts.de</a>{% if site.mastodon.url %}, [GitHub](https://github.com/Kyrodan) and <a class="external" target="_blank" rel="me noopener noreferrer" href="{{ site.mastodon.url }}">Mastodon</a>{% else %} and [GitHub](https://github.com/Kyrodan){% endif %}.
+More about me and my projects: <a class="external" target="_blank" rel="me noopener noreferrer" href="https://daniel-boelts.de">daniel-boelts.de</a>{% if site.mastodon.url %}, [GitHub profile](https://github.com/Kyrodan) and <a class="external" target="_blank" rel="me noopener noreferrer" href="{{ site.mastodon.url }}">Mastodon</a>{% else %} and [GitHub profile](https://github.com/Kyrodan){% endif %}.
 </div>
 </div>

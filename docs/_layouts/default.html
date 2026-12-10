@@ -31,6 +31,9 @@
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 24x24 32x32 48x48">
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+  <!-- the two faces every page uses: loaded early, so the text doesn't shift when the font arrives -->
+  <link rel="preload" href="{{ '/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <script src="{{ '/assets/js/site.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
 </head>
 
@@ -55,7 +58,7 @@
       <div class="header-actions">
         <a class="header-icon header-github" href="{{ site.github.repository_url }}" target="_blank" rel="noopener noreferrer" aria-label="KeeAnywhere on GitHub (opens in new tab)" title="KeeAnywhere on GitHub">{% include icon.html name="github" %}</a>
         <button type="button" id="theme-toggle" class="header-icon theme-toggle" hidden>{% include icon.html name="auto" class="icon-auto" %}{% include icon.html name="sun" class="icon-light" %}{% include icon.html name="moon" class="icon-dark" %}</button>
-        <a class="btn-install" href="{{ '/install' | relative_url }}">{% include icon.html name="download" %}<span class="btn-install-text">Install</span><span class="sr-only btn-install-sr"> KeeAnywhere</span></a>
+        <a class="btn-install" href="{{ '/install' | relative_url }}" aria-label="Install KeeAnywhere">{% include icon.html name="download" %}<span class="btn-install-text">Install</span></a>
 
         <details class="nav-mobile">
           <summary aria-label="Menu"></summary>
@@ -88,7 +91,7 @@
       </div>
       <div class="hero-visual">
         <div class="hero-glow" aria-hidden="true"></div>
-        <img class="hero-shot" src="{{ '/assets/images/KeeAnywhere_Teaser.png' | relative_url }}" width="1014" height="822" alt="KeePass with the KeeAnywhere menu entry &quot;Open from Cloud Drive&quot; and the file dialog of KeeAnywhere">
+        <img class="hero-shot" src="{{ '/assets/images/KeeAnywhere_Teaser.webp' | relative_url }}" srcset="{{ '/assets/images/KeeAnywhere_Teaser-600.webp' | relative_url }} 600w, {{ '/assets/images/KeeAnywhere_Teaser-800.webp' | relative_url }} 800w, {{ '/assets/images/KeeAnywhere_Teaser.webp' | relative_url }} 1014w" sizes="(min-width: 60rem) 554px, 92vw" fetchpriority="high" width="1014" height="822" alt="KeePass with the KeeAnywhere menu entry &quot;Open from Cloud Drive&quot; and the file dialog of KeeAnywhere">
       </div>
     </div>
   </section>
