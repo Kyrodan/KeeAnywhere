@@ -1,10 +1,10 @@
 ---
-title: Privacy statement
+title: Privacy policy
 description: What the KeeAnywhere plugin and this website do with your data
 ---
 *Last updated: 2026-12-10*
 
-This statement has two parts:
+This privacy policy has two parts:
 
 * [A. The KeeAnywhere plugin](#plugin) - the plugin in your KeePass, and how it handles your cloud storage data.
 * [B. This website](#website) - the website keeanywhere.de you are reading.
@@ -12,8 +12,12 @@ This statement has two parts:
 # A. The KeeAnywhere plugin {#plugin}
 {: .part}
 
-## A.1 Data usage, advertisements, costs {#data-usage-advertisements-costs}
-KeeAnywhere and I - the author - respect your privacy. I do not collect, store, transmit or use any of your data. KeeAnywhere is free from advertisements. You can use KeeAnywhere free of any costs or license fees.
+## A.1 Overview {#data-usage-advertisements-costs}
+KeeAnywhere is a plugin for the desktop password manager KeePass Password Safe on Windows and Linux, developed by Daniel Bölts. The contact details are in the [imprint](https://daniel-boelts.de/en/imprint/) - please use them for questions and requests about your data.
+
+KeeAnywhere runs entirely on your computer, as part of KeePass. To provide its features, it accesses data of the cloud storage accounts you add: your account ID and name, the names and properties of your files and folders (such as size and modification date), and the content of the files you open, save or back up. The following sections describe in detail which data is accessed and how it is used, stored, protected and shared.
+
+I - the author - don't receive any of this data: KeeAnywhere has no server, and it doesn't send your data to me or to any third party. KeeAnywhere is free from advertisements, and you can use it free of any costs or license fees.
 
 ## A.2 Granting access {#granting-access}
 To grant KeeAnywhere access to your cloud provider, KeeAnywhere opens the login page of your cloud provider in your default web browser, where you enter your username and password. KeeAnywhere never sees the entered username and password - they are neither used nor stored by KeeAnywhere in any way in any place. If you log in to your cloud provider and allow KeeAnywhere to access your data, a unique access token is created and transmitted to KeeAnywhere. This access token needs to be stored for loading and saving your files (especially your KeePass Password Safe databases). The storage location and encryption level for this access token depends on your selection of the account storage location. Use `Local User Secure Store` for maximum security. For most storage providers the access token has a limited validity and expires after a time period if not used. You can also revoke KeeAnywhere's access at any time at your cloud provider (see [Revoking access](#revoking-access)).
@@ -96,6 +100,8 @@ KeeAnywhere requests the following permissions (scopes):
   - Account type *Google Drive*: `https://www.googleapis.com/auth/drive` - to browse your Google Drive (including folders and files created by other apps, e.g. Keepass2Android or the Google Drive web interface) and to open and save the files you select, especially your KeePass databases.
   - Account type *Google Drive (restricted)*: `https://www.googleapis.com/auth/drive.file` - only the files created or opened with KeeAnywhere.
 
+  With these permissions KeeAnywhere reads the names and properties of files and folders (such as ID, size and modification date) to show them in the file dialog, and reads or writes the content of the files you open, save or back up.
+
 ### A.5.2 Data usage, storage and sharing {#data-usage-storage-and-sharing}
 
 Google user data is handled as described in [Your data in cloud storage](#your-data-in-cloud-storage):
@@ -111,9 +117,9 @@ Google user data is handled as described in [Your data in cloud storage](#your-d
 
 KeeAnywhere's use and transfer of information received from Google APIs to any other app will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
-## A.6 Changes to this statement {#changes}
+## A.6 Changes to this privacy policy {#changes}
 
-If a new version of KeeAnywhere changes how it accesses, uses, stores or shares your data, I'll update this statement and describe the change in the changelog, which KeeAnywhere shows after an update.
+If a new version of KeeAnywhere changes how it accesses, uses, stores or shares your data, I'll update this privacy policy and describe the change in the changelog, which KeeAnywhere shows after an update. If a new version needs further permissions, your cloud provider asks for your consent again.
 
 # B. This website {#website}
 {: .part}

@@ -5,7 +5,7 @@ hero_title: KeeAnywhere - your KeePass database, in your cloud.
 hero_text: A KeePass plugin that opens and saves databases directly in Dropbox, Google Drive, OneDrive and more - by URL, without a sync client.
 ---
 
-<p class="lead">KeeAnywhere is a free plugin for the password manager <a href="https://keepass.info">KeePass Password Safe</a>. It lets you keep your KeePass database in your cloud storage - for example Google Drive, Dropbox or OneDrive - and open and save it directly from KeePass on your computer, without a sync client. The main goal is a simple user interface with deep KeePass integration - for beginners and power users alike.</p>
+<p class="lead">KeeAnywhere is a free plugin for the desktop password manager <a href="https://keepass.info">KeePass Password Safe</a> on Windows and Linux. It lets you keep your KeePass database in your cloud storage - for example Google Drive, Dropbox or OneDrive - and open and save it directly from KeePass on your computer, without a sync client. The main goal is a simple user interface with deep KeePass integration - for beginners and power users alike.</p>
 
 {% include latest-release.md %}
 

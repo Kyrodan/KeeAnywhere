@@ -22,7 +22,7 @@ KeeAnywhere accesses your cloud storage on your behalf. The terms of use of your
 
 ## Privacy
 
-How KeeAnywhere handles your data is described in the [Privacy statement](privacy).
+How KeeAnywhere handles your data is described in the [privacy policy](privacy).
 
 ## Trademarks
 
