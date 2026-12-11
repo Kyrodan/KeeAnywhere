@@ -19,6 +19,8 @@ The biggest KeeAnywhere release ever - more than twice as many changes as any re
 - 📦 **New recommended installation**\
   The ZIP file (DLL version) is now the recommended way to install KeeAnywhere, as recommended by KeePass. The PLGX file keeps working - [Updating](https://keeanywhere.de/install#updating) shows how to switch. Chocolatey switches automatically (close KeePass before updating).
 
+Many evenings and weekends went into this release - and I enjoyed every one of them. If KeeAnywhere makes your day a little easier, I'd be happy about your [support](https://keeanywhere.de/donate) - now also via GitHub Sponsors or Liberapay. Thank you!
+
 ### New
 
 - \#174 File dialog: opens the last used folder of the account
