@@ -12,9 +12,8 @@
     productive KeePass configuration is not touched), KeeAnywhere accounts/offline cache (if stored
     in the KeePass folder) and test databases (e.g. in temp\test-plgx\Databases\).
 
-    Note: KeeAnywhere accounts stored in the Windows Credential Manager and the KeePass
-    PluginCache (%LOCALAPPDATA%\KeePass\PluginCache) are per Windows user - shared with your
-    productive KeePass.
+    Note: the KeePass PluginCache (%LOCALAPPDATA%\KeePass\PluginCache) is per Windows user -
+    shared with your productive KeePass.
 
     Based on test-plgx.ps1 from PR #486 by Stephane (@Fulgan).
 

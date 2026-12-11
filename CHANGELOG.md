@@ -82,6 +82,7 @@ The biggest KeeAnywhere release ever - more than twice as many changes as any re
 - Updated dependencies (Box, Google Drive, Google Cloud Storage, OneDrive)
 - Google Cloud Storage: only service account keys are accepted as key file - other credential types (e.g. external account configurations that read local files or URLs) are rejected as invalid
 - Settings: the Help menu is grouped more clearly; it opens the terms of use (including the license) instead of the license file, and "About the Author" instead of the GitHub profile; revised About text
+- Accounts: the account storage location "Windows Credential Manager" (deprecated since 1.3.0) was removed, together with the migration of configurations older than 1.3.0 - such a configuration is switched to "Local User Secure Store" and the accounts have to be added again
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
 - Release: the file `SHA256SUMS.txt` is no longer attached - the release page shows the SHA256 checksum next to each file
 
