@@ -8,7 +8,7 @@ The biggest KeeAnywhere release ever - more than twice as many changes as any re
   The most requested feature since 2016 has finally arrived: KeeAnywhere now runs on Linux with Mono, with the official portable KeePass as well as with the KeePass packages of Linux distributions. Many thanks to everyone who reported, analyzed and tested over the years - especially @vossim, @tburba and @Idah00.
 
 - 🛡️ **Reliability and security**\
-  A thorough code review (\#532) fixed 31 of 32 findings, including several cases of data loss. Unit tests now check the logic with every build, and 24 unused libraries are gone.
+  A thorough code review (\#532) fixed 31 of 32 findings, including several cases of data loss. Unit tests now check the logic with every build, the libraries were updated and 24 unused libraries are gone.
 
 - 🔏 **Release integrity**\
   Every release file is built by GitHub Actions directly from the source code and comes with a build provenance attestation - and releases are immutable. [How to verify a download](https://keeanywhere.de/install#verify)
@@ -78,6 +78,8 @@ The biggest KeeAnywhere release ever - more than twice as many changes as any re
 - \#532 Smaller download: 24 unused libraries were removed from the ZIP and PLGX files
 - \#532 Development: unit tests (e.g. URLs of the file dialog, local backup folders) run with every build (CI and `build.cmd`)
 - Storage providers: current logos of Google Drive, OneDrive, Box and HiDrive; the icons are displayed sharp and with smooth edges in the account lists; the providers are sorted alphabetically and the account list shows the readable provider name
+- Updated dependencies (Box, Google Drive, Google Cloud Storage, OneDrive)
+- Google Cloud Storage: only service account keys are accepted as key file - other credential types (e.g. external account configurations that read local files or URLs) are rejected as invalid
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
 - Release: the file `SHA256SUMS.txt` is no longer attached - the release page shows the SHA256 checksum next to each file
 
