@@ -88,12 +88,23 @@ namespace KeeAnywhere.Configuration
         {
             if (!IsLoaded) return;
 
+            // First: if saving the accounts fails, the changelog must not open on every start (#592)
+            SaveLastUsedPluginVersion();
             SavePluginConfiguration();
 
-            if (!_isAccountsLoadFailed)
-                SaveAccounts();
+            if (_isAccountsLoadFailed) return;
 
-            SaveLastUsedPluginVersion();
+            try
+            {
+                SaveAccounts();
+            }
+            catch (Exception ex) // e.g. the folder of a portable KeePass isn't writable
+            {
+                MessageService.ShowWarning(
+                    "KeeAnywhere Plugin:",
+                    "Unable to save the KeeAnywhere accounts: " + ex.Message,
+                    "Changes to the accounts are lost. Make sure the folder is writable: " + ConfigurationInfo.SettingsDirectory);
+            }
         }
 
         private void SaveAccounts()
