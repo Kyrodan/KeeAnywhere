@@ -76,15 +76,6 @@ namespace KeeAnywhere.StorageProviders.OneDrive
             var isAccessRestricted = account.Type == StorageType.OneDriveRestricted;
             var authProvider = new OneDriveAuthenticationProvider(CreateOidcFlow(isAccessRestricted), account);
 
-            //var httpProvider = new HttpProvider(ProxyTools.CreateHttpClientHandler(), true)
-            //{
-            //    OverallTimeout = Timeout.InfiniteTimeSpan
-            //};
-
-            //var api = new GraphServiceClient(authProvider, httpProvider);
-            //var api = new GraphServiceClient(ProxyTools.CreateHttpClient(), authProvider);
-            //var api = new GraphServiceClient(authProvider);
-
             // Without a final handler, Graph uses WinHttpHandler on .NET Framework - Windows only, so OneDrive failed
             // under Mono (Linux, #18). Use the standard handler with KeePass' proxy settings like the other providers,
             // configured like Graph's own non-WinHTTP handler: redirects are followed by Graph's RedirectHandler.

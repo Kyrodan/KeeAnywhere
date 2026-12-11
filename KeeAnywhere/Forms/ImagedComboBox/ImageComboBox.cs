@@ -313,11 +313,6 @@ namespace KeeAnywhere.Forms.ImagedComboBox
 			}
 			if (e.Index >= 0 && this.Items.Count > 0 && e.Index < this.Items.Count)
 			{
-                //Font itemFont =((ImageComboBoxItem) this.Items[e.Index]).Font == null ? this.Font : ((ImageComboBoxItem)this.Items[e.Index]).Font;
-                //            SizeF TextSize  = e.Graphics .MeasureString (((ImageComboBoxItem)this.Items[e.Index ]).Text,itemFont);
-                //e.ItemHeight = (int)TextSize.Height;
-                //e.ItemWidth = (int)TextSize.Width;
-
                 // ItemHeight already grows with the (DPI scaled) font, see UpdateItemHeight
                 e.ItemHeight = this.ItemHeight;
             }
