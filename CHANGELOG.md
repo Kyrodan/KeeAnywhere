@@ -60,6 +60,7 @@ The biggest KeeAnywhere release ever - more than twice as many changes as any re
 - \#532 S3: accounts of S3 compatible services added with 2.0 or 2.1 failed with "The given key was not present in the dictionary"
 - \#532 S3, Azure, Google Cloud Storage: adding an existing account again or re-authorizing it lost the new settings (e.g. S3 session token, region or endpoint)
 - \#532 Azure: the account dialog was shown in a background thread (e.g. pasting the access key could fail, the dialog wasn't modal to the settings)
+- \#592 If the accounts couldn't be saved (e.g. the folder of a portable KeePass isn't writable), the changelog opened on every start of KeePass and the changes to the accounts were lost without notice - a warning shows the folder now
 - Chocolatey: KeePass not registered as installed program was not found via `PATH`
 - S3: saving into a folder that exists only as key prefix (without folder object, e.g. files uploaded with the AWS CLI) failed with "404 Not Found"
 - HiDrive: the account had to be authorized again about every 60 days - the refresh token HiDrive renews shortly before it expires is stored now

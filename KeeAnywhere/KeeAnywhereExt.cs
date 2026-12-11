@@ -121,7 +121,7 @@ namespace KeeAnywhere
 
             if (_configService.IsUpgraded)
             {
-                _uiService.ShowChangelog();
+                _uiService.ShowChangelog(true);
             }
 
             // Indicate that the plugin started successfully
