@@ -71,10 +71,10 @@
             this.m_mnuHelp_Documentation = new System.Windows.Forms.ToolStripMenuItem();
             this.m_mnuHelp_Homepage = new System.Windows.Forms.ToolStripMenuItem();
             this.m_mnuHelp_WhatsNew = new System.Windows.Forms.ToolStripMenuItem();
-            this.m_mnuHelp_License = new System.Windows.Forms.ToolStripMenuItem();
+            this.m_mnuHelp_TermsOfUse = new System.Windows.Forms.ToolStripMenuItem();
             this.m_mnuHelp_Sep1 = new System.Windows.Forms.ToolStripSeparator();
             this.m_mnuHelp_ReportBug = new System.Windows.Forms.ToolStripMenuItem();
-            this.m_mnuHelp_ContactAuthor = new System.Windows.Forms.ToolStripMenuItem();
+            this.m_mnuHelp_AboutAuthor = new System.Windows.Forms.ToolStripMenuItem();
             this.m_mnuHelp_Sep2 = new System.Windows.Forms.ToolStripSeparator();
             this.m_mnuHelp_Donate = new System.Windows.Forms.ToolStripMenuItem();
             this.m_pnlFormButtons = new System.Windows.Forms.TableLayoutPanel();
@@ -501,15 +501,15 @@
             // 
             this.m_mnuHelp.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.m_mnuHelp_Documentation,
-            this.m_mnuHelp_Homepage,
             this.m_mnuHelp_WhatsNew,
-            this.m_mnuHelp_Privacy,
-            this.m_mnuHelp_License,
-            this.m_mnuHelp_Sep1,
             this.m_mnuHelp_ReportBug,
-            this.m_mnuHelp_ContactAuthor,
+            this.m_mnuHelp_Sep1,
+            this.m_mnuHelp_Homepage,
+            this.m_mnuHelp_AboutAuthor,
+            this.m_mnuHelp_Donate,
             this.m_mnuHelp_Sep2,
-            this.m_mnuHelp_Donate});
+            this.m_mnuHelp_TermsOfUse,
+            this.m_mnuHelp_Privacy});
             this.m_mnuHelp.Name = "m_mnuHelp";
             this.m_mnuHelp.Size = new System.Drawing.Size(248, 214);
             // 
@@ -534,12 +534,12 @@
             this.m_mnuHelp_WhatsNew.Text = "What\'s new";
             this.m_mnuHelp_WhatsNew.Click += new System.EventHandler(this.OnWhatsNew);
             // 
-            // m_mnuHelp_License
+            // m_mnuHelp_TermsOfUse
             // 
-            this.m_mnuHelp_License.Name = "m_mnuHelp_License";
-            this.m_mnuHelp_License.Size = new System.Drawing.Size(247, 22);
-            this.m_mnuHelp_License.Text = "License";
-            this.m_mnuHelp_License.Click += new System.EventHandler(this.OnLicense);
+            this.m_mnuHelp_TermsOfUse.Name = "m_mnuHelp_TermsOfUse";
+            this.m_mnuHelp_TermsOfUse.Size = new System.Drawing.Size(247, 22);
+            this.m_mnuHelp_TermsOfUse.Text = "Terms of Use";
+            this.m_mnuHelp_TermsOfUse.Click += new System.EventHandler(this.OnTermsOfUse);
             // 
             // m_mnuHelp_Sep1
             // 
@@ -553,12 +553,12 @@
             this.m_mnuHelp_ReportBug.Text = "Report a bug or request a feature";
             this.m_mnuHelp_ReportBug.Click += new System.EventHandler(this.OnReportBug);
             // 
-            // m_mnuHelp_ContactAuthor
+            // m_mnuHelp_AboutAuthor
             // 
-            this.m_mnuHelp_ContactAuthor.Name = "m_mnuHelp_ContactAuthor";
-            this.m_mnuHelp_ContactAuthor.Size = new System.Drawing.Size(247, 22);
-            this.m_mnuHelp_ContactAuthor.Text = "Contact the Author";
-            this.m_mnuHelp_ContactAuthor.Click += new System.EventHandler(this.OnContactAuthor);
+            this.m_mnuHelp_AboutAuthor.Name = "m_mnuHelp_AboutAuthor";
+            this.m_mnuHelp_AboutAuthor.Size = new System.Drawing.Size(247, 22);
+            this.m_mnuHelp_AboutAuthor.Text = "About the Author";
+            this.m_mnuHelp_AboutAuthor.Click += new System.EventHandler(this.OnAboutAuthor);
             // 
             // m_mnuHelp_Sep2
             // 
@@ -681,10 +681,10 @@
         private System.Windows.Forms.ToolStripMenuItem m_mnuHelp_Documentation;
         private System.Windows.Forms.ToolStripMenuItem m_mnuHelp_Homepage;
         private System.Windows.Forms.ToolStripMenuItem m_mnuHelp_WhatsNew;
-        private System.Windows.Forms.ToolStripMenuItem m_mnuHelp_License;
+        private System.Windows.Forms.ToolStripMenuItem m_mnuHelp_TermsOfUse;
         private System.Windows.Forms.ToolStripSeparator m_mnuHelp_Sep1;
         private System.Windows.Forms.ToolStripMenuItem m_mnuHelp_ReportBug;
-        private System.Windows.Forms.ToolStripMenuItem m_mnuHelp_ContactAuthor;
+        private System.Windows.Forms.ToolStripMenuItem m_mnuHelp_AboutAuthor;
         private System.Windows.Forms.ToolStripSeparator m_mnuHelp_Sep2;
         private System.Windows.Forms.ToolStripMenuItem m_mnuHelp_Donate;
         private System.Windows.Forms.TableLayoutPanel m_pnlFormButtons;

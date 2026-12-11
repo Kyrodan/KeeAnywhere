@@ -273,9 +273,9 @@ namespace KeeAnywhere.Forms
             Process.Start("https://github.com/Kyrodan/KeeAnywhere/issues");
         }
 
-        private void OnContactAuthor(object sender, EventArgs e)
+        private void OnAboutAuthor(object sender, EventArgs e)
         {
-            Process.Start("https://github.com/Kyrodan");
+            Process.Start("https://daniel-boelts.de/en/about/");
         }
 
         private void OnDonate(object sender, EventArgs e)
@@ -298,9 +298,10 @@ namespace KeeAnywhere.Forms
             Process.Start("https://keeanywhere.de/use/advanced_topics#which-account-storage-location-should-i-choose");
         }
 
-        private void OnLicense(object sender, EventArgs e)
+        private void OnTermsOfUse(object sender, EventArgs e)
         {
-            Process.Start("https://github.com/Kyrodan/KeeAnywhere/blob/master/LICENSE");
+            // the terms of use cover the license (MIT) too
+            Process.Start("https://keeanywhere.de/terms");
         }
 
         private void OnPrivacy(object sender, EventArgs e)
