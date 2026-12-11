@@ -1,6 +1,6 @@
 name: Bug report
 description: Report a problem with KeeAnywhere
-labels: [ bug ]
+type: Bug
 body:
   - type: markdown
     attributes:

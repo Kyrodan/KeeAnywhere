@@ -1,6 +1,7 @@
 name: Storage provider request
 description: Which storage provider is missing?
 title: 'New Provider: '
+type: Feature
 labels: [ provider-request ]
 body:
   - type: markdown
