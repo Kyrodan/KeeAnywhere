@@ -1,0 +1,26 @@
+VERIFICATION
+
+Verification is intended to assist the Chocolatey moderators and community
+in verifying that this package's contents are trustworthy.
+
+The package maintainer (Kyrodan) is the author of KeeAnywhere.
+
+The folder tools\KeeAnywhere contains the files of the ZIP file (DLL version)
+attached to the GitHub release of the same version as this package:
+
+  https://github.com/Kyrodan/KeeAnywhere/releases
+  e.g. https://github.com/Kyrodan/KeeAnywhere/releases/download/v<version>/KeeAnywhere-<version>.zip
+
+The ZIP file and this package are built by GitHub Actions from the tagged
+source code in the same workflow run (.github/workflows/build.yml).
+
+To verify the files:
+
+1. Download the ZIP file of this version from the release page above.
+2. Optional: compare its SHA256 checksum with the one shown next to the file
+   on the release page, or verify its build provenance attestation:
+     gh attestation verify KeeAnywhere-<version>.zip --repo Kyrodan/KeeAnywhere
+3. Extract the ZIP file and compare the checksums of its files with the files
+   in tools\KeeAnywhere of this package, e.g. in PowerShell:
+     Get-FileHash <folder>\*.dll -Algorithm SHA256
+   The checksums must be identical.
