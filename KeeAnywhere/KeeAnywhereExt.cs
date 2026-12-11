@@ -199,23 +199,6 @@ namespace KeeAnywhere
             }
 
             return false;
-
-            //AccountConfiguration account = null;
-
-            //while (account == null)
-            //{
-            //    account = await _uiService.CreateOrUpdateAccount(StorageType.OneDrive);
-
-            //    if (account != null) continue;
-            //    var result = MessageService.Ask("You did not created a new account.\nAt least one account is required to work with KeeAnywhere.", "KeeAnywhere", MessageBoxButtons.RetryCancel);
-
-            //    if (result != DialogResult.Retry)
-            //    {
-            //        return false;
-            //    }
-            //}
-
-            //return true;
         }
 
         public override void Terminate()

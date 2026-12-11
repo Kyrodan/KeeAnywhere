@@ -89,12 +89,6 @@ namespace KeeAnywhere.Forms
 
                 if (versionAttribute != null)
                     version = versionAttribute.InformationalVersion;
-
-                //var assemblyName = assembly.GetName().Name;
-                //var gitVersionInformationType = assembly.GetType(assemblyName + ".GitVersionInformation");
-                //var versionField = gitVersionInformationType.GetField("SemVer");
-                //var version = versionField.GetValue(null);
-                
             }
             catch
             {
