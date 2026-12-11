@@ -55,9 +55,6 @@
     <Reference Include="Box.V2, Version=1.0.0.0, Culture=neutral, PublicKeyToken=ddda8fe64dde1ac3, processorArchitecture=MSIL">
       <HintPath>..\packages\Box.V2.5.8.0\lib\net462\Box.V2.dll</HintPath>
     </Reference>
-    <Reference Include="CredentialManagement, Version=1.0.2.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\CredentialManagement.1.0.2\lib\net35\CredentialManagement.dll</HintPath>
-    </Reference>
     <Reference Include="Dropbox.Api, Version=7.4.2.0, Culture=neutral, PublicKeyToken=310f0e82fbb45d01, processorArchitecture=MSIL">
       <HintPath>..\packages\Dropbox.Api.7.4.2\lib\netstandard2.0\Dropbox.Api.dll</HintPath>
     </Reference>
@@ -305,11 +302,9 @@
     <Compile Include="Configuration\ConfigurationInfo.cs" />
     <Compile Include="Configuration\ConfigurationServiceKeePassConfig.cs" />
     <Compile Include="Configuration\ConfigurationServiceLocalSecureStore.cs" />
-    <Compile Include="Configuration\ConfigurationServiceWindowsCredentialManager.cs" />
     <Compile Include="Configuration\PluginConfiguration.cs" />
     <Compile Include="Configuration\ConfigurationService.cs" />
     <Compile Include="Configuration\AccountStorageLocation.cs" />
-    <Compile Include="Configuration\ConfigurationMigration.cs" />
     <Compile Include="Forms\CloudDriveFilePicker.cs">
       <SubType>Form</SubType>
     </Compile>

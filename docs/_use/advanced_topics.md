@@ -13,9 +13,8 @@ On this page
 KeeAnywhere offers several locations to store your account details. They **don't** contain your password, but a user-specific authorization token (secret) that is created when you allow KeeAnywhere to access your cloud storage.
 
 Options:
-* `Local User Secure Store` (_default_) stores account details in `%APPDATA%\KeePass\KeeAnywhere.Accounts.json` (Linux: `~/.config/KeePass/KeeAnywhere.Accounts.json`). All secrets are encrypted and can only be accessed by the currently logged in user (like the Windows Credential Manager, but without its length limit).
+* `Local User Secure Store` (_default_) stores account details in `%APPDATA%\KeePass\KeeAnywhere.Accounts.json` (Linux: `~/.config/KeePass/KeeAnywhere.Accounts.json`). All secrets are encrypted and can only be accessed by the currently logged in user.
 * `KeePass Configuration` stores account details in the file `KeePass.config.xml`. This option is meant for portable installations (KeePass and KeeAnywhere without installation, e.g. on a USB stick). The tokens are **not** your password, but: **all tokens are stored in clear text (unencrypted). Keep this in mind if you share your `KeePass.config.xml`.** This is a trade-off between simple usability and lower security.
-* `Windows Credential Manager` (_deprecated_, Windows only) stores account details in the credential manager of your current computer. Secrets are encrypted and can only be accessed by the currently logged in user. This option is deprecated since version 1.3.0 and can't be selected anymore: some providers exceed its length limit for secrets.
 
 With `Local User Secure Store` the accounts belong to the current **user**: if several users (or computers) use the same KeePass installation, each of them has to add the account in KeeAnywhere on their own. For a shared (portable) installation you can use `KeePass Configuration` instead - keep in mind that the tokens are stored unencrypted then.
 

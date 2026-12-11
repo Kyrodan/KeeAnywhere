@@ -11,8 +11,8 @@ namespace KeeAnywhere.Configuration
         KeePassConfig = 0,
 
         /// <summary>
-        /// DEPRECATED since 1.3.0
-        /// Saves the accounts encrypted in the Windows Credential Manager
+        /// DEPRECATED since 1.3.0, REMOVED in 2.4.0: Saved the accounts encrypted in the Windows Credential Manager.
+        /// Kept so that configurations of 1.2 and older can still be read (the user is asked to add the accounts again).
         /// </summary>
         WindowsCredentialManager = 1,
 

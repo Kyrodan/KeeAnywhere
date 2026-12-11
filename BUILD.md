@@ -59,7 +59,7 @@ By default a test copy of the KeePass in *lib* (the version KeeAnywhere is built
 * *-Reset* deletes *temp\test-plgx* first for a completely fresh test environment.
 * *-Cleanup* wipes the KeePass PluginCache, so KeePass compiles the PLGX again.
 
-Note: KeeAnywhere accounts in the Windows Credential Manager and the KeePass PluginCache (*%LOCALAPPDATA%\KeePass\PluginCache*) are per Windows user, so test and productive use share them.
+Note: the KeePass PluginCache (*%LOCALAPPDATA%\KeePass\PluginCache*) is per Windows user, so test and productive use share it.
 
 ## Test on Linux (Mono in WSL)
 Run *test-plgx-wsl.ps1 [-Dll] [-Cleanup] [-Reset] [-Distro <name>]* on Windows.

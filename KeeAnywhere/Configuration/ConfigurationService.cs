@@ -59,13 +59,13 @@ namespace KeeAnywhere.Configuration
                     break;
 
                 case AccountStorageLocation.WindowsCredentialManager:
-                    LoadAccountsFromWindowsCredentialManager();
+                    // Deprecated since 1.3.0, removed in 2.4.0: only configurations last saved by 1.2 or older
                     this.PluginConfiguration.AccountStorageLocation = AccountStorageLocation.LocalUserSecureStore;
 
                     MessageService.ShowWarning(
                         "KeeAnywhere Plugin:",
-                        "Account Storage Location 'Windows Credential Manager' is deprecated since plugin version 1.3.0.",
-                        "Changed configuration to use new default 'Local User Secure Store'."
+                        "The account storage location 'Windows Credential Manager' isn't supported anymore (deprecated since plugin version 1.3.0).",
+                        "Changed the configuration to 'Local User Secure Store'. Please add your accounts again in the KeeAnywhere settings."
                         );
 
                     break;
@@ -116,10 +116,6 @@ namespace KeeAnywhere.Configuration
                     DeleteAccountsFromLocalSecureStore();
                     break;
 
-                case AccountStorageLocation.WindowsCredentialManager:
-                    SaveAccountsToWindowsCredentialManager();
-                    break;
-
                 case AccountStorageLocation.LocalUserSecureStore:
                     SaveAccountsToLocalSecureStore();
                     // After switching from "KeePass Configuration": remove the unencrypted accounts from KeePass.config.xml
@@ -161,9 +157,6 @@ namespace KeeAnywhere.Configuration
             {
                 try
                 {
-                    if (this.LastUsedPluginVersion < new Version(1, 3))
-                        configString = configString.MigratePluginConfigurationTo130();
-
                     this.PluginConfiguration = JsonConvert.DeserializeObject<PluginConfiguration>(configString);
                 }
                 catch (Exception) // e.g. invalid or truncated JSON
