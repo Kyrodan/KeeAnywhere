@@ -124,7 +124,11 @@
     <value>131, 17</value>
   </metadata>
   <data name="m_lblAboutExplanation.Text" xml:space="preserve">
-    <value>This KeePass plugin allows you to open and save databases from one or multiple cloud drive accounts (OneDrive, Dropbox, Google Drive, etc.). It is inspired by KeePassOneDriveSync by Koen Zomers, which therefore was inspired by KeeSkyDrive by Oleksandr Senyuk. It is free to use and open source. Please leave these credits in place if you decide to use my source code. Feel free to contact me in case of questions or suggestions.
+    <value>KeeAnywhere is a KeePass plugin to open and save your databases directly in your cloud storage - with one or more accounts at Box, Dropbox, Google Drive, HiDrive, OneDrive, S3 Object Storage and more.
+
+KeeAnywhere is free and open source software. Documentation, terms of use (including the license) and privacy statement: see the Help menu below.
+
+KeeAnywhere was inspired by KeePassOneDriveSync by Koen Zomers, which was inspired by KeeSkyDrive by Oleksandr Senyuk.
 
 Daniel Bölts
 </value>
