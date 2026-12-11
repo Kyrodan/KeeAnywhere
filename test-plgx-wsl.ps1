@@ -69,13 +69,17 @@ if (-not (Test-Path $vswhere)) { throw "vswhere.exe not found. Install Visual St
 $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe" | Select-Object -First 1
 if (-not $msbuild) { throw "MSBuild not found via vswhere." }
 
+# The C# Dev Kit of VS Code injects its MSBuild targets into its terminals; they need .NET 10 and
+# break this MSBuild. Empty global properties override the environment variables for this build only.
+$noDevKit = @("-p:CustomAfterMicrosoftCommonTargets=", "-p:CustomAfterMicrosoftCommonCrossTargetingTargets=")
+
 $sln = Join-Path $repoRoot "KeeAnywhere.sln"
 Write-Host "Restoring packages..." -ForegroundColor Cyan
-& $msbuild $sln "-t:restore" "-p:RestorePackagesConfig=true" "/nologo" "/v:q" | Out-Null
+& $msbuild $sln "-t:restore" "-p:RestorePackagesConfig=true" @noDevKit "/nologo" "/v:q" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Package restore failed." }
 
 Write-Host "Building $Configuration..." -ForegroundColor Cyan
-& $msbuild (Join-Path $repoRoot "KeeAnywhere\KeeAnywhere.csproj") "/p:Configuration=$Configuration" "/t:Clean,Build" "/nologo" "/v:q" | Out-Null
+& $msbuild (Join-Path $repoRoot "KeeAnywhere\KeeAnywhere.csproj") "/p:Configuration=$Configuration" "/t:Clean,Build" @noDevKit "/nologo" "/v:q" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 
 $binDir = Join-Path $repoRoot "KeeAnywhere\bin\$Configuration"
