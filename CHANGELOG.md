@@ -14,7 +14,7 @@ The biggest KeeAnywhere release ever - more than twice as many changes as any re
   Every release file is built by GitHub Actions directly from the source code and comes with a build provenance attestation - and releases are immutable. [How to verify a download](https://keeanywhere.de/install#verify)
 
 - 🎨 **Rebranding**\
-  A fresh logo of its own: a padlock with a cloud.
+  A fresh logo of its own: a padlock with a cloud - and a new website with installation guides for Windows and Linux.
 
 - 📦 **New recommended installation**\
   The ZIP file (DLL version) is now the recommended way to install KeeAnywhere, as recommended by KeePass. The PLGX file keeps working - [Updating](https://keeanywhere.de/install#updating) shows how to switch. Chocolatey switches automatically (close KeePass before updating).
@@ -85,6 +85,7 @@ Many evenings and weekends went into this release - and I enjoyed every one of t
 - Google Cloud Storage: only service account keys are accepted as key file - other credential types (e.g. external account configurations that read local files or URLs) are rejected as invalid
 - Settings: the Help menu is grouped more clearly; it opens the terms of use (including the license) instead of the license file, and "About the Author" instead of the GitHub profile; revised About text
 - Accounts: the account storage location "Windows Credential Manager" (deprecated since 1.3.0) was removed, together with the migration of configurations older than 1.3.0 - such a configuration is switched to "Local User Secure Store" and the accounts have to be added again
+- What's new: the changelog after an update and "What's new" in the settings open the changes of the installed version on keeanywhere.de instead of the whole CHANGELOG.md on GitHub
 - S3: the provider is named "S3 Object Storage" and shown with a neutral icon, as it supports Amazon S3 and S3 compatible services
 - Release: the file `SHA256SUMS.txt` is no longer attached - the release page shows the SHA256 checksum next to each file
 
