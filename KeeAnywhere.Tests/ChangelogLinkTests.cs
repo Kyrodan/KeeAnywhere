@@ -15,21 +15,27 @@ namespace KeeAnywhere.Tests
         }
 
         [DataTestMethod]
-        [DataRow("2.4.0-beta.3")]
-        [DataRow("2.4.0-beta")]
-        [DataRow("2.5.0-rc.1")]
-        public void PreRelease_OpensGitHubRelease(string version)
+        [DataRow("2.4.0-beta.3", "2.4.0")]
+        [DataRow("2.4.0-beta", "2.4.0")]
+        [DataRow("2.5.0-rc.1", "2.5.0")]
+        public void PreRelease_OpensPageOfItsVersionOnWebsite(string version, string page)
         {
-            Assert.AreEqual("https://github.com/Kyrodan/KeeAnywhere/releases/tag/v" + version, ChangelogLink.GetUrl(version, true));
-            Assert.AreEqual("https://github.com/Kyrodan/KeeAnywhere/releases/tag/v" + version, ChangelogLink.GetUrl(version, false));
+            Assert.AreEqual("https://keeanywhere.de/changelog/" + page + "/", ChangelogLink.GetUrl(version, true));
+            Assert.AreEqual("https://keeanywhere.de/changelog/" + page + "/", ChangelogLink.GetUrl(version, false));
+        }
+
+        [TestMethod]
+        public void OwnBuild_NothingAfterUpgrade_PageOfItsVersionOnRequest()
+        {
+            Assert.IsNull(ChangelogLink.GetUrl("2.4.0-unstable", true));
+            Assert.AreEqual("https://keeanywhere.de/changelog/2.4.0/", ChangelogLink.GetUrl("2.4.0-unstable", false));
         }
 
         [DataTestMethod]
-        [DataRow("2.4.0-unstable")]
         [DataRow("")]
         [DataRow(null)]
         [DataRow("not a version")]
-        public void OwnBuildOrUnknown_NothingAfterUpgrade_OverviewOnRequest(string version)
+        public void Unknown_NothingAfterUpgrade_OverviewOnRequest(string version)
         {
             Assert.IsNull(ChangelogLink.GetUrl(version, true));
             Assert.AreEqual("https://keeanywhere.de/changelog/", ChangelogLink.GetUrl(version, false));
