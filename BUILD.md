@@ -120,6 +120,7 @@ Release steps:
 3. Wait for the workflow: it builds with the real API keys and creates a draft GitHub release.
 4. Review (and test) the draft release, then publish it - this pushes the package to Chocolatey.
 5. Commit and push version_manifest.txt (production releases only), so KeePass offers the update.
+6. Submit the release ZIP file to Microsoft as false positive (production releases only): [Microsoft Security Intelligence](https://www.microsoft.com/wdsi/filesubmission), as software developer, *Incorrectly detected as malware/malicious*, detection name *Smart App Control block (0x800711C7)*. Windows 11 Smart App Control blocks the DLLs, as they aren't signed and a new release has no reputation yet (see #601) - needed until the release files are signed (#602).
 
 After that, change version to **next** unstable version (e. g. 0.2.0-unstable) - just to make clear this is a development snapshot and generally not released to public.
 
