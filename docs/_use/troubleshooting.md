@@ -54,3 +54,16 @@ That's right: KeeAnywhere doesn't support app passwords - and it's not planned :
 KeeAnywhere uses `OAuth2`: you sign in to your Google account in your web browser, with all of Google's security measures, e.g. two-factor authentication or additional checks if Google suspects a security problem. KeeAnywhere never sees your user name or password and doesn't store them. Instead, Google issues a token (a kind of secret) for KeeAnywhere and your account only.
 
 App passwords have a similar goal, but they are less secure: an app password isn't bound to an app and can be used by anyone who knows it. So there is no need to create an app password - KeeAnywhere already uses the more secure mechanism.
+
+## Linux: "The SSL connection could not be established"
+Mono doesn't use the system's certificates directly, but its own certificate store. If the root certificate of a provider is missing there, adding an account or opening a database fails with `The SSL connection could not be established` (seen with OneDrive and Google Drive).
+
+Fix: import the system's certificates into Mono's store and restart KeePass:
+* Distributions with Mono up to 6.12 (e.g. Ubuntu 24.04, Debian 13): `sudo apt install ca-certificates-mono` - or, if it is already installed, `sudo cert-sync /etc/ssl/certs/ca-certificates.crt`.
+* Distributions with Mono 6.14, which has no `ca-certificates-mono` and no `cert-sync` (e.g. Ubuntu 26.04): link the system's certificates into Mono's store for your user:
+  ```
+  mkdir -p ~/.config/.mono/new-certs
+  ln -s /etc/ssl/certs ~/.config/.mono/new-certs/Trust
+  ```
+
+See [#600](https://github.com/Kyrodan/KeeAnywhere/issues/600).
