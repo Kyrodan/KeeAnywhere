@@ -15,7 +15,7 @@ $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$en
 if (-not $edge) { throw 'Microsoft Edge not found' }
 
 # 16x16 uses the simplified SVG, all other sizes the master SVG
-$sizes = 16, 24, 32, 48, 64, 180, 256
+$sizes = 16, 24, 32, 48, 64, 180, 256, 512
 function Get-Svg([int]$size) { if ($size -eq 16) { 'KeeAnywhere_16x16.svg' } else { 'KeeAnywhere.svg' } }
 
 # Render all sizes side by side on a transparent page
@@ -116,6 +116,7 @@ try {
     Save-Png 64 (Join-Path $images 'KeeAnywhere_64x64.png')
     Save-Png 180 (Join-Path $images 'apple-touch-icon.png') -Opaque
     Save-Png 256 (Join-Path $images 'KeeAnywhere_256x256.png')
+    Save-Png 512 (Join-Path $images 'KeeAnywhere_512x512.png')
     Save-Ico @(16, 24, 32, 48) (Join-Path $root 'docs\favicon.ico')
     Copy-Item (Join-Path $branding 'KeeAnywhere.svg') (Join-Path $images 'KeeAnywhere.svg')
     Write-Host "  $(Join-Path $images 'KeeAnywhere.svg')"
