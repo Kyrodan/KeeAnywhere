@@ -10,7 +10,7 @@ namespace KeeAnywhere.StorageProviders
         Dropbox,
         DropboxRestricted,
         GoogleCloudStorage,
-        GoogleDrive,
+        GoogleDrive, // no longer offered (full access blocked by Google, #438) - keep: stored in account files
         GoogleDriveRestricted,
         HiDrive,
         OneDrive,

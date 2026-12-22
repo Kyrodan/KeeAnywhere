@@ -1,3 +1,9 @@
+## 2.4.1 (unreleased)
+
+### Improved
+
+- \#438 Google Drive: account type "Google Drive" (full access) removed - Google doesn't allow it for KeeAnywhere, use "Google Drive (restricted)" instead
+
 ## 2.4.0 (2026-12-11)
 
 ### Modernized. More compatible. Better maintained.

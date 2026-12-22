@@ -32,34 +32,22 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
 
         internal const string Authority = "https://accounts.google.com";
 
+        // Only drive.file: Google doesn't allow the full access scope (drive) for KeeAnywhere (#438)
         internal static string[] Scopes = {
-            OidcConstants.StandardScopes.OpenId,
-            OidcConstants.StandardScopes.Profile,
-            DriveService.Scope.Drive };
-
-        internal static string[] ScopesRestricted = {
             OidcConstants.StandardScopes.OpenId,
             OidcConstants.StandardScopes.Profile,
             DriveService.Scope.DriveFile };
 
-        // The flows keep the HTTP client (and proxy) they were created with - used for refreshing the access token:
-        // recreate them after the proxy settings changed
-        private static string _authFlowsProxyKey;
-        private static void ResetAuthFlowsIfProxyChanged()
-        {
-            var proxyKey = ProxyTools.GetProxyKey();
-            if (_authFlowsProxyKey == proxyKey) return;
-
-            _authFlow = null;
-            _authFlowRestricted = null;
-            _authFlowsProxyKey = proxyKey;
-        }
-
+        // The flow keeps the HTTP client (and proxy) it was created with - used for refreshing the access token:
+        // recreate it after the proxy settings changed
+        private static string _authFlowProxyKey;
         private static IAuthorizationCodeFlow _authFlow;
-        internal static IAuthorizationCodeFlow AuthFlow {  get
+        internal static IAuthorizationCodeFlow AuthFlow
+        {
+            get
             {
-                ResetAuthFlowsIfProxyChanged();
-                if (_authFlow == null)
+                var proxyKey = ProxyTools.GetProxyKey();
+                if (_authFlow == null || _authFlowProxyKey != proxyKey)
                 {
                     var flowInitializer = new GoogleAuthorizationCodeFlow.Initializer
                     {
@@ -73,61 +61,30 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
                     };
 
                     _authFlow = new GoogleAuthorizationCodeFlow(flowInitializer);
+                    _authFlowProxyKey = proxyKey;
                 }
                 return _authFlow;
-            } 
-        }
-        
-        private static IAuthorizationCodeFlow _authFlowRestricted;
-        internal static IAuthorizationCodeFlow AuthFlowRestricted
-        {
-            get
-            {
-                ResetAuthFlowsIfProxyChanged();
-                if (_authFlowRestricted == null)
-                {
-                    var flowInitializer = new GoogleAuthorizationCodeFlow.Initializer
-                    {
-                        ClientSecrets = new ClientSecrets
-                        {
-                            ClientId = GoogleDriveClientId,
-                            ClientSecret = GoogleDriveClientSecret
-                        },
-                        Scopes = Scopes,
-                        HttpClientFactory = new GoogleDriveHttpClientFactory()
-                    };
-
-                    _authFlowRestricted = new GoogleAuthorizationCodeFlow(flowInitializer);
-                }
-                return _authFlowRestricted;
             }
         }
 
-        public static OidcFlow CreateOidcFlow(bool isAccessRestricted)
+        public static OidcFlow CreateOidcFlow()
         {
-            var flow = isAccessRestricted
-                ? new OidcFlow(StorageType.GoogleDriveRestricted, Authority, GoogleDriveClientId, GoogleDriveClientSecret, ScopesRestricted)
-                : new OidcFlow(StorageType.GoogleDrive, Authority, GoogleDriveClientId, GoogleDriveClientSecret, Scopes);
+            var flow = new OidcFlow(StorageType.GoogleDriveRestricted, Authority, GoogleDriveClientId, GoogleDriveClientSecret, Scopes);
 
             // Google's consent page lets the user uncheck the access to Google Drive (#432)
-            flow.RequiredScopes = new[] { isAccessRestricted ? DriveService.Scope.DriveFile : DriveService.Scope.Drive };
+            flow.RequiredScopes = new[] { DriveService.Scope.DriveFile };
             flow.MissingScopesMessage = "Google Drive: access to your files was not granted." + System.Environment.NewLine + System.Environment.NewLine +
                 "Please add the account again and make sure the checkbox for Google Drive access is enabled on Google's consent page.";
 
             return flow;
         }
 
-        public static async Task<DriveService> GetClient(AccountConfiguration account)
-        {
-            return await GetClient(new TokenResponse { RefreshToken = account.Secret }, account.Type == StorageType.GoogleDriveRestricted);
-        }
-
-        public static async Task<DriveService> GetClient(TokenResponse token, bool isAccessRestricted)
+        public static Task<DriveService> GetClient(AccountConfiguration account)
         {
             var credentials = new UserCredential(
-               isAccessRestricted ? AuthFlowRestricted : AuthFlow,
+               AuthFlow,
                null,
-               token);
+               new TokenResponse { RefreshToken = account.Secret });
 
             var driveInitializer = new BaseClientService.Initializer
             {
@@ -139,7 +96,7 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
             var client = new DriveService(driveInitializer);
             client.HttpClient.Timeout = ProxyTools.RequestTimeout;
 
-            return client;
+            return Task.FromResult(client);
         }
 
         // String values in Drive queries are enclosed in single quotes: escape \ and ' (e.g. "Bob's.kdbx")
