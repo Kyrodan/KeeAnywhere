@@ -6,16 +6,9 @@ namespace KeeAnywhere.StorageProviders.GoogleDrive
 {
     public class GoogleDriveStorageConfigurator : IStorageConfigurator
     {
-        private readonly bool _isAccessRestricted;
-
-        public GoogleDriveStorageConfigurator(bool isAccessRestricted)
-        {
-            this._isAccessRestricted = isAccessRestricted;
-        }
-
         public async Task<AccountConfiguration> CreateAccount()
         {
-            var flow = GoogleDriveHelper.CreateOidcFlow(_isAccessRestricted);
+            var flow = GoogleDriveHelper.CreateOidcFlow();
             return await flow.AuthorizeAsync();
         }
     }
