@@ -2,7 +2,7 @@
 title: Privacy policy for KeeAnywhere
 description: What the KeeAnywhere plugin and this website do with your data
 ---
-*Last updated: 2026-12-10*
+*Last updated: 2026-12-22*
 
 ## Controller and contact {#contact}
 
@@ -110,11 +110,11 @@ This section describes how KeeAnywhere accesses, uses, stores and shares Google 
 KeeAnywhere requests the following permissions (scopes):
 
 - **Basic profile information** (`openid`, `profile`): your Google account ID and name. They are used to identify the account and to name it in the KeeAnywhere settings.
-- **Google Drive files**:
-  - Account type *Google Drive*: `https://www.googleapis.com/auth/drive` - to browse your Google Drive (including folders and files created by other apps, e.g. Keepass2Android or the Google Drive web interface) and to open and save the files you select, especially your KeePass databases.
-  - Account type *Google Drive (restricted)*: `https://www.googleapis.com/auth/drive.file` - only the files created or opened with KeeAnywhere.
+- **Google Drive files** (`https://www.googleapis.com/auth/drive.file`, account type *Google Drive (restricted)*): only the files and folders that were created with KeeAnywhere or that you explicitly granted KeeAnywhere access to. KeeAnywhere can't see any other files in your Google Drive.
 
-  With these permissions KeeAnywhere reads the names and properties of files and folders (such as ID, size and modification date) to show them in the file dialog, and reads or writes the content of the files you open, save or back up.
+  With this permission KeeAnywhere reads the names and properties of files and folders (such as ID, size and modification date) to show them in the file dialog, and reads or writes the content of the files you open, save or back up.
+
+KeeAnywhere doesn't use full access to your Google Drive (`https://www.googleapis.com/auth/drive`). The account type *Google Drive*, which requested it up to version 2.4, is blocked by Google and will be removed.
 
 ### A.5.2 Data usage, storage and sharing {#data-usage-storage-and-sharing}
 
