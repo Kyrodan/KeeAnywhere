@@ -61,6 +61,11 @@ try {
   # Versions up to 2.3.0 were installed as PLGX file - remove it, otherwise KeeAnywhere is loaded twice
   $plgxFile = Join-Path $pluginPath "$($packageName).plgx"
   if (Test-Path $plgxFile) { Remove-Item -Path $plgxFile -Force }
+  # PLGX file copied manually from the GitHub release (e.g. KeeAnywhere-2.3.0.plgx) - same problem
+  Get-ChildItem -Path $pluginPath -Filter "KeeAnywhere*.plgx" | ForEach-Object {
+    Write-Host "Removing old KeeAnywhere PLGX file '$($_.FullName)'"
+    Remove-Item -LiteralPath $_.FullName -Force
+  }
 
   # DLL version in its own subfolder; clear it first, so no libraries of an older version are left
   # (a folder left over would make Copy-Item create a nested KeeAnywhere\KeeAnywhere)
