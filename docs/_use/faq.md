@@ -104,7 +104,7 @@ _Remarks:_
 ## Google Drive
 
 ### What is the difference between `Google Drive` and `Google Drive (restricted)`?
-`Google Drive` has full access to your complete Google Drive.
+`Google Drive` would have full access to your complete Google Drive, but Google doesn't allow this for KeeAnywhere (see below).
 `Google Drive (restricted)` can only access files that were created (or opened) with KeeAnywhere. Files you uploaded with the browser or another app are **not visible** in KeeAnywhere - this is by design of Google's restricted access mode (`drive.file` scope), not a bug.
 
 To use an existing database with `Google Drive (restricted)`:
@@ -113,7 +113,7 @@ To use an existing database with `Google Drive (restricted)`:
 3. From now on open this new file with `File - Open - Open from Cloud Drive...`.
 
 ### Google shows "This app is blocked" when adding an account
-Google currently blocks the full access mode (`Google Drive`) for KeeAnywhere for many users, because Google requires an app verification for full access that hasn't been completed yet - see [#438](https://github.com/Kyrodan/KeeAnywhere/issues/438) for details and the current state. Please use `Google Drive (restricted)` instead - see the question above for how to use an existing database with it.
+Google blocks the full access mode (`Google Drive`) for KeeAnywhere. Google requires an app verification for full access and has declined it for KeeAnywhere - it only allows the restricted access mode. The account type `Google Drive` will therefore be removed - see [#438](https://github.com/Kyrodan/KeeAnywhere/issues/438) for details. Please use `Google Drive (restricted)` instead - see the question above for how to use an existing database with it. A simpler way to grant access to existing databases is planned in [#607](https://github.com/Kyrodan/KeeAnywhere/issues/607).
 
 ### Error 403: Request had insufficient authentication scopes
 On Google's consent page each permission has its own checkbox. If the checkbox for the access to Google Drive (e.g. "See, edit, create, and delete only the specific Google Drive files you use with this app") is not enabled, the account can be added, but every access fails with this error.
